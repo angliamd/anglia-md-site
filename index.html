@@ -4984,8 +4984,14 @@ box.addEventListener("click",function(e){var b=e.target.closest&&e.target.closes
   if(b.classList.contains("af-no")){quiet=norm(pc.value);hide();focusNo();return;}
   var h=b.getAttribute("data-h");if(h!=null&&box._hits){pick(box._hits[+h]);return;}
   var i=b.getAttribute("data-i");if(i!=null&&box._res)fill(box._res[+i]);});
-pc.addEventListener("input",function(){setTimeout(sync,60);});
-new MutationObserver(function(){setTimeout(sync,0);}).observe(fld,{attributes:true,attributeFilter:["class"]});
+/* scris de client = căutăm; completat automat (comandă repetată, text lipit) = nu căutăm, dacă adresa e deja pusă */
+var typed=false,noEl=document.getElementById("rq-no");
+pc.addEventListener("input",function(e){clearTimeout(timer);
+  if(e.isTrusted){typed=true;setTimeout(sync,60);return;}
+  typed=false;hide();var was=norm(pc.value);
+  setTimeout(function(){if(typed||norm(pc.value)!==was)return;
+    if(noEl&&noEl.value.trim()){quiet=was;hide();}else{typed=true;sync();}},900);});
+new MutationObserver(function(){if(typed)setTimeout(sync,0);}).observe(fld,{attributes:true,attributeFilter:["class"]});
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".lang button")){shown="";setTimeout(sync,0);}});
 })();
 </script>
