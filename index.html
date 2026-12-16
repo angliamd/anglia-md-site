@@ -4604,6 +4604,8 @@ setInterval(upd,600);
 <style>
 .wz.has-addr:not(.q-open) #rq.wz-on #sp,.wz.has-addr:not(.q-open) #rq.wz-on .wz-or{display:none!important}
 .wz.has-addr[data-step="1"] .wz-quick{display:block!important}
+/* caseta „Scrieți adresa completă” ține doar de pasul 1 */
+.wz:not([data-step="1"]) #rq.wz-on #sp,.wz:not([data-step="1"]) #rq.wz-on .wz-or{display:none!important}
 </style>
 <style>
 #verifica-zona .zc-row{flex-direction:column;align-items:stretch;gap:10px}
