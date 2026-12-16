@@ -1,0 +1,10 @@
+---
+# Куда хостинг копирует сайт после кнопки "Deploy HEAD Commit".
+# Пока только тестовый сайт ivis.md/tst. anglia.md подключим позже, отдельно.
+# Копируем только файлы сайта, ничего на хостинге не удаляем.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/ivismd/public_html/tst/
+    - /bin/cp -f index.html site.webmanifest favicon.ico favicon-32.png apple-touch-icon.png icon-192.png icon-512.png $DEPLOYPATH
+    - /bin/mkdir -p ${DEPLOYPATH}img
+    - /bin/cp -f img/*.jpg ${DEPLOYPATH}img/
