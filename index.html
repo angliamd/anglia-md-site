@@ -4907,7 +4907,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 var card=null,hidden=false;
 function render(){var o=get();
   if(!o||hidden){if(card)card.hidden=true;return;}
-  var anchor=document.querySelector('label[for="zc-in"]');if(!anchor)return;
+  var anchor=document.querySelector('.zc-hero .zc-hd')||document.querySelector('label[for="zc-in"]');if(!anchor)return; /* cardul stă deasupra antetului cu steag, pe toată lățimea */
   if(!card){card=document.createElement("div");card.className="ro-card";anchor.parentNode.insertBefore(card,anchor);}
   var t=L(),addr=[o["rq-no"],o["rq-st"],o["rq-town"],o["rq-pc"]].filter(Boolean).join(", ");
   card.innerHTML='<button type="button" class="ro-x" aria-label="'+esc(t.fg)+'" title="'+esc(t.fg)+'"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'+
