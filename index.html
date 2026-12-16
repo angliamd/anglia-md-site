@@ -4889,50 +4889,103 @@ window.mdRoute={find:find,key:key};
 .af-list button small{display:block;color:#51607c;font-weight:500;font-size:.85rem}
 .af-list button.af-no{color:#1648c0;border-bottom:0}
 .af-msg{margin-top:6px;font-size:.9rem;color:#51607c}
+.af-list button.af-out,.af-list button.af-out small{color:#98a2b3}
+.ord .field.af-on.bad input{border-color:#1648c0;background:#fff}
+.field.af-on.bad .fx-msg{display:none}
+.af-list button.af-out{background:#f6f7fa;cursor:not-allowed;font-weight:500}
 </style>
 <script>
 (function(){
-/* ANGLIA.MD — căutare adresă exactă după codul poștal (Ideal Postcodes, baza Royal Mail).
-   KEY: cheia din contul Ideal Postcodes. Gol = butonul nu apare, formularul merge ca înainte. */
-var KEY="ak_IQKLZ8RktHHOZtxpbK0jwM59OrhKw";
-var T={ro:{go:"Găsește adresa după codul poștal",load:"Căutăm adresele…",pick:"Alegeți adresa:",no:"Adresa mea nu e în listă — o scriu eu",nf:"Nu am găsit adrese pentru acest cod. Scrieți nr. casei și strada.",err:"Căutarea nu merge acum. Scrieți nr. casei și strada."},
-ru:{go:"Найти адрес по индексу",load:"Ищем адреса…",pick:"Выберите адрес:",no:"Моего адреса нет в списке — напишу сам",nf:"Адресов для этого индекса не нашли. Напишите номер дома и улицу.",err:"Поиск сейчас не работает. Напишите номер дома и улицу."},
-en:{go:"Find address by postcode",load:"Looking up addresses…",pick:"Choose your address:",no:"My address isn't listed — I'll type it",nf:"No addresses found for this postcode. Type the house number and street.",err:"Lookup isn't working right now. Type the house number and street."}};
-window.AF_KEY=function(k){KEY=k;sync();};
+/* ANGLIA.MD — adresa exactă (Ideal Postcodes, baza Royal Mail).
+   Sugestii în timp ce clientul scrie codul poștal (gratuit); 1 căutare se consumă doar când alege o adresă
+   dintr-o zonă în care venim. Adresele din alte zone apar gri și nu pot fi alese.
+   KEY gol = nimic nu apare, formularul merge ca înainte. */
+var KEY="ak_IQKLZ8RktHHOZtxpbK0jwM59OrhKw",API="https://api.ideal-postcodes.co.uk/v1/";
+var T={ro:{go:"Găsește adresa după codul poștal",load:"Căutăm adresele…",pick:"Alegeți adresa:",sug:"Alegeți adresa sau scrieți mai departe:",out:"nu venim în această zonă",no:"Adresa mea nu e în listă — o scriu eu",nf:"Nu am găsit adrese pentru acest cod. Scrieți nr. casei și strada.",err:"Căutarea nu merge acum. Scrieți nr. casei și strada."},
+ru:{go:"Найти адрес по индексу",load:"Ищем адреса…",pick:"Выберите адрес:",sug:"Выберите адрес или пишите дальше:",out:"в этот район не ездим",no:"Моего адреса нет в списке — напишу сам",nf:"Адресов для этого индекса не нашли. Напишите номер дома и улицу.",err:"Поиск сейчас не работает. Напишите номер дома и улицу."},
+en:{go:"Find address by postcode",load:"Looking up addresses…",pick:"Choose your address:",sug:"Choose your address or keep typing:",out:"we don't cover this area",no:"My address isn't listed — I'll type it",nf:"No addresses found for this postcode. Type the house number and street.",err:"Lookup isn't working right now. Type the house number and street."}};
 function L(){return T[document.documentElement.lang]||T.ro;}
 var pc=document.getElementById("rq-pc");if(!pc)return;
 var fld=pc.closest(".field"),box=document.createElement("div");box.className="af";box.hidden=true;fld.appendChild(box);
-var cache={},shown="";
+var cache={},sCache={},shown="",seq=0,timer=0,quiet="",dead=false;
+window.AF_KEY=function(k){KEY=k;dead=false;sync();};
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function cap(s){return String(s||"").toLowerCase().replace(/(^|[\s\-'])([a-z])/g,function(m,a,b){return a+b.toUpperCase();});}
+function norm(v){return String(v||"").toUpperCase().replace(/\s+/g,"");}
+var FULL=/^[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}$/;
+function isFull(v){return FULL.test(String(v||"").trim().toUpperCase());}
 function okPc(){var v=pc.value.trim().toUpperCase();return fld.classList.contains("ok")&&/^[A-Z]{1,2}\d[A-Z\d]?\s\d[A-Z]{2}$/.test(v)?v:"";}
+/* venim acolo? doar zonele confirmate (ok / Colchester) pot fi alese */
+function served(code){var z=window.ukZone?window.ukZone(code):null;return !!z&&(z.st==="ok"||z.st==="co");}
+function pcOf(txt){var m=String(txt||"").toUpperCase().match(/([A-Z]{1,2}\d[A-Z\d]?)(?:\s*(\d[A-Z]{2}))?\s*$/);return m?(m[1]+(m[2]?" "+m[2]:"")):"";}
+function hide(){fld.classList.remove("af-on");box.hidden=true;box.innerHTML="";box._res=null;box._hits=null;shown="";}
 function btn(){var t=L();return '<button type="button" class="af-go"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>'+t.go+'</button>';}
-function sync(){var v=okPc();if(!KEY||!v){box.hidden=true;box.innerHTML="";shown="";return;}if(shown!==v){shown=v;box.innerHTML=btn();}box.hidden=false;}
-function fill(a){var house=[a.sub_building_name,a.building_name,a.building_number].filter(Boolean).join(", ")||a.line_1;
+function focusNo(){var n=document.getElementById("rq-no");if(n&&!n.disabled)n.focus({preventScroll:true});}
+function fill(a){if(!a||!served(a.postcode)){hide();return;}
+  var house=[a.sub_building_name,a.building_name,a.building_number].filter(Boolean).join(", ")||a.line_1;
   var st=a.thoroughfare||a.dependant_thoroughfare||(a.building_number?"":a.line_2)||"";
   var v={"rq-no":house,"rq-st":cap(st),"rq-town":cap(a.post_town)};
-  box.innerHTML="";box.hidden=true;
-  if(window.fxFill)window.fxFill(v,function(){var t=document.getElementById("rq-fn");});else{for(var k in v){var x=document.getElementById(k);if(x){x.value=v[k];x.dispatchEvent(new Event("input",{bubbles:true}));}}}}
+  if(a.postcode&&norm(a.postcode)!==norm(pc.value))v["rq-pc"]=a.postcode;
+  quiet=norm(a.postcode||pc.value);hide();
+  if(window.fxFill)window.fxFill(v,function(){});else{for(var k in v){var x=document.getElementById(k);if(x){x.value=v[k];x.dispatchEvent(new Event("input",{bubbles:true}));}}}}
+/* --- lista completă după cod (rezervă, dacă sugestiile nu merg) --- */
 function list(v,res){var t=L();
   if(!res.length){box.innerHTML=btn()+'<p class="af-msg">'+t.nf+'</p>';focusNo();return;}
   box.innerHTML='<p class="af-msg">'+t.pick+'</p><div class="af-list">'+res.map(function(a,i){var l1=[a.line_1,a.line_2].filter(Boolean).join(", ");return '<button type="button" data-i="'+i+'">'+esc(l1)+'<small>'+esc(cap(a.post_town))+', '+esc(a.postcode)+'</small></button>';}).join("")+'<button type="button" class="af-no">'+t.no+'</button></div>';
-  box._res=res;}
-function focusNo(){var n=document.getElementById("rq-no");if(n&&!n.disabled)n.focus({preventScroll:true});}
+  box._res=res;box._hits=null;box.hidden=false;}
 function look(){var v=okPc(),t=L();if(!v)return;
   if(cache[v]){list(v,cache[v]);return;}
   box.innerHTML='<p class="af-msg">'+t.load+'</p>';
-  fetch("https://api.ideal-postcodes.co.uk/v1/postcodes/"+encodeURIComponent(v)+"?api_key="+encodeURIComponent(KEY))
-   .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});})
-   .then(function(o){if(o.j&&o.j.code===2000&&o.j.result){cache[v]=o.j.result;list(v,o.j.result);}
-     else if(o.j&&o.j.code===4040){cache[v]=[];list(v,[]);}
+  fetch(API+"postcodes/"+encodeURIComponent(v)+"?api_key="+encodeURIComponent(KEY))
+   .then(function(r){return r.json().catch(function(){return {};});})
+   .then(function(j){if(j&&j.code===2000&&j.result){cache[v]=j.result;list(v,j.result);}
+     else if(j&&j.code===4040){cache[v]=[];list(v,[]);}
      else{box.innerHTML='<p class="af-msg">'+t.err+'</p>';focusNo();}})
    .catch(function(){box.innerHTML='<p class="af-msg">'+t.err+'</p>';focusNo();});}
-box.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b)return;
+/* --- sugestii în timp ce scrie (gratuit) --- */
+function num(s){var m=String(s).match(/\d+/);return m?+m[0]:1e9;}
+function draw(q,hits,full){var t=L();
+  if(!hits.length){if(full&&okPc()){box.innerHTML=btn();box.hidden=false;}else hide();return;}
+  if(full)hits=hits.slice().sort(function(a,b){return num(a.suggestion)-num(b.suggestion)||String(a.suggestion).localeCompare(String(b.suggestion));});
+  var any=false,h=hits.map(function(x,i){var s=String(x.suggestion||""),code=pcOf(s),ok=served(code);if(ok)any=true;
+    var cut=s.lastIndexOf(","),l1=cut>0?s.slice(0,cut):s,l2=cut>0?s.slice(cut+1).trim():"";
+    var k=l1.lastIndexOf(",");if(k>0){l2=l1.slice(k+1).trim()+", "+l2;l1=l1.slice(0,k);}
+    return ok?'<button type="button" data-h="'+i+'">'+esc(l1)+'<small>'+esc(l2)+'</small></button>'
+             :'<button type="button" class="af-out" disabled aria-disabled="true">'+esc(l1)+'<small>'+esc(l2)+' · '+t.out+'</small></button>';}).join("");
+  box.innerHTML='<p class="af-msg">'+(full?t.pick:t.sug)+'</p><div class="af-list">'+h+(full&&any?'<button type="button" class="af-no">'+t.no+'</button>':'')+'</div>';
+  box._hits=hits;box._res=null;box.hidden=false;fld.classList.toggle("af-on",any&&!full);}
+function fallback(full){fld.classList.remove("af-on");if(full&&okPc()){box.innerHTML=btn();box.hidden=false;}else hide();}
+function suggest(q){var full=isFull(q),key=norm(q)+(full?"|f":""),my=++seq;
+  if(sCache[key]){draw(q,sCache[key],full);return;}
+  fetch(API+"autocomplete/addresses?api_key="+encodeURIComponent(KEY)+"&query="+encodeURIComponent(q)+"&limit="+(full?100:8))
+   .then(function(r){return r.json().catch(function(){return {};});})
+   .then(function(j){if(my!==seq)return;
+     if(j&&j.code===2000&&j.result&&j.result.hits){sCache[key]=j.result.hits;draw(q,j.result.hits,full);}
+     else{if(j&&j.code>=4010&&j.code<4040)dead=true;fallback(full);}})
+   .catch(function(){if(my===seq)fallback(full);});}
+function pick(hit){var t=L();if(!hit||!served(pcOf(hit.suggestion)))return;
+  var url=hit.udprn?API+"udprn/"+encodeURIComponent(hit.udprn):API+"autocomplete/addresses/"+encodeURIComponent(hit.id)+"/gbr";
+  box.innerHTML='<p class="af-msg">'+t.load+'</p>';seq++;
+  fetch(url+"?api_key="+encodeURIComponent(KEY))
+   .then(function(r){return r.json().catch(function(){return {};});})
+   .then(function(j){if(j&&j.code===2000&&j.result&&j.result.postcode){fill(j.result);}
+     else{box.innerHTML='<p class="af-msg">'+t.err+'</p>';focusNo();}})
+   .catch(function(){box.innerHTML='<p class="af-msg">'+t.err+'</p>';focusNo();});}
+function sync(){clearTimeout(timer);
+  var raw=pc.value,q=raw.trim(),n=norm(q);
+  if(!KEY||n.length<3||/[,\n;•]/.test(raw)||q.split(/\s+/).length>4){hide();return;}
+  if(quiet&&quiet===n){hide();return;} quiet="";
+  if(isFull(q)&&!okPc()){hide();return;}            /* cod complet din zonă neservită: nu căutăm nimic */
+  if(dead){fallback(isFull(q));return;}
+  if(shown===n&&!box.hidden)return;
+  timer=setTimeout(function(){shown=n;suggest(q);},isFull(q)?120:260);}
+box.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b||b.disabled)return;
   if(b.classList.contains("af-go")){look();return;}
-  if(b.classList.contains("af-no")){box.innerHTML="";box.hidden=true;shown="";focusNo();return;}
+  if(b.classList.contains("af-no")){quiet=norm(pc.value);hide();focusNo();return;}
+  var h=b.getAttribute("data-h");if(h!=null&&box._hits){pick(box._hits[+h]);return;}
   var i=b.getAttribute("data-i");if(i!=null&&box._res)fill(box._res[+i]);});
-pc.addEventListener("input",function(){setTimeout(sync,60);});pc.addEventListener("blur",function(){setTimeout(sync,60);});
-new MutationObserver(function(){sync();}).observe(fld,{attributes:true,attributeFilter:["class"]});
+pc.addEventListener("input",function(){setTimeout(sync,60);});
+new MutationObserver(function(){setTimeout(sync,0);}).observe(fld,{attributes:true,attributeFilter:["class"]});
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".lang button")){shown="";setTimeout(sync,0);}});
 })();
 </script>
