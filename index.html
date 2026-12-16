@@ -3656,6 +3656,8 @@ b.addEventListener("mousedown",keep);b.addEventListener("pointerdown",keep);b.ad
 function sw(e){e.preventDefault();e.stopPropagation();var num=x.getAttribute("inputmode")!=="text";x.setAttribute("inputmode",num?"text":"numeric");b.textContent=num?"123":"ABC";
   window.__kbSwitch=1;x.blur();x.focus();window.__kbSwitch=0;var n=x.value.length;try{x.setSelectionRange(n,n);}catch(_){} }
 b.addEventListener("touchend",sw,{passive:false});b.addEventListener("click",sw);})();</script>
+<script>(function(){function any(){var w=document.querySelector(".wz");if(!w)return;var on=["rq-pc","rq-no","rq-st"].some(function(i){var x=document.getElementById(i);return x&&x.value.trim();});w.classList.toggle("addr-any",on);}
+document.addEventListener("input",function(e){if(e.target&&/^rq-(pc|no|st)$/.test(e.target.id||""))any();},true);setInterval(any,700);})();</script>
 <div id="art-store" hidden>
 <article data-art="ora" data-l="ro"><h3>De ce se poate schimba ora de colectare sau de livrare în Anglia?</h3><p>În programul ANGLIA.MD găsiți intervalul orientativ pentru zona dumneavoastră. Acesta vă ajută să vă organizați, însă ora exactă la care șoferul va ajunge la o anumită adresă nu poate fi stabilită dinainte.</p>
 <p>În fiecare zonă lucrează câte un șofer, iar același șofer deservește mai multe zone pe parcursul zilei. Într-o singură cursă poate avea 50 de opriri sau chiar mai multe. La unele adrese livrează coletele venite din Moldova, la altele ridică trimiteri pentru Moldova, iar la aceeași adresă le poate face pe amândouă.</p>
@@ -4604,6 +4606,9 @@ setInterval(upd,600);
 <style>
 .wz.has-addr:not(.q-open) #rq.wz-on #sp,.wz.has-addr:not(.q-open) #rq.wz-on .wz-or{display:none!important}
 .wz.has-addr[data-step="1"] .wz-quick{display:block!important}
+/* dacă clientul a început deja să completeze câmpurile, caseta mare dispare; rămâne linkul „Lipiți-o aici” */
+.wz.addr-any:not(.q-open) #rq.wz-on #sp,.wz.addr-any:not(.q-open) #rq.wz-on .wz-or{display:none!important}
+.wz.addr-any[data-step="1"] .wz-quick{display:block!important}
 /* caseta „Scrieți adresa completă” ține doar de pasul 1 */
 .wz:not([data-step="1"]) #rq.wz-on #sp,.wz:not([data-step="1"]) #rq.wz-on .wz-or{display:none!important}
 </style>
@@ -5047,6 +5052,12 @@ pc.addEventListener("input",function(e){clearTimeout(timer);
   typed=false;hide();var was=norm(pc.value);
   setTimeout(function(){if(typed||norm(pc.value)!==was)return;
     if(noEl&&noEl.value.trim()){quiet=was;hide();}else{typed=true;sync();}},900);});
+/* adresa a venit fără cod poștal (lipită sau din completarea automată a telefonului): o căutăm noi și clientul doar o alege */
+var hinted="";
+setInterval(function(){if(!KEY||dead||!box.hidden||pc.value.trim()||pc.offsetParent===null||!window.AF)return;
+  var no=(document.getElementById("rq-no")||{}).value||"",st=(document.getElementById("rq-st")||{}).value||"",tw=(document.getElementById("rq-town")||{}).value||"";
+  no=no.trim();st=st.trim();if(!no||st.length<3)return;var q=(no+" "+st+" "+tw.trim()).trim();if(q===hinted)return;hinted=q;
+  window.AF.get(q,false,function(list){if(!list||pc.value.trim())return;var ok=list.filter(function(x){return served(pcOf(x.suggestion));}).slice(0,5);if(ok.length)draw(q,ok,false);},8);},1000);
 new MutationObserver(function(){if(typed)setTimeout(sync,0);}).observe(fld,{attributes:true,attributeFilter:["class"]});
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".lang button")){shown="";setTimeout(sync,0);}});
 })();
