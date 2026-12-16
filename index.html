@@ -4971,6 +4971,17 @@ function pick(hit){var t=L();if(!hit||!served(pcOf(hit.suggestion)))return;
    .then(function(j){if(j&&j.code===2000&&j.result&&j.result.postcode){fill(j.result);}
      else{box.innerHTML='<p class="af-msg">'+t.err+'</p>';focusNo();}})
    .catch(function(){box.innerHTML='<p class="af-msg">'+t.err+'</p>';focusNo();});}
+/* API comun pentru câmpul central (hero) */
+window.AF={on:function(){return !!KEY&&!dead;},served:served,pcOf:pcOf,
+  get:function(q,full,cb,limit){var key=norm(q)+"|"+(limit||8);if(sCache[key]){cb(sCache[key]);return;}
+    fetch(API+"autocomplete/addresses?api_key="+encodeURIComponent(KEY)+"&query="+encodeURIComponent(q)+"&limit="+(limit||8))
+     .then(function(r){return r.json().catch(function(){return {};});})
+     .then(function(j){if(j&&j.code===2000&&j.result&&j.result.hits){sCache[key]=j.result.hits;cb(j.result.hits);}else{if(j&&j.code>=4010&&j.code<4040)dead=true;cb(null);}})
+     .catch(function(){cb(null);});},
+  resolve:function(hit,cb){if(!hit||!served(pcOf(hit.suggestion))){cb(null);return;}
+    var url=hit.udprn?API+"udprn/"+encodeURIComponent(hit.udprn):API+"autocomplete/addresses/"+encodeURIComponent(hit.id)+"/gbr";
+    fetch(url+"?api_key="+encodeURIComponent(KEY)).then(function(r){return r.json().catch(function(){return {};});})
+     .then(function(j){cb(j&&j.code===2000&&j.result&&j.result.postcode&&served(j.result.postcode)?j.result:null);}).catch(function(){cb(null);});}};
 function sync(){clearTimeout(timer);
   var raw=pc.value,q=raw.trim(),n=norm(q);
   if(!KEY||n.length<3||/[,\n;•]/.test(raw)||q.split(/\s+/).length>4){hide();return;}
@@ -4995,6 +5006,109 @@ new MutationObserver(function(){if(typed)setTimeout(sync,0);}).observe(fld,{attr
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".lang button")){shown="";setTimeout(sync,0);}});
 })();
 </script>
+<style>
+.hs{border:1.5px solid #c9d3e6;border-radius:16px;background:#fff;box-shadow:0 10px 26px rgba(16,26,51,.10);max-height:348px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.hs[hidden]{display:none}
+.hs button{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px;border:0;border-bottom:1px solid #e9edf5;background:#fff;text-align:left;font:inherit;color:#101a33;cursor:pointer}
+.hs button:last-child{border-bottom:0}
+.hs button:active{background:#eef2fb}
+.hs .hs-i{flex:none;width:38px;height:38px;border-radius:50%;background:#eef2fb;color:#1648c0;display:grid;place-items:center}
+.hs .hs-i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hs .hs-t{min-width:0;flex:1}
+.hs b{display:block;font:700 1.02rem/1.25 var(--font-b);color:#101a33;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hs small{display:block;margin-top:1px;font-size:.87rem;line-height:1.25;color:#51607c}
+.hs .hs-me{background:#f1f5ff}
+.hs .hs-me .hs-i{background:#1648c0;color:#fff}
+.hs .hs-off{background:#f6f7fa;cursor:default}
+.hs .hs-off b{color:#8a94a8;font-weight:600}
+.hs .hs-off .hs-i{background:#eceff4;color:#98a2b3}
+.hs .hs-no b{color:#1648c0}
+.hs .hs-busy{opacity:.55}
+</style>
+<script>
+(function(){
+/* Hero (Comandă rapidă): sugestii de adresă sub câmpul central, în stil Uber.
+   Serviciul e întrebat doar când codul scris e dintr-o zonă în care venim; 1 căutare se consumă doar la alegerea unei adrese. */
+var inp=document.getElementById("zc-in"),wrap=document.getElementById("zc-w"),gb=document.getElementById("zc-go");
+if(!inp||!wrap)return;
+var T={ro:{me:"Adresa mea",out:"Nu venim în această zonă",outd:"Verificați codul poștal sau scrieți-ne pe WhatsApp",pc:"Scrieți și codul poștal",pcd:"ex. IG11 0DS — așa găsim adresa exactă",no:"Nu găsesc adresa",nod:"O scriu eu, pas cu pas",load:"Se completează…"},
+ru:{me:"Мой адрес",out:"В этот район мы не ездим",outd:"Проверьте индекс или напишите нам в WhatsApp",pc:"Добавьте почтовый индекс",pcd:"напр. IG11 0DS — так найдём точный адрес",no:"Не нахожу адрес",nod:"Напишу сам, по шагам",load:"Заполняем…"},
+en:{me:"My address",out:"We don't cover this area",outd:"Check the postcode or message us on WhatsApp",pc:"Add the postcode too",pcd:"e.g. IG11 0DS — that's how we find the exact address",no:"Can't find my address",nod:"I'll type it step by step",load:"Filling in…"}};
+function L(){return T[document.documentElement.lang]||T.ro;}
+var box=document.createElement("div");box.className="hs";box.hidden=true;wrap.parentNode.insertBefore(box,wrap.nextSibling);
+var PIN='<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
+    HOME='<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg>',
+    OFF='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 18L18 6"/></svg>',
+    PEN='<svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg>',
+    INFO='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/></svg>';
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function norm(v){return String(v||"").toUpperCase().replace(/\s+/g,"");}
+function row(cls,ic,b,s,attr){return '<button type="button" class="'+cls+'"'+(attr||"")+'><span class="hs-i">'+ic+'</span><span class="hs-t"><b>'+esc(b)+'</b>'+(s?'<small>'+esc(s)+'</small>':'')+'</span></button>';}
+var seq=0,timer=0,hits=[],busy=false;
+function hide(){clearTimeout(timer);seq++;box.hidden=true;box.innerHTML="";hits=[];}
+function saved(){try{var o=JSON.parse(localStorage.getItem("am_last")||"null");return o&&o["rq-pc"]&&o["rq-no"]?o:null;}catch(e){return null;}}
+function mineFor(v){var o=saved();if(!o)return null;var n=norm(v),a=((o["rq-no"]||"")+" "+(o["rq-st"]||"")).toLowerCase(),q=v.trim().toLowerCase();
+  return (norm(o["rq-pc"]).indexOf(n)===0||a.indexOf(q)===0||(o["rq-st"]||"").toLowerCase().indexOf(q)===0)?o:null;}
+function num(s){var m=String(s).match(/\d+/);return m?+m[0]:1e9;}
+/* codul scris arată ca un cod poștal? → {area, served, full} */
+function asPc(v){var u=v.trim().toUpperCase();if(!/^[A-Z]{1,2}\d[A-Z\d]?\s?(\d[A-Z]{0,2})?$/.test(u))return null;
+  var area=u.match(/^[A-Z]{1,2}/)[0],known=!!(window.ukZone&&window.ukZone(area+"1")),z=window.ukZone?window.ukZone(u):null;
+  return {area:area,full:/\d[A-Z]{2}$/.test(u)&&norm(u).length>=5,ok:known&&!(z&&(z.st==="out"||z.st==="bad"))};}
+function draw(v,list,opt){var t=L(),h="",me=mineFor(v);
+  if(me)h+=row("hs-me",HOME,[me["rq-no"],me["rq-st"]].filter(Boolean).join(" "),t.me+" · "+[me["rq-town"],me["rq-pc"]].filter(Boolean).join(", "),' data-me="1"');
+  if(me){var mk=((me["rq-no"]||"")+" "+(me["rq-st"]||"")).toLowerCase().trim(),mp=norm(me["rq-pc"]);
+    list=list.filter(function(x){var u=String(x.suggestion||"");return !(u.toLowerCase().indexOf(mk+",")===0&&norm(u).slice(-mp.length)===mp);});}
+  hits=list;
+  h+=list.map(function(x,i){var s=String(x.suggestion||""),c=s.lastIndexOf(","),l1=c>0?s.slice(0,c):s,l2=c>0?s.slice(c+1).trim():"",k=l1.lastIndexOf(",");
+    if(k>0){l2=l1.slice(k+1).trim()+", "+l2;l1=l1.slice(0,k);}
+    return row("",PIN,l1,l2,' data-h="'+i+'"');}).join("");
+  if(opt==="out")h+=row("hs-off",OFF,t.out,t.outd,' disabled');
+  if(opt==="pc")h+=row("hs-off",INFO,t.pc,t.pcd,' disabled');
+  if(!h){hide();return;}
+  if(opt!=="out")h+=row("hs-no",PEN,t.no,t.nod,' data-no="1"');
+  box.innerHTML=h;box.hidden=false;box.scrollTop=0;}
+function ask(v){var A=window.AF,p=asPc(v),my=++seq;
+  if(p&&!p.ok){draw(v,[],"out");return;}                    /* zonă neservită: nu întrebăm serviciul */
+  if(!A||!A.on()){var me=mineFor(v);if(me)draw(v,[],"");else hide();return;}
+  A.get(v,p&&p.full,function(list){if(my!==seq)return;
+    if(!list){var m2=mineFor(v);if(m2)draw(v,[],"");else hide();return;}
+    var ok=list.filter(function(x){return A.served(A.pcOf(x.suggestion));});
+    if(p&&p.full)ok.sort(function(a,b){return num(a.suggestion)-num(b.suggestion)||String(a.suggestion).localeCompare(String(b.suggestion));});
+    else ok=ok.slice(0,6);
+    draw(v,ok,(!ok.length&&list.length&&!p)?"pc":"");},p&&p.full?100:(p?8:30));}
+/* cod poștal → MAJUSCULE în timp ce scrie (doar când cursorul e la sfârșit) */
+function fmt(){var v=inp.value,n=v;if(inp.selectionStart!==v.length)return;
+  if(/^[A-Za-z]{1,2}(\d[A-Za-z\d]?(\s?\d[A-Za-z]{0,2})?)?$/.test(v)){n=v.toUpperCase();var m=n.match(/^([A-Z]{1,2}\d[A-Z\d]?)(\d[A-Z]{2})$/);if(m)n=m[1]+" "+m[2];}
+  else if(/^[A-Z]{2}[a-z]/.test(v))n=v.charAt(0)+v.charAt(1).toLowerCase()+v.slice(2);
+  else n=v.replace(/(^|[\s,])([A-Za-z]{1,2}\d[A-Za-z\d]?)\s?(\d[A-Za-z]{2})$/,function(m,a,b,c){return a+b.toUpperCase()+" "+c.toUpperCase();});
+  if(n!==v){inp.value=n;try{inp.setSelectionRange(n.length,n.length);}catch(e){}}}
+function onType(){clearTimeout(timer);var v=inp.value.trim();
+  if(busy)return;
+  if(norm(v).length<3||v.length>70||/\n/.test(v)){hide();return;}
+  var p=asPc(v);timer=setTimeout(function(){ask(v);},p&&!p.ok?0:(p&&p.full?140:280));}
+inp.addEventListener("input",function(e){if(!e.isTrusted){hide();return;}fmt();onType();});
+function dirUk(){var d=document.getElementById("rq-dir");if(d&&d.value!=="ukmd"){d.value="ukmd";d.dispatchEvent(new Event("change",{bubbles:true}));}}
+function open(v){if(!window.fxFill||!window.wzOpen)return;dirUk();inp.blur();var r=document.getElementById("zc-res");if(r)r.hidden=true;
+  window.fxFill(v,function(){setTimeout(function(){var g=window.wzGap?window.wzGap():2;window.wzOpen(g===0?2:g);hide();busy=false;},250);});}
+function manual(){hide();if(gb)gb.click();}
+box.addEventListener("pointerdown",function(e){e.preventDefault();});       /* tastatura rămâne, câmpul nu pierde focusul */
+box.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b||b.disabled||busy)return;
+  if(b.getAttribute("data-no")){manual();return;}
+  if(b.getAttribute("data-me")){var o=saved();if(!o)return;busy=true;var v={};["rq-pc","rq-no","rq-st","rq-town","rq-fn","rq-ln","rq-tel","rq-tel2"].forEach(function(k){if(o[k])v[k]=o[k];});open(v);return;}
+  var i=b.getAttribute("data-h");if(i==null||!hits[+i]||!window.AF)return;
+  busy=true;b.classList.add("hs-busy");var sm=b.querySelector("small");if(sm)sm.textContent=L().load;
+  window.AF.resolve(hits[+i],function(a){
+    if(!a){busy=false;manual();return;}
+    function cap(s){return String(s||"").toLowerCase().replace(/(^|[\s\-'])([a-z])/g,function(m,x,y){return x+y.toUpperCase();});}
+    var house=[a.sub_building_name,a.building_name,a.building_number].filter(Boolean).join(", ")||a.line_1;
+    var st=a.thoroughfare||a.dependant_thoroughfare||(a.building_number?"":a.line_2)||"";
+    inp.value=[house+" "+cap(st),cap(a.post_town),a.postcode].filter(Boolean).join(", ");
+    open({"rq-pc":a.postcode,"rq-no":house,"rq-st":cap(st),"rq-town":cap(a.post_town)});});});
+document.addEventListener("click",function(e){if(box.hidden||busy)return;if(e.target.closest&&(e.target.closest(".hs")||e.target.closest("#zc-w")))return;hide();});
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".lang button"))hide();});
+})();
+</script>
+
 
 <style>
 .ny-b{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;padding:12px 14px;border-radius:16px;background:#fff;border:1.5px solid #e0a100;box-shadow:0 1px 2px rgba(16,24,40,.05);color:#101a33}
