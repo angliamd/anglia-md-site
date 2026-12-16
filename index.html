@@ -4182,7 +4182,7 @@ var kgw=box.querySelector(".pk-kg"),kgn=document.createElement("p");kgn.classNam
 var kgq=document.createElement("p");kgq.className="pk-kq2";var kgr=document.createElement("div");kgr.className="pk-wr";var kgx=document.createElement("button");kgx.type="button";kgx.className="pk-wbtn";
 var IC_Q='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.2 1-1.2 1.9M12 16.6v.01"/></svg>',IC_S='<svg viewBox="0 0 24 24"><path d="M5 20h14l-1.6-11H6.6z"/><path d="M9 9a3 3 0 0 1 6 0M12 13.5l2-2.2"/></svg>',IC_A='<span class="pk-ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>';
 function optHtml(ic,b,sm){return '<span class="pk-wi">'+ic+'</span><span class="pk-ot"><b>'+b+'</b><small>'+sm+'</small></span>'+IC_A;}
-kgr.appendChild(kgx);kgr.appendChild(kgb);kgw.insertBefore(kgq,kgw.firstChild);kgw.insertBefore(kgr,kgq.nextSibling);kgw.classList.add("pk-closed");
+kgr.appendChild(kgx);kgr.appendChild(kgb);kgw.insertBefore(kgq,kgw.firstChild);kgw.insertBefore(kgr,kgq.nextSibling);
 /* pas cu pas: după fiecare alegere ducem clientul la întrebarea următoare */
 function goTo(el){if(!el)return;setTimeout(function(){try{el.scrollIntoView({behavior:"smooth",block:"center"});}catch(e){el.scrollIntoView();}},180);}
 window.pkNext=function(k){goTo(k==="kg"?kgw:box.querySelector(".pk-what"));};
@@ -4191,6 +4191,33 @@ kgx.addEventListener("click",function(){kgx.classList.add("on");goTo(box.querySe
 function dkTxt(){var d=DL();dkb.innerHTML='<span class="pk-dq" aria-hidden="true">?</span>'+d.n;kgb.innerHTML=optHtml(IC_S,d.wb,d.wbs);kgx.innerHTML=optHtml(IC_Q,d.wn,d.wns);kgq.textContent=d.wq;if(dkb.classList.contains("on")){n.value=d.nv;}}
 dkTxt();new MutationObserver(dkTxt).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 setInterval(function(){var k=document.getElementById("pk-kg");if(k&&k.value.trim())kgw.classList.remove("pk-closed");},900);
+/* Pasul 4, aranjare nouă: sus două cartonașe cu fotografie, apoi câte colete, apoi greutatea cu prețul */
+(function(){
+var X={ro:{kl:"Greutate totală",m:"5+"},ru:{kl:"Общий вес",m:"5+"},en:{kl:"Total weight",m:"5+"}};
+function XL(){return X[document.documentElement.lang]||X.ro;}
+var what=box.querySelector(".pk-what");box.insertBefore(what,box.firstChild);box.classList.add("pk-v2");
+var CK='<i class="pw-ck" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 12.5l3.6 3.6 7.4-8"/></svg></i>';
+[["only","img/pk-colete.jpg"],["big","img/pk-mari.jpg"]].forEach(function(a){var b=box.querySelector('[data-pw="'+a[0]+'"]');if(!b)return;var i=b.querySelector(".pk-wi");if(i)i.remove();
+  var ph=document.createElement("span");ph.className="pw-ph";ph.innerHTML='<img src="'+a[1]+'" alt="" width="540" height="360" decoding="async">'+CK;b.insertBefore(ph,b.firstChild);});
+var hd=box.querySelector(".pk-hd");hd.appendChild(dkb);
+var ch=box.querySelector(".pk-ch"),more=document.createElement("button");more.type="button";more.className="pk-m";more.textContent="5+";
+[].forEach.call(ch.querySelectorAll("[data-pk]"),function(b){var v=b.getAttribute("data-pk");if(v!=="1"&&v!=="2"&&v!=="3"&&v!=="4")b.classList.add("pk-x");});
+ch.insertBefore(more,ch.querySelector(".pk-x"));
+more.addEventListener("click",function(e){e.stopPropagation();ch.classList.add("pk-exp");var f=ch.querySelector('[data-pk="5"]');if(f)f.click();});
+setInterval(function(){if(/^(5|6|7|8|9|10\+?)$/.test((n.value||"").trim()))ch.classList.add("pk-exp");},900);
+var row=kgw.querySelector(".pk-row"),inp=row.querySelector(".pk-in"),col=document.createElement("div");col.className="pk-kc";var kl=document.createElement("small");kl.className="pk-kl";
+row.insertBefore(col,inp);col.appendChild(kl);col.appendChild(inp);
+var ar=document.createElement("span");ar.className="pk-to";ar.setAttribute("aria-hidden","true");ar.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';row.insertBefore(ar,row.querySelector(".pk-pr"));
+var hint=document.createElement("p");hint.className="pk-kh2";kgw.appendChild(hint);
+function t2(){kl.textContent=XL().kl;hint.textContent=DL().w;}
+t2();new MutationObserver(t2).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+/* rândurile de jos: mesaj pentru șofer și cum se ambalează */
+var det=document.getElementById("rq-det"),df=det&&det.closest(".field"),db=df&&df.previousElementSibling;
+if(db&&db.classList.contains("more-b")){db.classList.add("pk-rb");var ic=document.createElement("span");ic.className="pk-ri";ic.setAttribute("aria-hidden","true");ic.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4.500 3.500V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>'.replace(/\.500/g,".5");db.insertBefore(ic,db.firstChild);}
+var pl=document.querySelector(".pk-form .pk-link");if(pl){pl.classList.add("pk-rb");var i2=document.createElement("span");i2.className="pk-ri";i2.setAttribute("aria-hidden","true");i2.innerHTML='<svg viewBox="0 0 24 24"><path d="M3.5 8L12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8L12 12.5 20.5 8M12 12.5v8"/></svg>';pl.insertBefore(i2,pl.firstChild);
+  var tx=document.createElement("span");tx.className="pk-rt";while(i2.nextSibling)tx.appendChild(i2.nextSibling);pl.appendChild(tx);var c2=document.createElement("span");c2.className="pk-rc";c2.setAttribute("aria-hidden","true");c2.innerHTML='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';pl.appendChild(c2);
+  var io=new MutationObserver(function(){if(pl.firstChild!==i2||!pl.querySelector(".pk-rt")){io.disconnect();var t=pl.textContent;pl.textContent="";tx.textContent=t;pl.appendChild(i2);pl.appendChild(tx);pl.appendChild(c2);io.observe(pl,{childList:true});}});io.observe(pl,{childList:true});}
+})();
 if(calc)calc.classList.add("pk-calc");
 try{n.type="text";}catch(e){}
 function txt(){var t=L();box.querySelector(".pk-q").textContent=t.q;box.querySelector(".pk-s").textContent=t.s;box.querySelector(".pk-kq").textContent=t.kq;box.querySelector(".pk-kn").textContent=t.kn;box.querySelector(".pk-kf").textContent=t.kf;box.querySelector(".pk-wq").textContent=t.wq;box.querySelector(".pk-w1").textContent=t.w1;box.querySelector(".pk-w1s").textContent=t.w1s;box.querySelector(".pk-w2").textContent=t.w2;box.querySelector(".pk-w2s").textContent=t.w2s;document.getElementById("pk-kg").setAttribute("aria-label",t.kh);}
@@ -5206,6 +5233,53 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
 </script>
 
 
+<style>
+/* ===== Pasul 4, aranjare nouă (pk-v2) ===== */
+.pk-box.pk-v2{background:none;border:0;padding:0;border-radius:0;margin:0 0 6px}
+.pk-v2 .pk-what{margin:0 0 20px;padding:0;border:0}
+.pk-v2 .pk-wq{display:none}
+.pk-v2 .pk-wb{gap:12px}
+.pk-v2 .pk-wb button{position:relative;padding:0 0 12px;gap:0;border-radius:18px;border:1.5px solid #d3dbea;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(16,26,51,.05)}
+.pk-v2 .pk-wb button.on{border-color:#1648c0;background:#fff;box-shadow:0 0 0 3px rgba(22,72,192,.14)}
+.pk-v2 .pw-ph{display:block;position:relative;width:100%;margin:0 0 8px;padding:10px 10px 0;font-size:0;line-height:0;box-sizing:border-box}
+.pk-v2 .pw-ph img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
+.pk-v2 .pw-ck{position:absolute;right:8px;top:8px;width:24px;height:24px;border-radius:50%;border:2px solid #b7c2d8;background:#fff;display:grid;place-items:center;box-sizing:border-box}
+.pk-v2 .pw-ck svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.pk-v2 .pk-wb button.on .pw-ck{background:#1648c0;border-color:#1648c0}
+.pk-v2 .pk-wb button.on .pw-ck svg{opacity:1}
+.pk-v2 .pk-wb button b{padding:0 12px;font-size:1.05rem;line-height:1.2}
+.pk-v2 .pk-wb button small{padding:2px 12px 0;font-size:.84rem}
+.pk-v2 .pk-hd{align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.pk-v2 .pk-ic{display:none}
+.pk-v2 .pk-q{font-size:1.18rem;font-weight:800}
+.pk-v2 .pk-hd .pk-dk{flex:none;height:auto;margin:0;padding:6px 10px;border:0;border-radius:999px;background:none;color:#1648c0;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;white-space:nowrap}
+.pk-v2 .pk-hd .pk-dk.on{background:#1648c0;color:#fff}
+.pk-v2 .pk-hd .pk-dq{display:none}
+.pk-v2 .pk-ch button,.pk-v2 .pk-m{height:54px;border-radius:14px;border:1.5px solid #d3dbea;background:#fff;font:inherit;font-size:1.2rem;font-weight:800;color:#101a33;cursor:pointer;box-shadow:0 1px 2px rgba(16,26,51,.05)}
+.pk-v2 .pk-ch button.on{background:#1648c0;border-color:#1648c0;color:#fff}
+.pk-v2 .pk-ch:not(.pk-exp) .pk-x{display:none}
+.pk-v2 .pk-ch.pk-exp .pk-m{display:none}
+.pk-v2 .pk-kg{margin-top:18px;padding:14px;border:1.5px solid #d3dbea;border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(16,26,51,.05)}
+.pk-v2 .pk-kq,.pk-v2 .pk-wr,.pk-v2 .pk-kq2{display:none!important}
+.pk-v2 .pk-row{align-items:flex-end;gap:10px}
+.pk-v2 .pk-kc{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.pk-v2 .pk-kl,.pk-v2 .pk-pr small{display:block;font-size:.86rem;font-weight:600;color:#51607c}
+.pk-v2 .pk-in{flex:none}
+.pk-v2 .pk-to{flex:none;height:54px;display:grid;place-items:center;color:#7b88a3}
+.pk-v2 .pk-to svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pk-v2 .pk-pr{min-width:92px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.pk-v2 .pk-pr b{font-size:2rem;line-height:54px;font-weight:800;color:#1648c0}
+.pk-v2 .pk-kf{margin:12px 0 0;padding-top:10px;border-top:1px solid #e6ebf3;font-size:.84rem;line-height:1.45}
+.pk-v2 .pk-kh2{margin:6px 0 0;font-size:.84rem;line-height:1.45;color:#51607c}
+.pk-rb{display:flex!important;align-items:center;gap:12px;width:100%;min-height:58px;margin:10px 0 0!important;padding:10px 14px!important;border:1.5px solid #d3dbea!important;border-radius:16px;background:#fff!important;color:#101a33!important;font-weight:700;font-size:1rem;text-decoration:none!important;box-shadow:0 1px 2px rgba(16,26,51,.05);box-sizing:border-box;text-align:left}
+.pk-rb[hidden]{display:none!important}
+.pk-ri{flex:none;width:26px;height:26px;color:#1648c0;display:grid;place-items:center}
+.pk-ri svg,.pk-rc svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pk-rb .more-t,.pk-rt{flex:1;min-width:0}
+.pk-rb .more-p{order:3;background:none;color:#51607c;width:24px;height:24px;font-size:1.5rem;font-weight:400}
+.pk-rc{flex:none;color:#7b88a3;display:grid;place-items:center}
+.pk-form{margin-bottom:0!important}
+</style>
 <style>
 /* Antet: punctele curg în direcția de mers, iar steagul „primește” coletul când ajunge */
 .hx-flow{animation:hxflow 1.5s linear infinite}
