@@ -5084,8 +5084,20 @@ function ask(v){var A=window.AF,p=asPc(v),my=++seq;
     else ok=ok.slice(0,6);
     draw(v,ok,(!ok.length&&list.length&&!p)?"pc":"",p&&p.pc);},p&&p.full?100:(p?8:30));}
 /* cod poștal → MAJUSCULE în timp ce scrie (doar când cursorul e la sfârșit) */
-function fmt(){var v=inp.value,n=v;if(inp.selectionStart!==v.length)return;
-  if(/^[A-Za-z]{1,2}(\d[A-Za-z\d]?(\s?\d[A-Za-z]{0,2})?)?$/.test(v)){n=v.toUpperCase();var m=n.match(/^([A-Z]{1,2}\d[A-Z\d]?)(\d[A-Z]{2})$/);if(m)n=m[1]+" "+m[2];}
+/* pune singur spațiul în codul poștal: E178 → E17 8, IG50 → IG5 0, E16A → E1 6A, W1A1 → W1A 1 */
+function space(u){var m=u.match(/^([A-Z]{1,2})(\d)([A-Z\d]?)([A-Z\d]*)$/);if(!m)return u;
+  var a=m[1],d1=m[2],x=m[3],r=m[4],o="",i="";
+  if(!x)return u;
+  if(/\d/.test(x)){
+    if(/^\d/.test(r)){o=a+d1+x;i=r;}                       /* trei cifre: E17 8 */
+    else if(/^[A-Z]/.test(r)){o=a+d1;i=x+r;}                /* cifră, cifră, literă: E1 6A */
+    else{var z=window.ukZone?window.ukZone(a+d1+x):null,z1=window.ukZone?window.ukZone(a+d1):null;
+      if(z&&z.st==="bad"&&z1&&z1.st!=="bad"){o=a+d1;i=x;}else return u;}   /* IG50: districtul 50 nu există → IG5 0 */
+  }else{if(!r)return u;if(!/^\d/.test(r))return u;o=a+d1+x;i=r;}          /* W1A 1 */
+  return /^\d[A-Z]{0,2}$/.test(i)?o+" "+i:u;}
+function fmt(e){var v=inp.value,n=v;if(inp.selectionStart!==v.length)return;
+  var del=e&&/^delete/.test(e.inputType||"");
+  if(/^[A-Za-z]{1,2}(\d[A-Za-z\d]?(\s?\d[A-Za-z]{0,2})?)?$/.test(v)){n=v.toUpperCase();if(!del&&!/\s/.test(n))n=space(n);}
   else if(/^[A-Z]{2}[a-z]/.test(v))n=v.charAt(0)+v.charAt(1).toLowerCase()+v.slice(2);
   else n=v.replace(/(^|[\s,])([A-Za-z]{1,2}\d[A-Za-z\d]?)\s?(\d[A-Za-z]{2})$/,function(m,a,b,c){return a+b.toUpperCase()+" "+c.toUpperCase();});
   if(n!==v){inp.value=n;try{inp.setSelectionRange(n.length,n.length);}catch(e){}}}
@@ -5093,7 +5105,7 @@ function onType(){clearTimeout(timer);var v=inp.value.trim();
   if(busy)return;
   if(norm(v).length<3||v.length>70||/\n/.test(v)){hide();return;}
   var p=asPc(v);timer=setTimeout(function(){ask(v);},p&&!p.ok?0:(p&&p.full?140:280));}
-inp.addEventListener("input",function(e){if(!e.isTrusted){hide();return;}fmt();onType();});
+inp.addEventListener("input",function(e){if(!e.isTrusted){hide();return;}fmt(e);onType();});
 function dirUk(){var d=document.getElementById("rq-dir");if(d&&d.value!=="ukmd"){d.value="ukmd";d.dispatchEvent(new Event("change",{bubbles:true}));}}
 function open(v){if(!window.fxFill||!window.wzOpen)return;dirUk();inp.blur();var r=document.getElementById("zc-res");if(r)r.hidden=true;
   window.fxFill(v,function(){setTimeout(function(){var g=window.wzGap?window.wzGap():2;window.wzOpen(g===0?2:g);hide();busy=false;},250);});}
