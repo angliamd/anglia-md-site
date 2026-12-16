@@ -4209,7 +4209,13 @@ var row=kgw.querySelector(".pk-row"),inp=row.querySelector(".pk-in"),col=documen
 row.insertBefore(col,inp);col.appendChild(kl);col.appendChild(inp);
 var ar=document.createElement("span");ar.className="pk-to";ar.setAttribute("aria-hidden","true");ar.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';row.insertBefore(ar,row.querySelector(".pk-pr"));
 var hint=document.createElement("p");hint.className="pk-kh2";kgw.appendChild(hint);
-function t2(){kl.textContent=XL().kl;hint.textContent=DL().w;}
+var kt=document.createElement("div");kt.className="pk-kt";col.insertBefore(kt,kl);kt.appendChild(kl);var nk=document.createElement("button");nk.type="button";nk.className="pk-nk";kt.appendChild(nk);
+var kin=document.getElementById("pk-kg");
+function nokg(on){kgw.classList.toggle("pk-nokg",on);nk.classList.toggle("on",on);nk.setAttribute("aria-pressed",on?"true":"false");if(on&&kin&&kin.value){kin.value="";kin.dispatchEvent(new Event("input",{bubbles:true}));}t2();}
+nk.addEventListener("click",function(e){e.stopPropagation();nokg(!kgw.classList.contains("pk-nokg"));});
+if(kin)kin.addEventListener("input",function(){if(kin.value&&kgw.classList.contains("pk-nokg"))nokg(false);});
+var NK={ro:{b:"Nu știu",y:"Cântărim noi la colectare."},ru:{b:"Не знаю",y:"Взвесим сами при заборе."},en:{b:"Not sure",y:"We weigh the parcels at collection."}};
+function t2(){var k=NK[document.documentElement.lang]||NK.ro;kl.textContent=XL().kl;nk.textContent=k.b;hint.textContent=kgw.classList.contains("pk-nokg")?k.y:DL().w;}
 t2();new MutationObserver(t2).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 /* rândurile de jos: mesaj pentru șofer și cum se ambalează */
 var det=document.getElementById("rq-det"),df=det&&det.closest(".field"),db=df&&df.previousElementSibling;
@@ -5159,7 +5165,9 @@ function asPc(v){var u=v.trim().toUpperCase();if(!/^[A-Z]{1,2}\d[A-Z\d]?\s?(\d[A
   c.forEach(function(o){var z=window.ukZone?window.ukZone(o):null;if(z&&(z.st==="ok"||z.st==="co"))ok=true;});
   var m=s0.match(/^([A-Z]{1,2}\d[A-Z\d]?)(\d[A-Z]{2})$/);
   return {area:area,full:full,ok:ok,pc:full&&m?m[1]+" "+m[2]:""};}
-function draw(v,list,opt,fullPc){var t=L(),h="",me=mineFor(v);
+function lift(){var r=wrap.getBoundingClientRect(),hd=document.querySelector(".top"),off=12;if(hd){var ps=getComputedStyle(hd).position;if(ps==="sticky"||ps==="fixed")off+=hd.offsetHeight;}if(r.top>off+24){try{window.scrollTo({top:Math.max(0,window.pageYOffset+r.top-off),behavior:"smooth"});}catch(e){window.scrollTo(0,Math.max(0,window.pageYOffset+r.top-off));}}}
+var zin=document.getElementById("zc-in");if(zin)zin.addEventListener("focus",function(){setTimeout(lift,320);});
+function draw(v,list,opt,fullPc){var t=L(),h="",me=mineFor(v);if(box.hidden)setTimeout(lift,80);
   if(me)h+=row("hs-me",HOME,[me["rq-no"],me["rq-st"]].filter(Boolean).join(" "),t.me+" · "+[me["rq-town"],me["rq-pc"]].filter(Boolean).join(", "),' data-me="1"');
   if(me){var mk=((me["rq-no"]||"")+" "+(me["rq-st"]||"")).toLowerCase().trim(),mp=norm(me["rq-pc"]);
     list=list.filter(function(x){var u=String(x.suggestion||"");var op=norm(window.AF?window.AF.pcOf(u):"");return !(u.toLowerCase().indexOf(mk+",")===0&&op&&mp.indexOf(op)===0);});}
@@ -5271,6 +5279,13 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
 .pk-v2 .pk-pr b{font-size:2rem;line-height:54px;font-weight:800;color:#1648c0}
 .pk-v2 .pk-kf{margin:12px 0 0;padding-top:10px;border-top:1px solid #e6ebf3;font-size:.84rem;line-height:1.45}
 .pk-v2 .pk-kh2{margin:6px 0 0;font-size:.84rem;line-height:1.45;color:#51607c}
+.pk-v2 .pk-kt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px}
+.pk-v2 .pk-nk{flex:none;margin:-4px 0;padding:4px 10px;border:0;border-radius:999px;background:none;color:#1648c0;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;white-space:nowrap}
+.pk-v2 .pk-nk.on{background:#1648c0;color:#fff}
+.pk-v2 .pk-nokg .pk-in{background:#f3f5fa;border-style:dashed}
+.pk-v2 .pk-nokg .pk-in input,.pk-v2 .pk-nokg .pk-in span,.pk-v2 .pk-nokg .pk-to,.pk-v2 .pk-nokg .pk-pr{opacity:.45}
+.pk-v2 .pk-nokg .pk-kh2{margin-top:10px;padding:10px 12px;border-radius:12px;background:#eef3fc;color:#1648c0;font-weight:700;font-size:.92rem}
+.pk-v2 .pk-nokg .pk-kf{display:none}
 .pk-rb{display:flex!important;align-items:center;gap:12px;width:100%;min-height:58px;margin:10px 0 0!important;padding:10px 14px!important;border:1.5px solid #d3dbea!important;border-radius:16px;background:#fff!important;color:#101a33!important;font-weight:700;font-size:1rem;text-decoration:none!important;box-shadow:0 1px 2px rgba(16,26,51,.05);box-sizing:border-box;text-align:left}
 .pk-rb[hidden]{display:none!important}
 .pk-ri{flex:none;width:26px;height:26px;color:#1648c0;display:grid;place-items:center}
