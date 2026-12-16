@@ -4167,23 +4167,25 @@ var N=["1","2","3","4","5","6","7","8","9","10+"];
 box.innerHTML='<div class="pk-hd"><span class="pk-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 16l16-8 16 8v18l-16 8-16-8z" fill="#f4d9a6" stroke="#b0803a" stroke-width="2" stroke-linejoin="round"/><path d="M8 16l16 8 16-8M24 24v18" fill="none" stroke="#b0803a" stroke-width="2" stroke-linejoin="round"/><path d="M15 12.5l16 8v6" fill="none" stroke="#e8c48a" stroke-width="3"/></svg></span><div><b class="pk-q"></b><small class="pk-s"></small></div></div>'+
  '<div class="pk-ch">'+N.map(function(v){return '<button type="button" data-pk="'+v+'"'+(v==="1"?' class="on"':'')+'>'+v+'</button>';}).join("")+'</div>'+
  '<div class="pk-kg"><p class="pk-kq"></p><div class="pk-row"><label class="pk-in"><input id="pk-kg" type="text" inputmode="decimal" autocomplete="off" maxlength="5"><span>kg</span></label><div class="pk-pr"><small class="pk-kn"></small><b id="pk-price">—</b></div></div><p class="pk-kf"></p></div>'+
- '<div class="pk-what"><p class="pk-wq"></p><div class="pk-wb"><button type="button" class="on" data-pw="only"><span>📦</span><b class="pk-w1"></b><small class="pk-w1s"></small></button><button type="button" data-pw="big"><span>🛋️</span><b class="pk-w2"></b><small class="pk-w2s"></small></button></div></div>';
+ '<div class="pk-what"><p class="pk-wq"></p><div class="pk-wb"><button type="button" class="on" data-pw="only"><span class="pk-wi"><svg viewBox="0 0 24 24"><path d="M3.5 8L12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M3.5 8L12 12.5 20.5 8M12 12.5v8"/></svg></span><b class="pk-w1"></b><small class="pk-w1s"></small></button><button type="button" data-pw="big"><span class="pk-wi"><svg viewBox="0 0 24 24"><path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v4H3z"/><path d="M6 17v2M18 17v2"/></svg></span><b class="pk-w2"></b><small class="pk-w2s"></small></button></div></div>';
 nf.parentNode.insertBefore(box,nf);nf.classList.add("more-gone");
 /* nu toți știu câte colete / câte kg: buton „Nu știu” și greutatea doar la cerere */
-var DK={ro:{n:"Nu știu încă",nv:"nu știu încă",w:"Nu aveți cântar? Nu-i nimic — cântărim noi la colectare.",wb:"Știu greutatea",wn:"Nu știu greutatea",wq:"Știți cât cântăresc?"},
-        ru:{n:"Пока не знаю",nv:"пока не знаю",w:"Нет весов? Ничего страшного — взвесим сами при заборе.",wb:"Знаю вес",wn:"Не знаю вес",wq:"Знаете, сколько весят?"},
-        en:{n:"Not sure yet",nv:"not sure yet",w:"No scales? No problem — we weigh the parcels at collection.",wb:"I know the weight",wn:"I don't know",wq:"Do you know the weight?"}};
+var DK={ro:{n:"Nu știu încă",nv:"nu știu încă",w:"Nu aveți cântar? Nu-i nimic — cântărim noi la colectare.",wb:"Știu greutatea",wbs:"Scriu kilogramele și văd prețul",wn:"Nu știu greutatea",wns:"Cântărim noi la colectare",wq:"Știți cât cântăresc?"},
+        ru:{n:"Пока не знаю",nv:"пока не знаю",w:"Нет весов? Ничего страшного — взвесим сами при заборе.",wb:"Знаю вес",wbs:"Введу килограммы и увижу цену",wn:"Не знаю вес",wns:"Взвесим сами при заборе",wq:"Знаете, сколько весят?"},
+        en:{n:"Not sure yet",nv:"not sure yet",w:"No scales? No problem — we weigh the parcels at collection.",wb:"I know the weight",wbs:"Enter the kilograms and see the price",wn:"I don't know the weight",wns:"We weigh the parcels at collection",wq:"Do you know the weight?"}};
 function DL(){return DK[document.documentElement.lang]||DK.ro;}
 var dkb=document.createElement("button");dkb.type="button";dkb.className="pk-dk";dkb.setAttribute("data-pk","?");box.querySelector(".pk-ch").appendChild(dkb);
 var kgw=box.querySelector(".pk-kg"),kgn=document.createElement("p");kgn.className="pk-nw";var kgb=document.createElement("button");kgb.type="button";kgb.className="pk-wbtn";
 var kgq=document.createElement("p");kgq.className="pk-kq2";var kgr=document.createElement("div");kgr.className="pk-wr";var kgx=document.createElement("button");kgx.type="button";kgx.className="pk-wbtn";
-kgr.appendChild(kgx);kgr.appendChild(kgb);kgw.insertBefore(kgq,kgw.firstChild);kgw.insertBefore(kgr,kgq.nextSibling);kgw.insertBefore(kgn,kgr.nextSibling);kgw.classList.add("pk-closed");
+var IC_Q='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.2 1-1.2 1.9M12 16.6v.01"/></svg>',IC_S='<svg viewBox="0 0 24 24"><path d="M5 20h14l-1.6-11H6.6z"/><path d="M9 9a3 3 0 0 1 6 0M12 13.5l2-2.2"/></svg>',IC_A='<span class="pk-ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>';
+function optHtml(ic,b,sm){return '<span class="pk-wi">'+ic+'</span><span class="pk-ot"><b>'+b+'</b><small>'+sm+'</small></span>'+IC_A;}
+kgr.appendChild(kgx);kgr.appendChild(kgb);kgw.insertBefore(kgq,kgw.firstChild);kgw.insertBefore(kgr,kgq.nextSibling);kgw.classList.add("pk-closed");
 /* pas cu pas: după fiecare alegere ducem clientul la întrebarea următoare */
 function goTo(el){if(!el)return;setTimeout(function(){try{el.scrollIntoView({behavior:"smooth",block:"center"});}catch(e){el.scrollIntoView();}},180);}
 window.pkNext=function(k){goTo(k==="kg"?kgw:box.querySelector(".pk-what"));};
 kgb.addEventListener("click",function(){kgx.classList.remove("on");kgw.classList.remove("pk-closed");var k=document.getElementById("pk-kg");if(k)setTimeout(function(){k.focus({preventScroll:true});goTo(kgw);},60);});
 kgx.addEventListener("click",function(){kgx.classList.add("on");goTo(box.querySelector(".pk-what"));});
-function dkTxt(){var d=DL();dkb.textContent=d.n;kgn.textContent=d.w;kgb.textContent=d.wb;kgx.textContent=d.wn;kgq.textContent=d.wq;if(dkb.classList.contains("on")){n.value=d.nv;}}
+function dkTxt(){var d=DL();dkb.innerHTML='<span class="pk-dq" aria-hidden="true">?</span>'+d.n;kgb.innerHTML=optHtml(IC_S,d.wb,d.wbs);kgx.innerHTML=optHtml(IC_Q,d.wn,d.wns);kgq.textContent=d.wq;if(dkb.classList.contains("on")){n.value=d.nv;}}
 dkTxt();new MutationObserver(dkTxt).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 setInterval(function(){var k=document.getElementById("pk-kg");if(k&&k.value.trim())kgw.classList.remove("pk-closed");},900);
 if(calc)calc.classList.add("pk-calc");
@@ -4215,12 +4217,21 @@ if(kg)kg.addEventListener("input",function(){if(document.activeElement!==ki&&ki.
 .pk-ch button{height:50px;border-radius:14px;border:1.5px solid #cdd6e6;background:#f6f8fc;font:inherit;font-size:1.15rem;font-weight:700;color:#101a33;cursor:pointer;transition:all .15s}
 .pk-ch button.on{background:#1648c0;border-color:#1648c0;color:#fff;transform:scale(1.04);box-shadow:0 4px 12px rgba(22,72,192,.25)}
 .pk-kg{margin-top:16px;padding-top:14px;border-top:1px solid #e6ebf3}
-.pk-ch .pk-dk{grid-column:1/-1;font-size:1rem;font-weight:700}
+.pk-ch .pk-dk{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;font-size:1rem;font-weight:700;background:#fff;border-style:dashed;color:#33415c}
+.pk-ch .pk-dk.on{transform:none;border-style:solid}
+.pk-dq{width:22px;height:22px;border-radius:50%;background:#eef2fb;color:#1648c0;display:grid;place-items:center;font-size:.85rem;font-weight:800}
+.pk-dk.on .pk-dq{background:rgba(255,255,255,.22);color:#fff}
+.pk-wi{flex:none;width:44px;height:44px;border-radius:12px;background:#eef2fb;color:#1648c0;display:grid;place-items:center}
+.pk-wi svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pk-ot{flex:1;min-width:0;text-align:left}.pk-ot b{display:block;font-weight:700;font-size:1.02rem;line-height:1.25;color:#101a33}.pk-ot small{display:block;margin-top:2px;font-size:.87rem;line-height:1.3;color:#51607c;font-weight:500}
+.pk-ar{flex:none;color:#9aa6bf}.pk-ar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;display:block}
+.pk-wb button .pk-wi{margin-bottom:8px}
 .pk-nw{margin:0 0 10px;color:#51607c;font-size:.95rem;line-height:1.4}
 .pk-kq2{margin:0 0 10px;font-weight:700;color:#101a33}
-.pk-wr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pk-wbtn{min-height:50px;padding:6px 8px;border:1.5px solid #cdd6e6;border-radius:14px;background:#f6f8fc;color:#101a33;font:inherit;font-weight:700;cursor:pointer}
-.pk-wbtn.on{background:#1648c0;border-color:#1648c0;color:#fff}
+.pk-wr{display:flex;flex-direction:column;gap:10px}
+.pk-wbtn{display:flex;align-items:center;gap:12px;width:100%;min-height:66px;padding:10px 12px;border:1.5px solid #c9d3e6;border-radius:14px;background:#fff;color:#101a33;font:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(16,26,51,.05)}
+.pk-wbtn.on{border-color:#1648c0;background:#f1f5ff;box-shadow:0 0 0 3px rgba(22,72,192,.12)}
+.pk-wbtn.on .pk-wi{background:#1648c0;color:#fff}
 .pk-nw{margin:10px 0 0}
 .pk-kg.pk-closed .pk-kq,.pk-kg.pk-closed .pk-row,.pk-kg.pk-closed .pk-kf{display:none}
 .pk-kg:not(.pk-closed) .pk-nw,.pk-kg:not(.pk-closed) .pk-wr,.pk-kg:not(.pk-closed) .pk-kq2{display:none}
