@@ -4950,6 +4950,7 @@ function draw(q,hits,full){var t=L();
   var any=false,h=hits.map(function(x,i){var s=String(x.suggestion||""),code=pcOf(s),ok=served(code);if(ok)any=true;
     var cut=s.lastIndexOf(","),l1=cut>0?s.slice(0,cut):s,l2=cut>0?s.slice(cut+1).trim():"";
     var k=l1.lastIndexOf(",");if(k>0){l2=l1.slice(k+1).trim()+", "+l2;l1=l1.slice(0,k);}
+    if(full&&okPc())l2=l2.replace(/[A-Z]{1,2}\d[A-Z\d]?(\s*\d[A-Z]{2})?$/i,okPc());
     return ok?'<button type="button" data-h="'+i+'">'+esc(l1)+'<small>'+esc(l2)+'</small></button>'
              :'<button type="button" class="af-out" disabled aria-disabled="true">'+esc(l1)+'<small>'+esc(l2)+' · '+t.out+'</small></button>';}).join("");
   box.innerHTML='<p class="af-msg">'+(full?t.pick:t.sug)+'</p><div class="af-list">'+h+(full&&any?'<button type="button" class="af-no">'+t.no+'</button>':'')+'</div>';
@@ -5052,15 +5053,21 @@ function mineFor(v){var o=saved();if(!o)return null;var n=norm(v),a=((o["rq-no"]
 function num(s){var m=String(s).match(/\d+/);return m?+m[0]:1e9;}
 /* codul scris arată ca un cod poștal? → {area, served, full} */
 function asPc(v){var u=v.trim().toUpperCase();if(!/^[A-Z]{1,2}\d[A-Z\d]?\s?(\d[A-Z]{0,2})?$/.test(u))return null;
-  var area=u.match(/^[A-Z]{1,2}/)[0],known=!!(window.ukZone&&window.ukZone(area+"1")),z=window.ukZone?window.ukZone(u):null;
-  return {area:area,full:/\d[A-Z]{2}$/.test(u)&&norm(u).length>=5,ok:known&&!(z&&(z.st==="out"||z.st==="bad"))};}
-function draw(v,list,opt){var t=L(),h="",me=mineFor(v);
+  var area=u.match(/^[A-Z]{1,2}/)[0],s0=norm(u),c=[],k,ok=false,full=/\d[A-Z]{2}$/.test(u)&&s0.length>=5;
+  /* fără spațiu „IG50” poate fi IG5 + 0…: încercăm toate împărțirile posibile */
+  if(/\s/.test(u))c.push(u.split(/\s+/)[0]);
+  else{if(!full)c.push(s0);for(k=1;k<=3;k++)if(s0.length-k>=2&&/^\d[A-Z]{0,2}$/.test(s0.slice(-k))&&/^[A-Z]{1,2}\d[A-Z\d]?$/.test(s0.slice(0,-k)))c.push(s0.slice(0,-k));}
+  c.forEach(function(o){var z=window.ukZone?window.ukZone(o):null;if(z&&(z.st==="ok"||z.st==="co"))ok=true;});
+  var m=s0.match(/^([A-Z]{1,2}\d[A-Z\d]?)(\d[A-Z]{2})$/);
+  return {area:area,full:full,ok:ok,pc:full&&m?m[1]+" "+m[2]:""};}
+function draw(v,list,opt,fullPc){var t=L(),h="",me=mineFor(v);
   if(me)h+=row("hs-me",HOME,[me["rq-no"],me["rq-st"]].filter(Boolean).join(" "),t.me+" · "+[me["rq-town"],me["rq-pc"]].filter(Boolean).join(", "),' data-me="1"');
   if(me){var mk=((me["rq-no"]||"")+" "+(me["rq-st"]||"")).toLowerCase().trim(),mp=norm(me["rq-pc"]);
-    list=list.filter(function(x){var u=String(x.suggestion||"");return !(u.toLowerCase().indexOf(mk+",")===0&&norm(u).slice(-mp.length)===mp);});}
+    list=list.filter(function(x){var u=String(x.suggestion||"");var op=norm(window.AF?window.AF.pcOf(u):"");return !(u.toLowerCase().indexOf(mk+",")===0&&op&&mp.indexOf(op)===0);});}
   hits=list;
   h+=list.map(function(x,i){var s=String(x.suggestion||""),c=s.lastIndexOf(","),l1=c>0?s.slice(0,c):s,l2=c>0?s.slice(c+1).trim():"",k=l1.lastIndexOf(",");
     if(k>0){l2=l1.slice(k+1).trim()+", "+l2;l1=l1.slice(0,k);}
+    if(fullPc)l2=l2.replace(/[A-Z]{1,2}\d[A-Z\d]?(\s*\d[A-Z]{2})?$/i,fullPc);
     return row("",PIN,l1,l2,' data-h="'+i+'"');}).join("");
   if(opt==="out")h+=row("hs-off",OFF,t.out,t.outd,' disabled');
   if(opt==="pc")h+=row("hs-off",INFO,t.pc,t.pcd,' disabled');
@@ -5075,7 +5082,7 @@ function ask(v){var A=window.AF,p=asPc(v),my=++seq;
     var ok=list.filter(function(x){return A.served(A.pcOf(x.suggestion));});
     if(p&&p.full)ok.sort(function(a,b){return num(a.suggestion)-num(b.suggestion)||String(a.suggestion).localeCompare(String(b.suggestion));});
     else ok=ok.slice(0,6);
-    draw(v,ok,(!ok.length&&list.length&&!p)?"pc":"");},p&&p.full?100:(p?8:30));}
+    draw(v,ok,(!ok.length&&list.length&&!p)?"pc":"",p&&p.pc);},p&&p.full?100:(p?8:30));}
 /* cod poștal → MAJUSCULE în timp ce scrie (doar când cursorul e la sfârșit) */
 function fmt(){var v=inp.value,n=v;if(inp.selectionStart!==v.length)return;
   if(/^[A-Za-z]{1,2}(\d[A-Za-z\d]?(\s?\d[A-Za-z]{0,2})?)?$/.test(v)){n=v.toUpperCase();var m=n.match(/^([A-Z]{1,2}\d[A-Z\d]?)(\d[A-Z]{2})$/);if(m)n=m[1]+" "+m[2];}
