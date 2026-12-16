@@ -4167,12 +4167,29 @@ box.innerHTML='<div class="pk-hd"><span class="pk-ic" aria-hidden="true"><svg vi
  '<div class="pk-kg"><p class="pk-kq"></p><div class="pk-row"><label class="pk-in"><input id="pk-kg" type="text" inputmode="decimal" autocomplete="off" maxlength="5"><span>kg</span></label><div class="pk-pr"><small class="pk-kn"></small><b id="pk-price">—</b></div></div><p class="pk-kf"></p></div>'+
  '<div class="pk-what"><p class="pk-wq"></p><div class="pk-wb"><button type="button" class="on" data-pw="only"><span>📦</span><b class="pk-w1"></b><small class="pk-w1s"></small></button><button type="button" data-pw="big"><span>🛋️</span><b class="pk-w2"></b><small class="pk-w2s"></small></button></div></div>';
 nf.parentNode.insertBefore(box,nf);nf.classList.add("more-gone");
+/* nu toți știu câte colete / câte kg: buton „Nu știu” și greutatea doar la cerere */
+var DK={ro:{n:"Nu știu încă",nv:"nu știu încă",w:"Nu aveți cântar? Nu-i nimic — cântărim noi la colectare.",wb:"Știu greutatea",wn:"Nu știu greutatea",wq:"Știți cât cântăresc?"},
+        ru:{n:"Пока не знаю",nv:"пока не знаю",w:"Нет весов? Ничего страшного — взвесим сами при заборе.",wb:"Знаю вес",wn:"Не знаю вес",wq:"Знаете, сколько весят?"},
+        en:{n:"Not sure yet",nv:"not sure yet",w:"No scales? No problem — we weigh the parcels at collection.",wb:"I know the weight",wn:"I don't know",wq:"Do you know the weight?"}};
+function DL(){return DK[document.documentElement.lang]||DK.ro;}
+var dkb=document.createElement("button");dkb.type="button";dkb.className="pk-dk";dkb.setAttribute("data-pk","?");box.querySelector(".pk-ch").appendChild(dkb);
+var kgw=box.querySelector(".pk-kg"),kgn=document.createElement("p");kgn.className="pk-nw";var kgb=document.createElement("button");kgb.type="button";kgb.className="pk-wbtn";
+var kgq=document.createElement("p");kgq.className="pk-kq2";var kgr=document.createElement("div");kgr.className="pk-wr";var kgx=document.createElement("button");kgx.type="button";kgx.className="pk-wbtn";
+kgr.appendChild(kgx);kgr.appendChild(kgb);kgw.insertBefore(kgq,kgw.firstChild);kgw.insertBefore(kgr,kgq.nextSibling);kgw.insertBefore(kgn,kgr.nextSibling);kgw.classList.add("pk-closed");
+/* pas cu pas: după fiecare alegere ducem clientul la întrebarea următoare */
+function goTo(el){if(!el)return;setTimeout(function(){try{el.scrollIntoView({behavior:"smooth",block:"center"});}catch(e){el.scrollIntoView();}},180);}
+window.pkNext=function(k){goTo(k==="kg"?kgw:box.querySelector(".pk-what"));};
+kgb.addEventListener("click",function(){kgx.classList.remove("on");kgw.classList.remove("pk-closed");var k=document.getElementById("pk-kg");if(k)setTimeout(function(){k.focus({preventScroll:true});goTo(kgw);},60);});
+kgx.addEventListener("click",function(){kgx.classList.add("on");goTo(box.querySelector(".pk-what"));});
+function dkTxt(){var d=DL();dkb.textContent=d.n;kgn.textContent=d.w;kgb.textContent=d.wb;kgx.textContent=d.wn;kgq.textContent=d.wq;if(dkb.classList.contains("on")){n.value=d.nv;}}
+dkTxt();new MutationObserver(dkTxt).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+setInterval(function(){var k=document.getElementById("pk-kg");if(k&&k.value.trim())kgw.classList.remove("pk-closed");},900);
 if(calc)calc.classList.add("pk-calc");
 try{n.type="text";}catch(e){}
 function txt(){var t=L();box.querySelector(".pk-q").textContent=t.q;box.querySelector(".pk-s").textContent=t.s;box.querySelector(".pk-kq").textContent=t.kq;box.querySelector(".pk-kn").textContent=t.kn;box.querySelector(".pk-kf").textContent=t.kf;box.querySelector(".pk-wq").textContent=t.wq;box.querySelector(".pk-w1").textContent=t.w1;box.querySelector(".pk-w1s").textContent=t.w1s;box.querySelector(".pk-w2").textContent=t.w2;box.querySelector(".pk-w2s").textContent=t.w2s;document.getElementById("pk-kg").setAttribute("aria-label",t.kh);}
 txt();new MutationObserver(txt).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 function fire(x){x.dispatchEvent(new Event("input",{bubbles:true}));x.dispatchEvent(new Event("change",{bubbles:true}));}
-box.addEventListener("click",function(e){var w=e.target.closest("[data-pw]");if(w){box.querySelectorAll("[data-pw]").forEach(function(x){x.classList.toggle("on",x===w);});if(w.getAttribute("data-pw")==="big"){location.hash="#calculator";}return;}var b=e.target.closest("[data-pk]");if(!b)return;box.querySelectorAll("[data-pk]").forEach(function(x){x.classList.toggle("on",x===b);});n.value=b.getAttribute("data-pk");fire(n);
+box.addEventListener("click",function(e){var w=e.target.closest("[data-pw]");if(w){box.querySelectorAll("[data-pw]").forEach(function(x){x.classList.toggle("on",x===w);});if(w.getAttribute("data-pw")==="big"){location.hash="#calculator";}return;}var b=e.target.closest("[data-pk]");if(!b)return;box.querySelectorAll("[data-pk]").forEach(function(x){x.classList.toggle("on",x===b);});n.value=b.getAttribute("data-pk")==="?"?DL().nv:b.getAttribute("data-pk");fire(n);if(window.pkNext)window.pkNext(document.getElementById("pk-kg").value.trim()?"what":"kg");
   if(navigator.vibrate)try{navigator.vibrate(8);}catch(_){} });
 var ki=document.getElementById("pk-kg");
 var itm=document.getElementById("tot-items");function price(){var t=document.getElementById("tot-sum"),hasIt=itm&&parseFloat((itm.textContent||"").replace(/[^\d.]/g,""))>0;document.getElementById("pk-price").textContent=(ki.value.trim()||hasIt)&&t?(t.dataset.target||t.textContent):"—";box.querySelector(".pk-kn").textContent=hasIt?L().tot:L().kn;if(hasIt){box.querySelectorAll("[data-pw]").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-pw")==="big");});}}setInterval(price,900);
@@ -4180,6 +4197,7 @@ ki.addEventListener("input",function(){var v=ki.value.replace(",",".").replace(/
   var c=document.getElementById("rq-calc");if(c&&!c.checked&&v){c.checked=true;c.dispatchEvent(new Event("change",{bubbles:true}));}
   setTimeout(price,30);});
 ki.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();ki.blur();}});
+ki.addEventListener("blur",function(){if(ki.value.trim()&&window.pkNext)window.pkNext("what");});
 if(kg)kg.addEventListener("input",function(){if(document.activeElement!==ki&&ki.value!==kg.value){ki.value=kg.value;}setTimeout(price,30);});
 })();</script>
 <style>
@@ -4192,6 +4210,15 @@ if(kg)kg.addEventListener("input",function(){if(document.activeElement!==ki&&ki.
 .pk-ch button{height:50px;border-radius:14px;border:1.5px solid #cdd6e6;background:#f6f8fc;font:inherit;font-size:1.15rem;font-weight:700;color:#101a33;cursor:pointer;transition:all .15s}
 .pk-ch button.on{background:#1648c0;border-color:#1648c0;color:#fff;transform:scale(1.04);box-shadow:0 4px 12px rgba(22,72,192,.25)}
 .pk-kg{margin-top:16px;padding-top:14px;border-top:1px solid #e6ebf3}
+.pk-ch .pk-dk{grid-column:1/-1;font-size:1rem;font-weight:700}
+.pk-nw{margin:0 0 10px;color:#51607c;font-size:.95rem;line-height:1.4}
+.pk-kq2{margin:0 0 10px;font-weight:700;color:#101a33}
+.pk-wr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pk-wbtn{min-height:50px;padding:6px 8px;border:1.5px solid #cdd6e6;border-radius:14px;background:#f6f8fc;color:#101a33;font:inherit;font-weight:700;cursor:pointer}
+.pk-wbtn.on{background:#1648c0;border-color:#1648c0;color:#fff}
+.pk-nw{margin:10px 0 0}
+.pk-kg.pk-closed .pk-kq,.pk-kg.pk-closed .pk-row,.pk-kg.pk-closed .pk-kf{display:none}
+.pk-kg:not(.pk-closed) .pk-nw,.pk-kg:not(.pk-closed) .pk-wr,.pk-kg:not(.pk-closed) .pk-kq2{display:none}
 .pk-kq{margin:0 0 10px;font-weight:700;color:#101a33}
 .pk-row{display:flex;gap:12px;align-items:center}
 .pk-in{flex:1;display:flex;align-items:center;border:1.5px solid #cdd6e6;border-radius:14px;background:#fff;padding:0 14px;height:54px}
