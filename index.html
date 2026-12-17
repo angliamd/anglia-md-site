@@ -4995,21 +4995,24 @@ document.querySelectorAll(".plate>span").forEach(function(sp){new MutationObserv
 .ro-new{border-style:dashed;background:#fff}.ro-new .ro-rt b{color:#1648c0}
 .ro-del{flex:none;width:34px;height:34px;padding:0;border-radius:50%;border:0;background:#f0f3f9;display:grid;place-items:center;cursor:pointer}
 .ro-del svg{width:14px;height:14px;fill:none;stroke:#51607c;stroke-width:2.6;stroke-linecap:round}
-.ro-who{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;margin:0 0 14px;animation:roIn .22s ease}
-.ro-wq{margin:0;font:600 .95rem/1.3 var(--font-b);color:#51607c}
-.ro-wy{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:9px 12px;border:1.5px solid #1648c0;border-radius:14px;background:#fff;color:#101a33;font:inherit;text-align:left;cursor:pointer;box-shadow:0 2px 8px rgba(10,31,77,.07)}
-.ro-wy:active{background:#e8f0ff}
-.ro-wy .ro-rt{flex:1}
-.ro-wb{flex:none;min-width:58px;padding:10px 16px;border-radius:999px;background:#1648c0;color:#fff;font:700 1rem/1 var(--font-b);text-align:center}
-.ro-wn{align-self:flex-start;background:none;border:0;color:#1648c0;font:600 .92rem var(--font-b);padding:6px 4px;cursor:pointer}
+.ro-who{grid-column:1/-1;display:flex;flex-direction:column;gap:12px;margin:0 0 16px;padding:14px;border:1.5px solid #c9d3e6;border-radius:16px;background:#fff;box-shadow:0 2px 8px rgba(10,31,77,.06);animation:roIn .22s ease}
+.ro-wq{margin:0;font:700 1.02rem/1.3 var(--font-b);color:#101a33}
+.ro-wp{display:flex;align-items:center;gap:12px}
+.ro-wp .ro-rt b{font-size:1.05rem}.ro-wp .ro-rt small{font-size:.95rem}
+.ro-wbs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ro-wy,.ro-wn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;font:700 1.05rem/1 var(--font-b);cursor:pointer}
+.ro-wy{border:1.5px solid #1648c0;background:#1648c0;color:#fff}
+.ro-wy svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.ro-wn{border:1.5px solid #aab6cf;background:#fff;color:#101a33}
+.ro-wy:active,.ro-wn:active{transform:scale(.98)}
 </style>
 <script>
 (function(){
 /* Comandă din nou: datele ultimei comenzi rămân doar în telefonul clientului (am_last) */
 var KEY="am_last",F=["rq-pc","rq-no","rq-st","rq-town","rq-fn","rq-ln"],P=["rq-tel","rq-tel2"];
-var TX={ro:{hi:"Bine ați revenit, {n}!",hi0:"Bine ați revenit!",go:"Comandă din nou",alt:"Altă adresă",fg:"Șterge datele mele din acest telefon",nw:"Adresă nouă",del:"Șterge adresa",wq:"Tot dumneavoastră predați coletul?",wy:"Da",wn:"Alt nume sau alt telefon"},
-ru:{hi:"С возвращением, {n}!",hi0:"С возвращением!",go:"Заказать снова",alt:"Другой адрес",fg:"Удалить мои данные с этого телефона",nw:"Новый адрес",del:"Удалить адрес",wq:"Посылку сдаёте тоже вы?",wy:"Да",wn:"Другое имя или другой телефон"},
-en:{hi:"Welcome back, {n}!",hi0:"Welcome back!",go:"Order again",alt:"Different address",fg:"Delete my details from this phone",nw:"New address",del:"Remove address",wq:"Are you handing over the parcel again?",wy:"Yes",wn:"Another name or phone"}};
+var TX={ro:{hi:"Bine ați revenit, {n}!",hi0:"Bine ați revenit!",go:"Comandă din nou",alt:"Altă adresă",fg:"Șterge datele mele din acest telefon",nw:"Adresă nouă",del:"Șterge adresa",wq:"Tot dumneavoastră predați coletul?",wy:"Da",wn:"Nu"},
+ru:{hi:"С возвращением, {n}!",hi0:"С возвращением!",go:"Заказать снова",alt:"Другой адрес",fg:"Удалить мои данные с этого телефона",nw:"Новый адрес",del:"Удалить адрес",wq:"Посылку сдаёте тоже вы?",wy:"Да",wn:"Нет"},
+en:{hi:"Welcome back, {n}!",hi0:"Welcome back!",go:"Order again",alt:"Different address",fg:"Delete my details from this phone",nw:"New address",del:"Remove address",wq:"Are you handing over the parcel again?",wy:"Yes",wn:"No"}};
 function L(){var l=document.documentElement.lang;return TX[l]||TX.ro;}
 function $(i){return document.getElementById(i);}
 function get(){try{var o=JSON.parse(localStorage.getItem(KEY)||"null");return o&&o["rq-pc"]?o:null;}catch(e){return null;}}
@@ -5036,7 +5039,7 @@ window.roAll=function(){return list().map(full);};
 var whoDone=false,whoCard=null;
 function whoOff(){if(whoCard&&whoCard.parentNode)whoCard.parentNode.removeChild(whoCard);whoCard=null;}
 function whoDraw(){if(!whoCard)return;var w=who(),t=L(),nm=[w["rq-fn"],w["rq-ln"]].filter(Boolean).join(" ");
-  whoCard.innerHTML='<p class="ro-wq">'+esc(t.wq)+'</p><button type="button" class="ro-wy"><span class="ro-pin"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></span><span class="ro-rt"><b>'+esc(nm||w["rq-tel"])+'</b>'+(nm?'<small>'+esc(w["rq-tel"])+'</small>':'')+'</span><span class="ro-wb">'+esc(t.wy)+'</span></button><button type="button" class="ro-wn">'+esc(t.wn)+'</button>';
+  whoCard.innerHTML='<p class="ro-wq">'+esc(t.wq)+'</p><div class="ro-wp"><span class="ro-pin"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></span><span class="ro-rt"><b>'+esc(nm||w["rq-tel"])+'</b>'+(nm?'<small>'+esc(w["rq-tel"])+'</small>':'')+'</span></div><div class="ro-wbs"><button type="button" class="ro-wy"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'+esc(t.wy)+'</button><button type="button" class="ro-wn">'+esc(t.wn)+'</button></div>';
   whoCard.querySelector(".ro-wy").onclick=function(){whoDone=true;whoOff();window.fxFill(w);};
   whoCard.querySelector(".ro-wn").onclick=function(){whoDone=true;whoOff();var f=$("rq-fn");if(f)f.focus();};}
 window.roWho=function(){var w=who(),f=$("rq-fn"),tl=$("rq-tel"),d=$("rq-dir");
