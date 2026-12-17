@@ -5718,5 +5718,36 @@ window.addEventListener("load",sync);document.addEventListener("visibilitychange
 .nv-fb{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:#1648c0;font-weight:700;text-decoration:none}
 .nv-fb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
+<style>
+/* Secțiunea „Comandă”: când clientul trimite din Moldova, nu mai arătăm nimic despre Anglia */
+.md-hd{display:none}
+#cerere.is-md>.wrap>h2,#cerere.is-md>.wrap>.lead,#cerere.is-md .wz-entry{display:none!important}
+#cerere.is-md .md-hd{display:flex;align-items:center;gap:14px;margin:0 0 16px}
+.md-hd .md-fl{flex:none;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 1px #e3e8f1,0 4px 10px rgba(10,31,77,.16)}
+.md-hd .md-fl svg{width:52px;height:52px}
+.md-hd .md-tx{flex:1;min-width:0}
+.md-hd h2{margin:0;font-size:1.75rem;line-height:1.15}
+.md-hd small{display:block;color:#51607c;font-size:.95rem;margin-top:2px}
+.md-sw{display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;padding:0;border:0;background:none;color:#1648c0;font:inherit;font-weight:700;cursor:pointer}
+#cerere:not(.is-md) .md-sw{display:none}
+</style>
+<script>
+/* Moldova: titlul secțiunii devine „Trimit din Moldova”; cardul Angliei dispare. Orice eroare => rămâne ca înainte. */
+(function(){
+  try{
+    var sec=document.getElementById("cerere"),F=document.getElementById("rq");if(!sec||!F)return;
+    var w=sec.querySelector(".wrap"),h=document.createElement("div");h.className="md-hd";
+    h.innerHTML='<span class="md-fl" aria-hidden="true"><svg viewBox="0 0 60 60" aria-hidden="true"><defs><clipPath id="cMD4"><circle cx="30" cy="30" r="28"/></clipPath></defs><g clip-path="url(#cMD4)"><rect width="20" height="60" fill="#0046AE"/><rect x="20" width="20" height="60" fill="#FFD200"/><rect x="40" width="20" height="60" fill="#CC092F"/><use href="#md-stema" x="20.5" y="18" width="19" height="24"/></g><circle cx="30" cy="30" r="28" fill="none" stroke="#fff" stroke-width="3"/></svg></span><div class="md-tx"><h2></h2><small></small></div>';
+    var sw=document.createElement("button");sw.type="button";sw.className="md-sw";sw.innerHTML='<span aria-hidden="true">‹</span><span></span>';
+    w.insertBefore(h,w.firstChild);w.insertBefore(sw,h.nextSibling);
+    var TT={ro:["Trimit din Moldova","Chișinău și raioane","Trimit din Anglia"],ru:["Отправляю из Молдовы","Кишинёв и районы","Отправляю из Англии"],en:["Sending from Moldova","Chișinău and districts","Sending from England"]};
+    function txt(){var t=TT[document.documentElement.lang]||TT.ro;h.querySelector("h2").textContent=t[0];h.querySelector("small").textContent=t[1];sw.lastChild.textContent=t[2];}
+    new MutationObserver(txt).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+    function sync(){sec.classList.toggle("is-md",F.classList.contains("md-open"));}
+    new MutationObserver(sync).observe(F,{attributes:true,attributeFilter:["class"]});sync();txt();
+    sw.addEventListener("click",function(){var b=document.querySelector(".wz-e-uk");F.classList.remove("md-open");if(b)b.click();});
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
