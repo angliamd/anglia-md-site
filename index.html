@@ -3000,6 +3000,7 @@ note_ochair:"Choose the chair type. If you enter the size, the category is check
       a.push("*" + O.tot + ": " + totalText() + "*" + (last.agree ? " (" + s("plus_agree") + ")" : ""));
       a.push("_" + O.cond + "_");
     }
+    a.push("", "✅ " + ({ro:"Sunt de acord cu regulile de transport ANGLIA.MD.",ru:"С правилами перевозки ANGLIA.MD согласен(на).",en:"I agree to the ANGLIA.MD transport rules."}[lang] || "Sunt de acord cu regulile de transport ANGLIA.MD."));
     a.push("", L, "_" + O.foot + "_");
     $("rq-send").href = WA + "&text=" + encodeURIComponent(a.join("\n"));
     var MT = {
@@ -4417,21 +4418,21 @@ ro:{stp:"Pasul {n} din 3",next:"Continuă",skip:"Continuă",back:"Înapoi",close
  quick:"⚡ Aveți adresa într-un mesaj? Lipiți-o aici",
  r:{a:"Adresa",d:"Ziua",c:"Contact",p:"Colete",pr:"Preț estimat"},ed:"Modifică",needDay:"Alegeți ziua colectării",
  eT:"Comandă colectarea din Anglia",eS:"3 pași simpli · aproximativ un minut",eUk:"Comandă colectarea",eMd:"Trimit din Moldova",cont:"Continuă comanda →",
- f:{est:"Preț estimat",prl:"Preț",from:"de la £20",send:"Trimite comanda",ag:"Comanda pleacă prin WhatsApp, cu mesajul gata scris. Trimițând-o, sunteți de acord cu {r}.",rl:"regulile de transport",pt:"Ce trimiteți?",ps:"Opțional — colete, obiecte mari, greutate și preț",pn:"Colete: {n}",big:"obiecte mari",who:"Cine predă coletul",calc:"Calculează ›"}},
+ f:{est:"Preț estimat",prl:"Preț",from:"de la £20",send:"Trimite comanda",ag:"Comanda pleacă prin WhatsApp, cu mesajul gata scris. Trimițând-o, confirmați că sunteți de acord cu {r}.",rl:"regulile de transport",pt:"Ce trimiteți?",ps:"Opțional — colete, obiecte mari, greutate și preț",pn:"Colete: {n}",big:"obiecte mari",who:"Cine predă coletul",calc:"Calculează ›"}},
 ru:{stp:"Шаг {n} из 3",next:"Продолжить",skip:"Продолжить",back:"Назад",close:"Закрыть",
  t:["Откуда забрать посылки?","Когда приехать?","Ваша заявка","Что отправляете?","Проверьте и отправьте"],
  s:["Адрес забора в Англии","Выберите день, когда мы приезжаем в ваш район","Напишем вам в WhatsApp, чтобы подтвердить заявку","Необязательно — поможет нам подготовить место в машине","Всё верно? Отправьте заявку в WhatsApp"],
  quick:"⚡ Адрес есть в сообщении? Вставьте его сюда",
  r:{a:"Адрес",d:"День",c:"Контакт",p:"Посылки",pr:"Примерная цена"},ed:"Изменить",needDay:"Выберите день забора",
  eT:"Заявка на забор из Англии",eS:"3 простых шага · примерно минута",eUk:"Оформить забор",eMd:"Отправляю из Молдовы",cont:"Продолжить заявку →",
- f:{est:"Примерная цена",prl:"Цена",from:"от £20",send:"Отправить заявку",ag:"Заявка уходит через WhatsApp, сообщение уже написано. Отправляя её, вы соглашаетесь с {r}.",rl:"правилами перевозки",pt:"Что отправляете?",ps:"Необязательно — посылки, крупные вещи, вес и цена",pn:"Посылок: {n}",big:"крупные вещи",who:"Кто передаёт посылку",calc:"Рассчитать ›"}},
+ f:{est:"Примерная цена",prl:"Цена",from:"от £20",send:"Отправить заявку",ag:"Заявка уходит через WhatsApp, сообщение уже написано. Отправляя её, вы подтверждаете согласие с {r}.",rl:"правилами перевозки",pt:"Что отправляете?",ps:"Необязательно — посылки, крупные вещи, вес и цена",pn:"Посылок: {n}",big:"крупные вещи",who:"Кто передаёт посылку",calc:"Рассчитать ›"}},
 en:{stp:"Step {n} of 3",next:"Continue",skip:"Continue",back:"Back",close:"Close",
  t:["Where do we collect from?","When should we come?","Your booking","What are you sending?","Check and send"],
  s:["Collection address in England","Choose the day we come to your area","We'll message you on WhatsApp to confirm","Optional — helps us plan space in the van","All correct? Send your booking on WhatsApp"],
  quick:"⚡ Address in a message? Paste it here",
  r:{a:"Address",d:"Day",c:"Contact",p:"Parcels",pr:"Estimated price"},ed:"Edit",needDay:"Choose the collection day",
  eT:"Book a collection from England",eS:"3 simple steps · about a minute",eUk:"Book a collection",eMd:"Sending from Moldova",cont:"Continue booking →",
- f:{est:"Estimated price",prl:"Price",from:"from £20",send:"Send booking",ag:"The booking goes via WhatsApp, message ready. By sending it you agree to {r}.",rl:"the transport rules",pt:"What are you sending?",ps:"Optional — parcels, large items, weight and price",pn:"Parcels: {n}",big:"large items",who:"Who hands over the parcel",calc:"Calculate ›"}}};
+ f:{est:"Estimated price",prl:"Price",from:"from £20",send:"Send booking",ag:"The booking goes via WhatsApp, message ready. By sending it you confirm you agree to {r}.",rl:"the transport rules",pt:"What are you sending?",ps:"Optional — parcels, large items, weight and price",pn:"Parcels: {n}",big:"large items",who:"Who hands over the parcel",calc:"Calculate ›"}}};
 function L(){return T[document.documentElement.lang]||T.ro;}
 function $(i){return document.getElementById(i);}
 var F=$("rq");if(!F)return;
@@ -4985,6 +4986,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 .mdr-chk{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:10px 0 0;padding:11px 12px;border:1.5px solid #c9d6f2;border-radius:12px;background:#f1f5fe;color:#12357f;font:700 .93rem/1.35 var(--font-b);text-align:left;cursor:pointer}
 .mdr-chk svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 p.mdr-chk.bad{display:block;border-color:#f0b4ae;background:#fff3f2;color:#b42318;cursor:default}
+.mdr-warned>p.mdr-chk.bad:first-child{margin:0 0 12px;font-size:1rem}
 .md-help{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
 .md-help[hidden]{display:none}
 .md-help a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:6px 8px;border-radius:14px;text-decoration:none;color:#fff;line-height:1.2}
@@ -5045,12 +5047,13 @@ function find(q){var k=key(q);if(k.length<3)return [];
   var lim=k.length>=7?2:1;var fz=ALL.filter(function(x){return any(x,function(z){return lev(z,k)<=lim||lev(z.slice(0,k.length),k)<=lim;});}).slice(0,6);fz.fuzzy=true;return fz;}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function card(x){var t=L(),r=x.r,tm=x.t?(x.t==="?"?'<span class="mdr-sun" style="background:#eef1f6;color:#51607c">'+t.conf+'</span>':'<span class="mdr-time">'+esc(x.t)+'</span>'):'<span class="mdr-sun">'+t.sun+'</span>';
-  return '<div class="mdr-card"><div class="mdr-top"><span class="mdr-day">'+t.day+'</span><span>'+t.route+' '+esc(r.name)+'</span></div>'+
+  var ck=chk(t),ckBad=ck.indexOf("mdr-chk bad")>-1;
+  return '<div class="mdr-card'+(ckBad?' mdr-warned':'')+'">'+(ckBad?ck:'')+'<div class="mdr-top"><span class="mdr-day">'+t.day+'</span><span>'+t.route+' '+esc(r.name)+'</span></div>'+
   '<div class="mdr-name">'+esc(x.n)+'</div><div class="mdr-r">'+esc(x.ra)+'</div>'+
   '<div class="mdr-row">'+tm+'<span class="mdr-pl">'+(x.pl?esc(x.pl):(x.t?"":esc(t.sunT)))+'</span></div>'+
   '<div class="mdr-call"><span class="mdr-r">'+(r.drv?t.drv:t.ct)+'</span><b>'+(r.drv?esc(r.drv)+' · ':'')+esc(r.telTxt)+'</b><div class="mdr-btns">'+
   '<a class="mdr-tel" href="tel:+'+r.tel+'">'+t.call+'</a><a class="mdr-wa" target="_blank" rel="noopener" href="https://wa.me/'+r.tel+'">WhatsApp</a><a class="mdr-vb" href="viber://chat?number=%2B'+r.tel+'">Viber</a></div></div>'+
-  (r.prov?'<p class="mdr-alt" style="font-weight:700;color:#7a4d00">'+t.pv+'</p>':'')+'<p class="mdr-note mdr-warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h3l1.5 4-2 1.5a11 11 0 0 0 6.4 6.4l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3z"/></svg><span>'+(r.drv?t.note:t.note2)+'</span></p>'+chk(t)+'<p class="mdr-alt">'+t.alt+'</p></div>';}
+  (r.prov?'<p class="mdr-alt" style="font-weight:700;color:#7a4d00">'+t.pv+'</p>':'')+'<p class="mdr-note mdr-warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3h3l1.5 4-2 1.5a11 11 0 0 0 6.4 6.4l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3z"/></svg><span>'+(r.drv?t.note:t.note2)+'</span></p>'+(ckBad?'':ck)+'<p class="mdr-alt">'+t.alt+'</p></div>';}
 function chk(t){var f=document.getElementById("rq-mdpc");f=f&&f.closest(".field");if(!f||f.classList.contains("ok"))return "";if(f.classList.contains("bad"))return '<p class="mdr-chk bad">'+t.chkbad+'</p>';return '<button type="button" class="mdr-chk">'+t.chk+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>';}
 var inp=document.getElementById("rq-place");if(!inp)return;
 var box=document.createElement("div");box.className="mdr";box.id="md-route";box.hidden=true;
@@ -5628,5 +5631,32 @@ window.addEventListener("load",sync);document.addEventListener("visibilitychange
 #rq.wz-on:not(.pk-open) #pk-box,#rq.wz-on:not(.pk-open) [data-wzpk]{display:none!important}
 .wz[data-step="3"] #rq.pk-open .pk-link{display:flex!important}
 </style>
+<style>
+.wz.kb .wz-ag{display:none}
+.wz.kb .wz-foot{padding-top:8px;padding-bottom:8px}
+.wz.kb .wz-snd #rq-send,.wz.kb .wz-sx,.wz.kb .wz-next{min-height:50px}
+.wz.kb .wz-pr b{font-size:1.4rem}.wz.kb .wz-pr b.from{font-size:1.1rem}
+</style>
+<script>
+/* Tastatura pe telefon: fereastra comenzii ocupă doar partea vizibilă a ecranului, deci bara de jos (preț + buton) rămâne deasupra tastaturii. Orice eroare => rămâne ca înainte. */
+(function(){
+  try{
+    var vv=window.visualViewport,W=document.getElementById("wz");if(!vv||!W)return;var raf=0;
+    function reset(){if(W.classList.contains("kb")||W.style.height){W.style.height="";W.style.top="";W.style.bottom="";W.classList.remove("kb");}}
+    function fit(){raf=0;
+      if(W.hidden||!W.classList.contains("open")){reset();return;}
+      if(vv.scale&&Math.abs(vv.scale-1)>0.05){reset();return;}            /* clientul a mărit pagina cu degetele */
+      var full=window.innerHeight,h=vv.height;
+      if(full-h>120&&h>200){
+        var was=W.classList.contains("kb");
+        W.style.height=Math.round(h)+"px";W.style.top=Math.round(vv.offsetTop)+"px";W.style.bottom="auto";W.classList.add("kb");
+        if(!was){var a=document.activeElement;if(a&&W.contains(a)&&/INPUT|TEXTAREA/.test(a.tagName))setTimeout(function(){try{a.scrollIntoView({block:"center",behavior:"smooth"});}catch(e){}},80);}
+      }else reset();}
+    function q(){if(!raf)raf=requestAnimationFrame(fit);}
+    vv.addEventListener("resize",q);vv.addEventListener("scroll",q);window.addEventListener("orientationchange",q);
+    new MutationObserver(q).observe(W,{attributes:true,attributeFilter:["class","hidden"]});
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
