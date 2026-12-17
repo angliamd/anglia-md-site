@@ -4188,7 +4188,7 @@ function mount(box,v,onPick){
   else if(z.d.length>1){var a1=ds.filter(function(x){return x.w===6;})[0],a2=ds.filter(function(x){return x.w===0;})[0],f=[a1,a2].filter(Boolean).sort(function(p,q){return p.i-q.i;});
     function opt(x){return tile(z,x);}
     h+='<p class="dp-q">'+t.which+'</p><div class="dp-os dp-tiles">'+f.map(opt).join("")+(f.length>1?'<button type="button" class="dp-opt dp-any" data-any="1"><span class="dp-cal dp-cal2"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span class="dp-ot"><b>'+esc(t.any)+'</b><small>'+esc(t.anyd)+'</small></span><span class="dp-ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></button>':'')+'</div><button type="button" class="dp-o dp-lnk">'+t.other+'</button>';}
-  else {var x=ds[0];h+='<p class="dp-t">'+(z.d[0]===6?t.sat1:t.sun1)+(z.n==="col"?" "+t.col:"")+'</p><div class="dp-os dp-tiles">'+tile(z,x)+'</div><button type="button" class="dp-o dp-lnk">'+t.other+'</button>';}
+  else {var x=ds[0];h+='<p class="dp-t">'+(z.d[0]===6?t.sat1:t.sun1)+(z.n==="col"?" "+t.col:"")+'</p><div class="dp-os dp-tiles">'+tile(z,x)+'<button type="button" class="dp-o dp-alt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4"/></svg><b>'+t.other+'</b></button></div>';}
   h+='</div>'+note;box.innerHTML=h;
   box.querySelectorAll("[data-iso]").forEach(function(b){b.onclick=function(){var x=ds.filter(function(y){return iso(y.d)===b.getAttribute("data-iso");})[0];SEL={a:a,iso:iso(x.d),txt:label(z,x)};box._cal=0;mount(box,box._v,box._cb);if(onPick)onPick(SEL);};});
   var an=box.querySelector("[data-any]");if(an)an.onclick=function(){var q=ds.filter(function(y){return y.w===6;})[0],r=ds.filter(function(y){return y.w===0;})[0],f2=[q,r].filter(Boolean).sort(function(m,n){return m.i-n.i;});if(!f2.length)return;
@@ -5924,10 +5924,13 @@ IDS.forEach(function(id){var x=document.getElementById(id);if(!x)return;var f=x.
 .dp-tiles>.dp-leaf:nth-child(2){animation-delay:.07s}
 @media (prefers-reduced-motion:reduce){.dp-tiles>.dp-leaf{animation:none}}
 /* în fereastra de comandă: fără „foaie” în jur și fără a doua întrebare (titlul pasului o pune deja) */
-.wz .dp{background:none;border:0;padding:0}
+.wz .dp{background:none;border:0;padding:0 0 8px}
 .wz .dp>.dp-q:has(+.dp-tiles){display:none}
-/* o singură zi în zonă: fila ocupă tot rândul, cu săgeată */
-.dp-tiles>.dp-leaf:only-child::after{content:"";position:absolute;right:16px;bottom:18px;width:11px;height:11px;border-right:2.5px solid #1648c0;border-top:2.5px solid #1648c0;transform:rotate(45deg)}
+/* o singură zi în zonă: fila rămâne de mărime normală, alături — „Altă dată” */
+.dp-alt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1.5px dashed #b4c1dc;border-radius:18px;background:rgba(255,255,255,.55);color:#1648c0;font:inherit;cursor:pointer;padding:12px;min-height:0;transition:transform .15s ease,background .2s}
+.dp-alt:active{transform:scale(.97);background:#fff}
+.dp-alt svg{width:30px;height:30px;fill:none;stroke:#1648c0;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dp-alt b{font-weight:700;font-size:1rem}
 .dp .dp-t{font-size:1rem;color:#33415c;margin:0 0 10px}
 .wz .dp .dp-any{box-shadow:0 2px 8px rgba(16,26,51,.06)!important}
 @media (max-width:350px){.dp-leaf .dp-dd{font-size:1.8rem}.dp-leaf .dp-hh{font-size:.74rem;margin:8px 8px 10px;padding:4px 7px 4px 5px;gap:4px}.dp-leaf .dp-wd,.dp-leaf .dp-dd,.dp-leaf .dp-pt{padding-left:10px;padding-right:10px}}
