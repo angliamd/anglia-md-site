@@ -5298,6 +5298,12 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
 .hs .hs-me{background:#f1f5ff}
 .hs .hs-me .hs-i{background:#1648c0;color:#fff}
 .hs .hs-off{background:#f6f7fa;cursor:default}
+/* zonă neservită: roșu calm, ca omul să vadă imediat */
+.hs .hs-off.hs-out{background:#fdf1f0;opacity:1}
+.hs .hs-off.hs-out b{color:#b3261e;font-weight:800}
+.hs .hs-off.hs-out small{color:#5a2a26}
+.hs .hs-off.hs-out .hs-i{background:#f6d5d1;color:#b3261e}
+.hs:has(.hs-out){border-color:#e3a29b}
 .hs .hs-off b{color:#8a94a8;font-weight:600}
 .hs .hs-off .hs-i{background:#eceff4;color:#98a2b3}
 .hs .hs-no b{color:#1648c0}
@@ -5348,7 +5354,7 @@ function draw(v,list,opt,fullPc){var t=L(),h="",me=mineFor(v);if(box.hidden)setT
     if(k>0){l2=l1.slice(k+1).trim()+", "+l2;l1=l1.slice(0,k);}
     if(fullPc)l2=l2.replace(/[A-Z]{1,2}\d[A-Z\d]?(\s*\d[A-Z]{2})?$/i,fullPc);
     return row("",PIN,l1,l2,' data-h="'+i+'"');}).join("");
-  if(opt==="out")h+=row("hs-off",OFF,t.out,t.outd,' disabled');
+  if(opt==="out")h+=row("hs-off hs-out",OFF,t.out,t.outd,' disabled');
   if(opt==="pc")h+=row("hs-off",INFO,t.pc,t.pcd,' disabled');
   if(!h){hide();return;}
   if(opt!=="out")h+=row("hs-no",PEN,t.no,t.nod,' data-no="1"');
