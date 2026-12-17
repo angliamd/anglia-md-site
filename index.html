@@ -5156,6 +5156,8 @@ window.mdRoute={find:find,key:key};
 .af-list button small{display:block;color:#51607c;font-weight:500;font-size:.85rem}
 .af-list button.af-no{color:#1648c0;border-bottom:0}
 .af-msg{margin-top:6px;font-size:.9rem;color:#51607c}
+.af-msg.af-bad{color:#b3261e;background:#fdf1f0;border:1px solid #e3a29b;border-radius:12px;padding:10px 12px;font-weight:600}
+.field.af-nf .fx-msg{display:none}
 .af-list button.af-out,.af-list button.af-out small{color:#98a2b3}
 .ord .field.af-on.bad input{border-color:#1648c0;background:#fff}
 .field.af-on.bad .fx-msg{display:none}
@@ -5168,9 +5170,9 @@ window.mdRoute={find:find,key:key};
    dintr-o zonă în care venim. Adresele din alte zone apar gri și nu pot fi alese.
    KEY gol = nimic nu apare, formularul merge ca înainte. */
 var KEY="ak_IQKLZ8RktHHOZtxpbK0jwM59OrhKw",API="https://api.ideal-postcodes.co.uk/v1/";
-var T={ro:{go:"Găsește adresa după codul poștal",load:"Căutăm adresele…",pick:"Alegeți adresa:",sug:"Alegeți adresa sau scrieți mai departe:",out:"nu venim în această zonă",no:"Adresa mea nu e în listă — o scriu eu",nf:"Nu am găsit adrese pentru acest cod. Scrieți nr. casei și strada.",err:"Căutarea nu merge acum. Scrieți nr. casei și strada."},
-ru:{go:"Найти адрес по индексу",load:"Ищем адреса…",pick:"Выберите адрес:",sug:"Выберите адрес или пишите дальше:",out:"в этот район не ездим",no:"Моего адреса нет в списке — напишу сам",nf:"Адресов для этого индекса не нашли. Напишите номер дома и улицу.",err:"Поиск сейчас не работает. Напишите номер дома и улицу."},
-en:{go:"Find address by postcode",load:"Looking up addresses…",pick:"Choose your address:",sug:"Choose your address or keep typing:",out:"we don't cover this area",no:"My address isn't listed — I'll type it",nf:"No addresses found for this postcode. Type the house number and street.",err:"Lookup isn't working right now. Type the house number and street."}};
+var T={ro:{go:"Găsește adresa după codul poștal",load:"Căutăm adresele…",pick:"Alegeți adresa:",sug:"Alegeți adresa sau scrieți mai departe:",out:"nu venim în această zonă",no:"Adresa mea nu e în listă — o scriu eu",nfp:"Nu găsim acest cod poștal. Verificați dacă e scris corect. Dacă e corect, scrieți nr. casei și strada.",nf:"Nu am găsit adrese pentru acest cod. Scrieți nr. casei și strada.",err:"Căutarea nu merge acum. Scrieți nr. casei și strada."},
+ru:{go:"Найти адрес по индексу",load:"Ищем адреса…",pick:"Выберите адрес:",sug:"Выберите адрес или пишите дальше:",out:"в этот район не ездим",no:"Моего адреса нет в списке — напишу сам",nfp:"Такого индекса не находим. Проверьте, правильно ли он написан. Если правильно — напишите номер дома и улицу.",nf:"Адресов для этого индекса не нашли. Напишите номер дома и улицу.",err:"Поиск сейчас не работает. Напишите номер дома и улицу."},
+en:{go:"Find address by postcode",load:"Looking up addresses…",pick:"Choose your address:",sug:"Choose your address or keep typing:",out:"we don't cover this area",no:"My address isn't listed — I'll type it",nfp:"We can't find this postcode. Check it's typed correctly. If it is, type the house number and street.",nf:"No addresses found for this postcode. Type the house number and street.",err:"Lookup isn't working right now. Type the house number and street."}};
 function L(){return T[document.documentElement.lang]||T.ro;}
 var pc=document.getElementById("rq-pc");if(!pc)return;
 var fld=pc.closest(".field"),box=document.createElement("div");box.className="af";box.hidden=true;fld.appendChild(box);
@@ -5185,7 +5187,7 @@ function okPc(){var v=pc.value.trim().toUpperCase();return fld.classList.contain
 /* venim acolo? doar zonele confirmate (ok / Colchester) pot fi alese */
 function served(code){var z=window.ukZone?window.ukZone(code):null;return !!z&&(z.st==="ok"||z.st==="co");}
 function pcOf(txt){var m=String(txt||"").toUpperCase().match(/([A-Z]{1,2}\d[A-Z\d]?)(?:\s*(\d[A-Z]{2}))?\s*$/);return m?(m[1]+(m[2]?" "+m[2]:"")):"";}
-function hide(){fld.classList.remove("af-on");box.hidden=true;box.innerHTML="";box._res=null;box._hits=null;shown="";}
+function hide(){fld.classList.remove("af-on","af-nf");box.hidden=true;box.innerHTML="";box._res=null;box._hits=null;shown="";}
 function btn(){var t=L();return '<button type="button" class="af-go"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>'+t.go+'</button>';}
 function focusNo(){var n=document.getElementById("rq-no");if(n&&!n.disabled)n.focus({preventScroll:true});}
 function fill(a){if(!a||!served(a.postcode)){hide();return;}
@@ -5212,7 +5214,8 @@ function look(){var v=okPc(),t=L();if(!v)return;
 /* --- sugestii în timp ce scrie (gratuit) --- */
 function num(s){var m=String(s).match(/\d+/);return m?+m[0]:1e9;}
 function draw(q,hits,full){var t=L();
-  if(!hits.length){if(full&&okPc()){box.innerHTML=btn();box.hidden=false;}else hide();return;}
+  fld.classList.remove("af-nf");
+  if(!hits.length){if(full&&okPc()){box.innerHTML='<p class="af-msg af-bad">'+t.nfp+'</p>';box._hits=null;box._res=null;box.hidden=false;fld.classList.add("af-nf");}else hide();return;}
   if(full)hits=hits.slice().sort(function(a,b){return num(a.suggestion)-num(b.suggestion)||String(a.suggestion).localeCompare(String(b.suggestion));});
   var any=false,h=hits.map(function(x,i){var s=String(x.suggestion||""),code=pcOf(s),ok=served(code);if(ok)any=true;
     var cut=s.lastIndexOf(","),l1=cut>0?s.slice(0,cut):s,l2=cut>0?s.slice(cut+1).trim():"";
@@ -5315,9 +5318,9 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
    Serviciul e întrebat doar când codul scris e dintr-o zonă în care venim; 1 căutare se consumă doar la alegerea unei adrese. */
 var inp=document.getElementById("zc-in"),wrap=document.getElementById("zc-w"),gb=document.getElementById("zc-go");
 if(!inp||!wrap)return;
-var T={ro:{me:"Adresa mea",out:"Nu venim în această zonă",outd:"Verificați codul poștal sau scrieți-ne pe WhatsApp",pc:"Nu găsim această adresă",pcd:"Verificați ce ați scris sau scrieți codul poștal, ex. IG11 0DS",no:"Nu găsesc adresa",nod:"O scriu eu, pas cu pas",load:"Se completează…"},
-ru:{me:"Мой адрес",out:"В этот район мы не ездим",outd:"Проверьте индекс или напишите нам в WhatsApp",pc:"Не находим такой адрес",pcd:"Проверьте, что написали, или введите индекс, напр. IG11 0DS",no:"Не нахожу адрес",nod:"Напишу сам, по шагам",load:"Заполняем…"},
-en:{me:"My address",out:"We don't cover this area",outd:"Check the postcode or message us on WhatsApp",pc:"We can't find this address",pcd:"Check what you typed or enter the postcode, e.g. IG11 0DS",no:"Can't find my address",nod:"I'll type it step by step",load:"Filling in…"}};
+var T={ro:{me:"Adresa mea",out:"Nu venim în această zonă",outd:"Verificați codul poștal sau scrieți-ne pe WhatsApp",nf:"Nu găsim acest cod poștal",nfd:"Verificați dacă e scris corect, ex. IG11 0DS",pc:"Nu găsim această adresă",pcd:"Verificați ce ați scris sau scrieți codul poștal, ex. IG11 0DS",no:"Nu găsesc adresa",nod:"O scriu eu, pas cu pas",load:"Se completează…"},
+ru:{me:"Мой адрес",out:"В этот район мы не ездим",outd:"Проверьте индекс или напишите нам в WhatsApp",nf:"Такого индекса не находим",nfd:"Проверьте, правильно ли он написан, напр. IG11 0DS",pc:"Не находим такой адрес",pcd:"Проверьте, что написали, или введите индекс, напр. IG11 0DS",no:"Не нахожу адрес",nod:"Напишу сам, по шагам",load:"Заполняем…"},
+en:{me:"My address",out:"We don't cover this area",outd:"Check the postcode or message us on WhatsApp",nf:"We can't find this postcode",nfd:"Check it's typed correctly, e.g. IG11 0DS",pc:"We can't find this address",pcd:"Check what you typed or enter the postcode, e.g. IG11 0DS",no:"Can't find my address",nod:"I'll type it step by step",load:"Filling in…"}};
 function L(){return T[document.documentElement.lang]||T.ro;}
 var box=document.createElement("div");box.className="hs";box.hidden=true;wrap.parentNode.insertBefore(box,wrap.nextSibling);
 var PIN='<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
@@ -5356,6 +5359,7 @@ function draw(v,list,opt,fullPc){var t=L(),h="",me=mineFor(v);if(box.hidden)setT
     return row("",PIN,l1,l2,' data-h="'+i+'"');}).join("");
   if(opt==="out")h+=row("hs-off hs-out",OFF,t.out,t.outd,' disabled');
   if(opt==="pc")h+=row("hs-off",INFO,t.pc,t.pcd,' disabled');
+  if(opt==="nf")h+=row("hs-off hs-out",INFO,t.nf,t.nfd,' disabled');     /* serviciul a răspuns: cod complet, zero adrese → codul nu există */
   if(!h){hide();return;}
   if(opt!=="out")h+=row("hs-no",PEN,t.no,t.nod,' data-no="1"');
   box.innerHTML=h;box.hidden=false;box.scrollTop=0;}
@@ -5368,6 +5372,7 @@ function ask(v){var sm=window.pcSmart?window.pcSmart(v):null;if(sm)v=sm.text.tri
   if(!A||!A.on()){var me=mineFor(v);if(me)draw(v,[],"");else hide();return;}
   A.get(v,p&&p.full,function(list){if(my!==seq)return;
     if(!list){var m2=mineFor(v);if(m2)draw(v,[],"");else hide();return;}
+    if(p&&p.full&&!list.length){draw(v,[],"nf");return;}
     var ok=list.filter(function(x){return A.served(A.pcOf(x.suggestion));});
     if(!p)ok=ok.filter(function(x){return fits(v,x.suggestion);});      /* fără potriviri „după ureche”: tot ce a scris clientul trebuie să se regăsească în adresă */
     if(p&&p.full)ok.sort(function(a,b){return num(a.suggestion)-num(b.suggestion)||String(a.suggestion).localeCompare(String(b.suggestion));});
