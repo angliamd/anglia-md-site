@@ -4588,12 +4588,12 @@ function next(){if(step>=3){if(document.activeElement&&document.activeElement.bl
   if(!valid(step))return;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   var n=step+1;if(n===2){var dp=F.querySelector(".dp-f");if(!dp||dp.hidden)n=3;}show(Math.min(3,n));}
 function back(){if(step===1){close();return;}var n=step-1;if(n===2){var dp=F.querySelector(".dp-f");if(!dp||dp.hidden)n=1;}show(n,true);}
-function open(at){if(isOpen){show(at||1);return;}
+function open(at,nf){if(isOpen){show(at||1,nf);return;}
   var d=$("rq-dir");if(d&&d.value!=="ukmd"){d.value="ukmd";d.dispatchEvent(new Event("change",{bubbles:true}));}
   assign();slot.appendChild(F);F.classList.add("wz-on");F.classList.remove("md-open");
   W.hidden=false;isOpen=true;document.documentElement.classList.add("wz-lock");W.classList.remove("q-open");setTimeout(function(){W.classList.toggle("has-addr",okF("rq-pc"));},60);
   requestAnimationFrame(function(){W.classList.add("open");});
-  show(at||1);}
+  show(at||1,nf);}
 function close(){if(!isOpen)return;sendHome();W.classList.remove("open");isOpen=false;document.documentElement.classList.remove("wz-lock");
   setTimeout(function(){W.hidden=true;F.classList.remove("wz-on");HOME.insertBefore(F,NEXT);},260);}
 window.wzOpen=open;window.wzClose=close;window.wzGap=firstGap;
@@ -5437,7 +5437,9 @@ function onType(){clearTimeout(timer);var v=inp.value.trim();
 inp.addEventListener("input",function(e){if(!e.isTrusted){hide();return;}fmt(e);onType();});
 function dirUk(){var d=document.getElementById("rq-dir");if(d&&d.value!=="ukmd"){d.value="ukmd";d.dispatchEvent(new Event("change",{bubbles:true}));}}
 function open(v){if(!window.fxFill||!window.wzOpen)return;dirUk();inp.blur();var r=document.getElementById("zc-res");if(r)r.hidden=true;
-  window.fxFill(v,function(){setTimeout(function(){var g=window.wzGap?window.wzGap():2;window.wzOpen(g===0?2:g);hide();busy=false;},250);});}
+  /* clientul vede pasul 1: adresa se completează singură, bifele apar pe rând; mai departe apasă el „Continuă” */
+  window.wzOpen(1,true);hide();
+  setTimeout(function(){window.fxFill(v,function(){busy=false;});},420);}
 function manual(){hide();if(gb)gb.click();}
 box.addEventListener("pointerdown",function(e){e.preventDefault();});       /* tastatura rămâne, câmpul nu pierde focusul */
 box.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b||b.disabled||busy)return;
@@ -5886,5 +5888,21 @@ window.addEventListener("load",sync);document.addEventListener("visibilitychange
 .zc-st li+li::before{content:"";width:14px;height:1.5px;background:#c9d3e6;margin-right:2px}
 @media (max-width:350px){.zc-st{gap:5px}.zc-st li{font-size:.74rem;gap:4px}.zc-st li b{width:19px;height:19px;font-size:.7rem}.zc-st li+li::before{display:none}}
 </style>
+<style>
+/* cât timp omul scrie, câmpul rămâne neutru; bifa verde apare când a terminat */
+.ord .field.fx-typing.ok input{border-color:#1648c0;background:#fff}
+.field.fx-typing.ok .fx-ok{opacity:0;transform:scale(.4)}
+.field.fx-typing.ok .fx-ok path{animation:none}
+</style>
+<script>
+(function(){
+var IDS=["rq-fn","rq-ln","rq-no","rq-st","rq-town","rq-place"],T={};
+IDS.forEach(function(id){var x=document.getElementById(id);if(!x)return;var f=x.closest(".field");if(!f)return;
+  function done(){clearTimeout(T[id]);f.classList.remove("fx-typing");}
+  x.addEventListener("input",function(e){if(!e.isTrusted){done();return;}f.classList.add("fx-typing");clearTimeout(T[id]);T[id]=setTimeout(done,1600);});
+  x.addEventListener("blur",done);x.addEventListener("change",done);
+  x.addEventListener("keydown",function(e){if(e.key==="Enter")done();});});
+})();
+</script>
 </body>
 </html>
