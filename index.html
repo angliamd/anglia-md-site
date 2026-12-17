@@ -1089,14 +1089,14 @@ body.calc-view .bar,body.typing .bar{transform:translateY(120%);opacity:0;pointe
 </header>
 <nav class="nav" aria-label="Meniu">
   <div class="wrap">
+    <a href="#cerere" data-i18n="nav_request">Comandă</a>
     <a href="#program" data-i18n="nav_program">Program</a>
     <a href="#preturi" data-i18n="nav_prices">Prețuri</a>
     <a href="#calculator" data-i18n="nav_calc">Calculator</a>
-    <a href="#orase" data-i18n="nav_cities">Orașe</a>
+    <a href="#orase" data-i18n="nav_cities">Zone în Anglia</a>
     <a href="#ambalare" data-i18n="nav_pack">Ambalare</a>
     <a href="#ghiduri" data-i18n="nav_guides">Sfaturi</a>
     <a href="#intrebari" data-i18n="nav_faq">Întrebări</a>
-    <a href="#cerere" data-i18n="nav_request">Cerere</a>
     <a href="#contacte" data-i18n="nav_contacts">Contacte</a>
   </div>
 </nav>
@@ -1536,9 +1536,9 @@ body.calc-view .bar,body.typing .bar{transform:translateY(120%);opacity:0;pointe
   <div class="wrap">
     <h2 data-i18n="how_h">Cum trimiteți un colet din Anglia</h2>
     <ol class="steps">
-      <li><div><h3 data-i18n="how1_h">Verificați dacă venim la dumneavoastră</h3><p data-i18n="how1_p">Scrieți codul poștal în verificarea de sus.</p></div></li>
-      <li><div><h3 data-i18n="how2_h">Aflați prețul</h3><p data-i18n="how2_p">Calculatorul arată costul după greutate. Colet până la 13 kg: £20.</p></div></li>
-      <li><div><h3 data-i18n="how3_h">Trimiteți-ne adresa</h3><p data-i18n="how3_p">Pe WhatsApp: adresa completă, codul poștal și câte colete aveți.</p></div></li>
+      <li><div><h3 data-i18n="how1_h">Scrieți adresa sau codul poștal</h3><p data-i18n="how1_p">Sus pe pagină. Vedeți pe loc dacă venim în zona dumneavoastră.</p></div></li>
+      <li><div><h3 data-i18n="how2_h">Alegeți ziua</h3><p data-i18n="how2_p">Sâmbătă sau duminică — vă arătăm zilele în care venim la dumneavoastră.</p></div></li>
+      <li><div><h3 data-i18n="how3_h">Trimiteți comanda</h3><p data-i18n="how3_p">Numele și telefonul — și gata. Comanda ajunge la noi pe WhatsApp, scrisă deja. Prețul îl vedeți înainte să trimiteți: până la 13 kg — £20.</p></div></li>
       <li><div><h3 data-i18n="how4_h">Venim noi</h3><p data-i18n="how4_p">Sâmbăta, iar în unele zone duminica. Coletul pleacă cu transportul nostru, fără intermediari.</p></div></li>
     </ol>
   </div>
@@ -1778,7 +1778,7 @@ body.calc-view .bar,body.typing .bar{transform:translateY(120%);opacity:0;pointe
 (function(){
   var T = {
     ru: {
-      nav_program:"Расписание", nav_prices:"Цены", nav_cities:"Города", nav_faq:"Вопросы", nav_request:"Заявка", nav_contacts:"Контакты",
+      nav_program:"Расписание", nav_prices:"Цены", nav_cities:"Зоны в Англии", nav_faq:"Вопросы", nav_request:"Заказ", nav_contacts:"Контакты",
       eyebrow:"С 2014 года · рейсы каждую неделю",
       h1_a:"Молдова", h1_b:"Англия",
       hero_sub:"Перевозка посылок между Молдовой и Англией с 2014 года. В Англии забираем с адреса, в Молдове принимаем и выдаём посылки в нашем пункте в Кишинёве и через водителей в районах.",
@@ -1822,9 +1822,9 @@ body.calc-view .bar,body.typing .bar{transform:translateY(120%);opacity:0;pointe
       city_london:"Лондон",
       ct_md:"В районы посылки развозят наши региональные водители — до ближайшего населённого пункта по маршруту. Доставку на дом согласовывайте напрямую с местным водителем: она зависит от его маршрута и свободного времени.",
       how_h:"Как отправить посылку из Англии",
-      how1_h:"Проверьте, приезжаем ли мы к вам", how1_p:"Введите индекс в проверке вверху страницы.",
-      how2_h:"Узнайте цену", how2_p:"Калькулятор покажет цену по весу. Посылка до 13 кг: £20.",
-      how3_h:"Пришлите адрес", how3_p:"В WhatsApp: полный адрес, индекс и сколько у вас мест.",
+      how1_h:"Напишите адрес или индекс", how1_p:"Вверху страницы. Сразу увидите, приезжаем ли мы в ваш район.",
+      how2_h:"Выберите день", how2_p:"Суббота или воскресенье — покажем дни, когда приезжаем к вам.",
+      how3_h:"Отправьте заявку", how3_p:"Имя и телефон — и всё. Заявка придёт нам в WhatsApp уже написанной. Цену видите до отправки: до 13 кг — £20.",
       how4_h:"Мы приедем", how4_p:"В субботу, а в некоторых районах в воскресенье. Посылка едет нашим транспортом, без посредников.",
       no_h:"Что мы не возим",
       no1:"Опасные вещества: химикаты, горючие жидкости, газы",
@@ -1870,7 +1870,7 @@ body.calc-view .bar,body.typing .bar{transform:translateY(120%);opacity:0;pointe
       ru_ok:"Я прочитал правила и согласен", ru_need:"Отметьте согласие с правилами, чтобы получить расчёт.",
     },
     en: {
-      nav_program:"Schedule", nav_prices:"Prices", nav_cities:"Cities", nav_faq:"Questions", nav_request:"Request", nav_contacts:"Contacts",
+      nav_program:"Schedule", nav_prices:"Prices", nav_cities:"Areas in England", nav_faq:"Questions", nav_request:"Book", nav_contacts:"Contacts",
       eyebrow:"Since 2014 · a run every week",
       h1_a:"Moldova", h1_b:"England",
       hero_sub:"Parcel transport between Moldova and England since 2014. In England we collect from your address; in Moldova we receive and hand out parcels at our Chișinău point and through our district drivers.",
@@ -1914,9 +1914,9 @@ body.calc-view .bar,body.typing .bar{transform:translateY(120%);opacity:0;pointe
       city_london:"London",
       ct_md:"In the districts, our regional drivers take parcels to the nearest locality on their route. Home delivery is arranged directly with the local driver, depending on the route and their availability.",
       how_h:"How to send a parcel from England",
-      how1_h:"Check that we come to you", how1_p:"Type your postcode in the check at the top.",
-      how2_h:"Find out the price", how2_p:"The calculator shows the cost by weight. Parcel up to 13 kg: £20.",
-      how3_h:"Send us your address", how3_p:"On WhatsApp: full address, postcode and how many items.",
+      how1_h:"Type your address or postcode", how1_p:"At the top of the page. You see straight away if we come to your area.",
+      how2_h:"Choose the day", how2_p:"Saturday or Sunday — we show the days we come to you.",
+      how3_h:"Send the booking", how3_p:"Your name and phone — that's it. The booking reaches us on WhatsApp, already written. You see the price before sending: up to 13 kg — £20.",
       how4_h:"We come to you", how4_p:"On Saturday, and in some areas on Sunday. Your parcel travels with our own transport, no middlemen.",
       no_h:"What we do not carry",
       no1:"Dangerous substances: chemicals, flammable liquids, gases",
@@ -5748,6 +5748,12 @@ window.addEventListener("load",sync);document.addEventListener("visibilitychange
     sw.addEventListener("click",function(){var b=document.querySelector(".wz-e-uk");F.classList.remove("md-open");if(b)b.click();});
   }catch(e){}
 })();
+</script>
+<script>
+/* Meniul „Comandă” duce la câmpul de comandă de sus (același loc din care se comandă), nu la secțiunea de jos */
+(function(){try{document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('.nav a[href="#cerere"]');if(!a)return;var c=document.querySelector(".zc-hero");if(!c)return;e.preventDefault();e.stopPropagation();
+  var b=document.body;b.classList.remove("nav-open");var bg=document.querySelector(".hx-burger");if(bg)bg.setAttribute("aria-expanded","false");
+  var y=c.getBoundingClientRect().top+scrollY-12;window.scrollTo({top:Math.max(0,y),behavior:"smooth"});},true);}catch(e){}})();
 </script>
 </body>
 </html>
