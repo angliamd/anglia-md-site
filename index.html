@@ -570,7 +570,8 @@ input:focus,select:focus,textarea:focus{background:#fff;box-shadow:0 0 0 2px var
 .hx-wa{background:linear-gradient(180deg,#22b04b,#0f8a35);box-shadow:0 8px 18px rgba(15,138,53,.3)}
 .hx-call{background:linear-gradient(180deg,#2457e6,#1238b5);box-shadow:0 8px 18px rgba(18,56,181,.3)}
 @media (max-width:370px){.hx-dir strong{font-size:1.12rem}.hx-cta small{font-size:.74rem}.hx-tiles a{font-size:.74rem}}
-@media (min-width:900px){.hx-art{height:220px}.hx-dirs,.hx-calc,.hx-tiles,.hx-cta{max-width:760px;margin-left:auto;margin-right:auto}.hx-calc,.hx-tiles,.hx-cta{margin-top:16px}}
+@media (min-width:900px){.hx-art{height:220px}.hx-dirs,.hx-calc,.hx-tiles,.hx-cta{max-width:760px;margin-left:auto;margin-right:auto}.hx-calc,.hx-tiles,.hx-cta{margin-top:16px}
+.uk-cta a{animation:none!important}}
 
 .hero.hx h1.hx-t{display:block!important;flex-direction:row!important;text-transform:none!important;font-size:clamp(2.3rem,10.2vw,4.4rem)!important;margin-top:8px!important;gap:0!important;white-space:nowrap}
 .hx-art{height:170px}
@@ -1526,9 +1527,11 @@ body.calc-view .bar,body.typing .bar{transform:translateY(120%);opacity:0;pointe
         <details class="rg"><summary data-i18n="uk_q4">Cum iau legătura cu echipa?</summary><div class="rgb"><p data-i18n="uk_a4">Dacă șoferul este la volan sau descarcă marfa, este posibil să nu răspundă imediat. Pentru detalii despre adresa dumneavoastră, scrieți pe WhatsApp-ul companiei și includeți codul poștal. Pentru orele de întâlnire, întârzieri și modificări de traseu, verificați canalul oficial înainte de a porni.</p><p data-i18n="uk_a4b">Pe WhatsApp ne puteți scrie oricând, 24/7. Telefonic ne puteți suna zilnic între 07:00 și 23:00.</p></div></details>
         <details class="rg"><summary data-i18n="uk_q5">Cât costă colectarea de la adresă?</summary><div class="rgb"><p data-i18n="uk_a5">În zonele deservite din Anglia, colectarea de la adresă este inclusă în tariful de transport. Costul minim al transportului cu ridicare de la adresă este de £20. Tarifele de bază pentru coletele obișnuite au rămas neschimbate din 2014.</p></div></details>
       </div>
-      <div class="cta" style="margin-top:16px">
-        <a class="btn btn-wa" href="https://api.whatsapp.com/send?phone=37378686058" target="_blank" rel="noopener" data-i18n="uk_wa">Scrieți echipei pe WhatsApp · +373 78686058</a>
-        <a class="btn btn-ghost" href="https://whatsapp.com/channel/0029Vb95NDM1HspyfpuMqN3R" target="_blank" rel="noopener" data-i18n="uk_ch">Urmăriți anunțurile de pe canalul oficial ANGLIA.MD</a>
+      <!-- contacte jos: aceleași butoane ca sus (numărul scris frumos), vechile texte uk_wa/uk_ch rămân în dicționar -->
+      <div class="hx-cta uk-cta">
+      <a class="hx-wa" href="https://api.whatsapp.com/send?phone=37378686058" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c.3 2.6 2.6 5.3 5.5 6l1.2-1.3-1.8-1-1 .8c-1-.5-2-1.5-2.4-2.5l.8-1-1-1.8z"/></svg><span><b>WhatsApp</b><small>+373 78 686 058</small></span></a>
+      <a class="hx-call" href="tel:+37367370887"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h3l1.5 5-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 5 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4.5 5a2 2 0 0 1 2-2z"/></svg><span><b data-i18n="hx_call">Sună</b><small>+373 67 370 887</small></span></a>
+      <a class="hx-ch" href="https://whatsapp.com/channel/0029Vb95NDM1HspyfpuMqN3R" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l6 4V6L7 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span><b data-i18n="hx_ch">Canalul WhatsApp ANGLIA.MD</b><small data-i18n="hx_ch_s">Orele de sosire, programul și noutățile — urmăriți canalul</small></span><span class="hx-ch-go" data-i18n="hx_ch_go">Urmărește</span></a>
       </div>
     </div>
   </div>
