@@ -3006,7 +3006,7 @@ note_ochair:"Choose the chair type. If you enter the size, the category is check
       repRows().forEach(function(r){ a.push("• " + r[0] + " — " + r[1]); });
       a.push("*" + O.tot + ": " + totalText() + "*" + (last.agree ? " (" + s("plus_agree") + ")" : "") + (report ? " · Nr. " + report.code : ""));
     }
-    a.push("", "✅ " + ({ro:"Sunt de acord cu regulile de transport ANGLIA.MD.",ru:"С правилами перевозки ANGLIA.MD согласен(на).",en:"I agree to the ANGLIA.MD transport rules."}[lang] || "Sunt de acord cu regulile de transport ANGLIA.MD."));
+    /* acordul cu regulile nu se mai scrie în mesaj (17.12.2026): rămâne textul de sub butonul „Trimite comanda” */
     $("rq-send").href = WA + "&text=" + encodeURIComponent(a.join("\n"));
     var MT = {
       ro:{h:"CERERE · MOLDOVA → ANGLIA", hi:"Bună ziua! Doresc să trimit un colet din Moldova în Anglia.", from:"De unde trimit", to:"Destinatarul în Anglia", tue:"Cea mai apropiată primire", tueT:"marți, {d} · punctul din Chișinău, str. Ismail 101 (10:00–18:00)", ask:"Vă rog să-mi spuneți unde și cum pot preda coletul.", nopl:"— (vă spun pe WhatsApp)"},
