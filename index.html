@@ -5309,6 +5309,7 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
 .hs .hs-off.hs-out small{color:#5a2a26}
 .hs .hs-off.hs-out .hs-i{background:#c62f26;color:#fff}
 .hs:has(.hs-out){border-color:#e3a29b}
+.hs .hs-nf .hs-i svg{stroke-width:3;width:24px;height:24px}
 .hs .hs-off b{color:#8a94a8;font-weight:600}
 .hs .hs-off .hs-i{background:#eceff4;color:#98a2b3}
 .hs .hs-no b{color:#1648c0}
@@ -5329,7 +5330,8 @@ var PIN='<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5
     HOME='<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg>',
     OFF='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 18L18 6"/></svg>',
     PEN='<svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg>',
-    INFO='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/></svg>';
+    INFO='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/></svg>',
+    WARN='<svg viewBox="0 0 24 24"><path d="M12 6v8M12 18v.01"/></svg>';
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function norm(v){return String(v||"").toUpperCase().replace(/\s+/g,"");}
 function row(cls,ic,b,s,attr){return '<button type="button" class="'+cls+'"'+(attr||"")+'><span class="hs-i">'+ic+'</span><span class="hs-t"><b>'+esc(b)+'</b>'+(s?'<small>'+esc(s)+'</small>':'')+'</span></button>';}
@@ -5361,7 +5363,7 @@ function draw(v,list,opt,fullPc){var t=L(),h="",me=mineFor(v);if(box.hidden)setT
     return row("",PIN,l1,l2,' data-h="'+i+'"');}).join("");
   if(opt==="out")h+=row("hs-off hs-out",OFF,t.out,t.outd,' disabled');
   if(opt==="pc")h+=row("hs-off",INFO,t.pc,t.pcd,' disabled');
-  if(opt==="nf")h+=row("hs-off hs-out",INFO,t.nf,t.nfd,' disabled');     /* serviciul a răspuns: cod complet, zero adrese → codul nu există */
+  if(opt==="nf")h+=row("hs-off hs-out hs-nf",WARN,t.nf,t.nfd,' disabled');     /* serviciul a răspuns: cod complet, zero adrese → codul nu există */
   if(!h){hide();return;}
   if(opt!=="out")h+=row("hs-no",PEN,t.no,t.nod,' data-no="1"');
   box.innerHTML=h;box.hidden=false;box.scrollTop=0;}
