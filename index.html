@@ -4548,7 +4548,7 @@ new MutationObserver(function(){txt();}).observe(document.documentElement,{attri
 function summary(){var t=L(),tel=window.fxPhone?window.fxPhone("rq-tel"):v("rq-tel"),tel2=window.fxPhone?window.fxPhone("rq-tel2"):v("rq-tel2");
   var addr=[(v("rq-st")?v("rq-no")+" "+(window.adrSt?window.adrSt(v("rq-no"),v("rq-st")):v("rq-st")):(/^\d/.test(v("rq-no"))?({ro:"Nr. ",ru:"дом ",en:"No. "}[document.documentElement.lang]||"Nr. "):"")+v("rq-no")),v("rq-town"),v("rq-pc")].filter(Boolean).join(", ");
   var rows=[[t.r.a,addr,1]];if(v("rq-date"))rows.push([t.r.d,v("rq-date"),2]);
-  W.querySelector(".wz-sum").innerHTML='<div class="wz-card">'+rows.map(function(r){return '<div class="wz-row"><div><small>'+r[0]+'</small><span>'+esc(r[1])+'</span></div><button type="button" class="wz-ed" data-go="'+r[2]+'" aria-label="'+t.ed+'" title="'+t.ed+'">'+t.ed+'</button></div>';}).join("")+'</div><p class="wz-lab">'+esc(t.f.who)+'</p>';}
+  W.querySelector(".wz-sum").innerHTML='<div class="wz-card">'+rows.map(function(r){return '<div class="wz-row"><i class="wz-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M7 12.5l3.2 3.2L17 9"/></svg></i><div><small>'+r[0]+'</small><span>'+esc(r[1])+'</span></div><button type="button" class="wz-ed" data-go="'+r[2]+'" aria-label="'+t.ed+'" title="'+t.ed+'">'+t.ed+'</button></div>';}).join("")+'</div><p class="wz-lab">'+esc(t.f.who)+'</p>';}
 
 /* ---------- ultimul ecran (pasul 3): contact + colete + trimitere; prețul și butonul stau mereu jos ---------- */
 var SND=W.querySelector(".wz-snd"),SX=W.querySelector(".wz-sx"),PRS=W.querySelector(".wz-pr small"),PRB=W.querySelector(".wz-pr b"),PRI=W.querySelector(".wz-pr i"),AG=W.querySelector(".wz-ag");
@@ -4649,8 +4649,9 @@ html.wz-lock,html.wz-lock body{overflow:hidden}
 .wz-quick{display:none;border:0;background:none;color:#1648c0;font:inherit;font-weight:700;padding:0 0 14px;cursor:pointer;text-align:left}
 .wz[data-step="1"] .wz-quick{display:block}
 .wz-sum{display:none}.wz[data-step="3"] .wz-sum{display:block}
-.wz-card{background:#fff;border:1.5px solid #dfe5ef;border-radius:18px;padding:4px 16px;margin-bottom:16px}
-.wz-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #eef1f6}.wz-row:first-child{border-top:0}
+.wz-card{background:#f4fbf7;border:1.5px solid #12b76a;border-radius:18px;padding:4px 14px;margin-bottom:16px}
+.wz-ok{flex:none;width:24px;height:24px;display:block}.wz-ok svg{width:24px;height:24px;display:block}.wz-ok circle{fill:#12b76a}.wz-ok path{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.wz-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #d3eedf}.wz-row:first-child{border-top:0}
 .wz-row>div{flex:1;min-width:0}.wz-row small{display:block;color:#51607c;font-size:.8rem}.wz-row span{display:block;color:#101a33;font-weight:600;word-wrap:break-word}
 .wz-ed{border:0;background:none;color:#1648c0;font:inherit;font-weight:700;cursor:pointer;padding:6px}
 /* form inside the wizard */
