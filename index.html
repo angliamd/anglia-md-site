@@ -5887,6 +5887,10 @@ window.addEventListener("load",sync);document.addEventListener("visibilitychange
 .wz.kb .wz-foot{padding-top:8px;padding-bottom:8px}
 .wz.kb .wz-snd #rq-send,.wz.kb .wz-sx,.wz.kb .wz-next{min-height:50px}
 .wz.kb .wz-pr b{font-size:1.4rem}.wz.kb .wz-pr b.from{font-size:1.1rem}
+/* 21.12.2026: cât timp clientul alege adresa din listă (tastatura deschisă), bara de jos dispare — lista ocupă tot locul până la tastatură.
+   După ce alege adresa (lista se închide) bara „Continuă” revine. */
+.wz.kb:has(.field.af-on #rq-pc:focus) .wz-foot{display:none}
+.wz.kb .field.af-on .af-list{max-height:none}
 </style>
 <script>
 /* Tastatura pe telefon: fereastra comenzii ocupă doar partea vizibilă a ecranului, deci bara de jos (preț + buton) rămâne deasupra tastaturii. Orice eroare => rămâne ca înainte. */
@@ -5901,10 +5905,13 @@ window.addEventListener("load",sync);document.addEventListener("visibilitychange
       if(full-h>120&&h>200){
         var was=W.classList.contains("kb");
         W.style.height=Math.round(h)+"px";W.style.top=Math.round(vv.offsetTop)+"px";W.style.bottom="auto";W.classList.add("kb");
-        if(!was){var a=document.activeElement;if(a&&W.contains(a)&&/INPUT|TEXTAREA/.test(a.tagName))setTimeout(function(){try{a.scrollIntoView({block:"center",behavior:"smooth"});}catch(e){}},80);}
+        if(!was){var a=document.activeElement;if(a&&W.contains(a)&&/INPUT|TEXTAREA/.test(a.tagName))setTimeout(function(){try{if(a.id==="rq-pc")(a.closest(".field")||a).scrollIntoView({block:"start",behavior:"smooth"});else a.scrollIntoView({block:"center",behavior:"smooth"});}catch(e){}},80);}
       }else reset();}
     function q(){if(!raf)raf=requestAnimationFrame(fit);}
     vv.addEventListener("resize",q);vv.addEventListener("scroll",q);window.addEventListener("orientationchange",q);
+    /* lista de adrese apare cu tastatura deschisă → ridicăm câmpul „Cod poștal” sus, ca lista să încapă */
+    var pcf=document.getElementById("rq-pc"),pcF=pcf&&pcf.closest(".field"),had=false;
+    if(pcF)new MutationObserver(function(){var on=pcF.classList.contains("af-on");if(on&&!had&&W.classList.contains("kb")&&document.activeElement===pcf){try{pcF.scrollIntoView({block:"start",behavior:"smooth"});}catch(e){}}had=on;}).observe(pcF,{attributes:true,attributeFilter:["class"]});
     new MutationObserver(q).observe(W,{attributes:true,attributeFilter:["class","hidden"]});
   }catch(e){}
 })();
