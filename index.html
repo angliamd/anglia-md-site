@@ -1124,7 +1124,7 @@ body.calc-view .bar,body.typing .bar{transform:translateY(120%);opacity:0;pointe
 </div>
 <div class="hx-body">
   <div class="wrap">
-    <div class="ny-b hp" id="ny-b" hidden><button type="button" class="hp-h" id="ny-h" aria-expanded="false" aria-controls="ny-bd"><span class="hp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 8.6v6.8M14.4 8.6v6.8"/></svg></span><span class="hp-ht"><b id="hp-t"></b><small id="hp-s"></small></span><span class="ny-ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="hp-sec" id="hp-md"><div class="hp-top"><span class="hp-fl"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="10" height="30" fill="#0046AE"/><rect x="10" width="10" height="30" fill="#FFD200"/><rect x="20" width="10" height="30" fill="#CC092F"/><use href="#md-stema" x="10.2" y="9" width="9.6" height="12.1"/></svg></span><b id="hp-c1"></b><em class="hp-no"></em></div><ul class="hp-ls" id="hp-l1"></ul></div><div class="hp-sec" id="hp-uk"><div class="hp-top"><span class="hp-fl"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" fill="#012169"/><path d="M0 0l30 30M30 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l30 30M30 0L0 30" stroke="#C8102E" stroke-width="2.4"/><path d="M15 0v30M0 15h30" stroke="#fff" stroke-width="9"/><path d="M15 0v30M0 15h30" stroke="#C8102E" stroke-width="5"/></svg></span><b id="hp-c2"></b><em class="hp-no"></em></div><ul class="hp-ls" id="hp-l2"></ul></div><div class="ny-bd" id="ny-bd"><div class="ny-in"><div class="hp-full" id="hp-full"></div></div></div><button type="button" class="hp-all" id="hp-all" aria-controls="ny-bd" aria-expanded="false"><span id="hp-a"></span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+    <div class="ny-b hp" id="ny-b" hidden><div class="hp-ban"><img src="img/pauza-sarbatori.jpg" alt="" width="766" height="543" decoding="async"><div class="hp-bt"><b id="hp-t"></b><span id="hp-s"></span></div></div><div class="hp-sec" id="hp-md"><div class="hp-top"><span class="hp-fl"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="10" height="30" fill="#0046AE"/><rect x="10" width="10" height="30" fill="#FFD200"/><rect x="20" width="10" height="30" fill="#CC092F"/><use href="#md-stema" x="10.2" y="9" width="9.6" height="12.1"/></svg></span><b id="hp-c1"></b><em class="hp-no"></em></div><ul class="hp-ls" id="hp-l1"></ul></div><div class="hp-sec" id="hp-uk"><div class="hp-top"><span class="hp-fl"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" fill="#012169"/><path d="M0 0l30 30M30 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l30 30M30 0L0 30" stroke="#C8102E" stroke-width="2.4"/><path d="M15 0v30M0 15h30" stroke="#fff" stroke-width="9"/><path d="M15 0v30M0 15h30" stroke="#C8102E" stroke-width="5"/></svg></span><b id="hp-c2"></b><em class="hp-no"></em></div><ul class="hp-ls" id="hp-l2"></ul></div><div class="ny-bd" id="ny-bd"><div class="ny-in"><div class="hp-full" id="hp-full"></div></div></div><button type="button" class="hp-all" id="hp-all" aria-controls="ny-bd" aria-expanded="false"><span id="hp-a"></span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
 <div class="zc zc-hero" id="verifica-zona">
     <ol class="zs3">
       <li class="on"><b>1</b><span data-i18n="zs1">Comandă rapidă din Anglia</span></li>
@@ -5724,30 +5724,31 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
    Datele trecute dispar singure; secțiunea Moldova dispare de la 12 ianuarie, Anglia de la 16 ianuarie, apoi toată plăcuța. */
 var MD=[["2026-12-29","md1"],["2027-01-05","md2"]],MD_GO="2027-01-12",UK=[["2027-01-03","uk1"],["2027-01-10","uk2"]],UK_GO="2027-01-16",LAST="2026-12-27";
 var T={
-ro:{t:"Program de sărbători",s:"Pauză de colectare: 2\u00a0săptămâni",c1:"Din Moldova",c2:"Din Anglia",no:"Nu colectăm",md1:"Marți, 29 decembrie",md2:"Marți, 5 ianuarie",mdr:"Reluăm pe 12 ianuarie",uk1:"2–3 ianuarie",uk2:"9–10 ianuarie",ukr:"Reluăm pe 16–17 ianuarie",
+ro:{t:"Pauză de sărbători",s:"2\u00a0săptămâni fără colectări",c1:"Din Moldova",c2:"Din Anglia",no:"Nu colectăm",and:" și ",md1:"29\u00a0decembrie",md2:"5\u00a0ianuarie",mdr:"Reluăm pe 12 ianuarie",ukb:"2–3 și 9–10 ianuarie",uk2:"9–10 ianuarie",ukr:"Reluăm pe 16–17 ianuarie",
   all:"Vezi programul complet",hide:"Ascunde",f1:"Ultimele colectări din 2026: din Moldova — marți, 22 decembrie; din Anglia — sâmbătă și duminică, 26–27 decembrie.",f2:"De Crăciun lucrăm ca de obicei.",f3:"După pauză — curse săptămânale, fără întrerupere, până la Paște."},
-ru:{t:"График на праздники",s:"Пауза в сборе посылок: 2\u00a0недели",c1:"Из Молдовы",c2:"Из Англии",no:"Не забираем",md1:"Вторник, 29 декабря",md2:"Вторник, 5 января",mdr:"Возобновляем 12 января",uk1:"2–3 января",uk2:"9–10 января",ukr:"Возобновляем 16–17 января",
+ru:{t:"Праздничная пауза",s:"2\u00a0недели без сбора посылок",c1:"Из Молдовы",c2:"Из Англии",no:"Не забираем",and:" и ",md1:"29\u00a0декабря",md2:"5\u00a0января",mdr:"Возобновляем 12 января",ukb:"2–3 и 9–10 января",uk2:"9–10 января",ukr:"Возобновляем 16–17 января",
   all:"Весь график",hide:"Скрыть",f1:"Последние сборы в 2026 году: из Молдовы — вторник, 22 декабря; из Англии — суббота и воскресенье, 26–27 декабря.",f2:"На Рождество работаем как обычно.",f3:"После паузы — еженедельные рейсы без перерыва до Пасхи."},
-en:{t:"Holiday schedule",s:"Collection break: 2\u00a0weeks",c1:"From Moldova",c2:"From England",no:"No collection",md1:"Tuesday 29 December",md2:"Tuesday 5 January",mdr:"We resume on 12 January",uk1:"2–3 January",uk2:"9–10 January",ukr:"We resume on 16–17 January",
+en:{t:"Holiday break",s:"2\u00a0weeks without collections",c1:"From Moldova",c2:"From England",no:"No collection",and:" and ",md1:"29\u00a0December",md2:"5\u00a0January",mdr:"We resume on 12 January",ukb:"2–3 and 9–10 January",uk2:"9–10 January",ukr:"We resume on 16–17 January",
   all:"See full schedule",hide:"Hide",f1:"Last collections of 2026: from Moldova — Tuesday 22 December; from England — Saturday and Sunday 26–27 December.",f2:"We work as usual at Christmas.",f3:"After the break — weekly runs without interruption until Easter."}};
 var IP='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.8 8.8v6.4M14.2 8.8v6.4"/></svg>',
     IOK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.8 12.3l2.9 2.9 5.5-5.6"/></svg>';
 function today(){var p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});return p.year+"-"+p.month+"-"+p.day;}
 function $(i){return document.getElementById(i);}
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function list(days,go,key,t,d){return days.filter(function(x){return d<=x[0];}).map(function(x){return '<li class="hp-off">'+IP+'<span>'+esc(t[x[1]])+'</span></li>';}).join("")+'<li class="hp-ok">'+IOK+'<span>'+esc(t[key])+'</span></li>';}
+function list(off,key,t){return (off?'<li class="hp-off">'+IP+'<span>'+esc(off)+'</span></li>':"")+'<li class="hp-ok">'+IOK+'<span>'+esc(t[key])+'</span></li>';}
 function r(){var b=$("ny-b");if(!b)return;var d=window.__nyToday||today(),t=T[document.documentElement.lang]||T.ro;
   var md=d<MD_GO,uk=d<UK_GO;if(!md&&!uk){b.hidden=true;return;}
   $("hp-t").textContent=t.t;$("hp-s").textContent=t.s;$("hp-c1").textContent=t.c1;$("hp-c2").textContent=t.c2;
   [].forEach.call(b.querySelectorAll(".hp-no"),function(e){e.textContent=t.no;});
   $("hp-md").hidden=!md;$("hp-uk").hidden=!uk;
-  if(md)$("hp-l1").innerHTML=list(MD,MD_GO,"mdr",t,d);if(uk)$("hp-l2").innerHTML=list(UK,UK_GO,"ukr",t,d);
+  var o1=MD.filter(function(x){return d<=x[0];}).map(function(x){return t[x[1]];}).join(t.and),o2=d<=UK[0][0]?t.ukb:d<=UK[1][0]?t.uk2:"";
+  if(md)$("hp-l1").innerHTML=list(o1,"mdr",t);if(uk)$("hp-l2").innerHTML=list(o2,"ukr",t);
   [["hp-md",MD],["hp-uk",UK]].forEach(function(x){var n=$(x[0]).querySelector(".hp-no");if(n)n.hidden=!x[1].some(function(y){return d<=y[0];});});
   $("hp-full").innerHTML=(d<=LAST?'<p>'+esc(t.f1)+'</p><p>'+esc(t.f2)+'</p>':'')+'<p>'+esc(t.f3)+'</p>';
   $("hp-a").textContent=b.classList.contains("ny-open")?t.hide:t.all;b.hidden=false;}
-function tog(){var b=$("ny-b"),o=b.classList.toggle("ny-open");$("ny-h").setAttribute("aria-expanded",o?"true":"false");$("hp-all").setAttribute("aria-expanded",o?"true":"false");r();}
+function tog(){var b=$("ny-b"),o=b.classList.toggle("ny-open");$("hp-all").setAttribute("aria-expanded",o?"true":"false");r();}
 r();window.__nyR=r;
-var h=$("ny-h"),a=$("hp-all");if(h)h.addEventListener("click",tog);if(a)a.addEventListener("click",tog);
+var a=$("hp-all");if(a)a.addEventListener("click",tog);
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".lang button"))setTimeout(r,0);});
 })();</script>
 <style>
@@ -5782,9 +5783,19 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
 .hp-all svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s ease}
 .ny-b.ny-open .hp-all svg{transform:rotate(180deg)}
 .hp-all:active,.hp-h:active{background:#f6f8fc}
+/* banner cu fotografie + continuare albă, într-un singur card (21.12.2026) */
+.hp-ban{position:relative;height:132px;background:#081d41;overflow:hidden}
+.hp-ban img{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 48%);mask-image:linear-gradient(90deg,transparent 0,#000 48%)}
+.hp-bt{position:absolute;z-index:1;left:18px;top:50%;transform:translateY(-50%);width:60%;display:flex;flex-direction:column;gap:6px}
+.hp-bt b{font:800 1.34rem/1.14 var(--font-d,inherit);letter-spacing:-.01em;color:#fff}
+.hp-bt span{font-size:.95rem;line-height:1.3;color:#f3e9d2}
+.hp-ban+.hp-sec,.hp-ban+.hp-sec[hidden]+.hp-sec{border-top:0}
+.hp .hp-ls li{font-weight:600;font-size:1.06rem}
+.hp .hp-ok{font-weight:600!important}
+@media (min-width:701px){.hp-ban{height:190px}.hp-bt{left:28px}.hp-bt b{font-size:1.9rem}.hp-bt span{font-size:1.15rem}}
 @media (max-width:360px){.hp-h{padding:14px 10px 12px 12px;gap:10px}.hp-ic{width:42px;height:42px;border-radius:13px}.hp-ic svg{width:28px;height:28px}
 .hp-ht b{font-size:1.06rem}.hp-ht small{font-size:.82rem}.hp-sec,.hp .ny-bd{margin:0 12px}.hp-all{width:calc(100% - 24px);margin:0 12px}
-.hp-top b{font-size:1.05rem}.hp-fl{width:36px;height:36px}.hp-ls{margin-left:16px;padding-left:14px}.hp-ls li{font-size:1rem;gap:9px}.hp-ok{font-size:.92rem!important}.hp-ls li svg{width:22px;height:22px}}
+.hp-top b{font-size:1.05rem}.hp-fl{width:36px;height:36px}.hp-ban{height:118px}.hp-bt{left:14px;width:62%}.hp-bt b{font-size:1.16rem}.hp-bt span{font-size:.84rem}.hp .hp-ls li{font-size:.95rem}.hp-ls{margin-left:16px;padding-left:14px}.hp-ls li{font-size:1rem;gap:9px}.hp-ok{font-size:.92rem!important}.hp-ls li svg{width:22px;height:22px}}
 </style>
 <script>(function(){
 /* cutiuța care zboară Anglia → Moldova și înapoi: păstrează proporțiile când traseul se întinde pe lățime */
