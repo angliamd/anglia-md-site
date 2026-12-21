@@ -6254,5 +6254,27 @@ body.nav-open .hx-burger i:nth-child(3){transform:translateY(-8.5px) rotate(-45d
   window.addEventListener("resize",function(){if(window.innerWidth>=900)shut();});
 }catch(e){}})();
 </script>
+<button type="button" class="tp" id="tp" aria-label="Sus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></button>
+<style>
+/* ===== Butonul „Sus” (22.12.2026): apare după ce clientul a derulat pagina; o atingere — înapoi sus ===== */
+.tp{position:fixed;right:14px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:11;width:48px;height:48px;padding:0;border-radius:50%;border:1px solid #dfe5ef;background:#fff;color:#0b1f4d;box-shadow:0 2px 4px rgba(10,31,77,.08),0 10px 24px rgba(10,31,77,.18);display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s ease,transform .25s ease,visibility 0s .25s,bottom .3s ease;-webkit-tap-highlight-color:transparent}
+.tp svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tp.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .25s ease,visibility 0s,bottom .3s ease}
+.tp:active{background:#eef2fb;transform:scale(.94)}
+body.bar-off .tp{bottom:calc(18px + env(safe-area-inset-bottom))}
+body.typing .tp,body.calc-view .tp,body.nav-open .tp{opacity:0!important;visibility:hidden!important}
+@media (min-width:760px){.tp{right:24px;bottom:24px;width:52px;height:52px}}
+@media (prefers-reduced-motion:reduce){.tp{transition:none}}
+</style>
+<script>
+(function(){try{
+  var b=document.getElementById("tp");if(!b)return;var raf=0,L={ro:"Sus",ru:"Наверх",en:"Back to top"};
+  function lab(){b.setAttribute("aria-label",L[document.documentElement.lang]||L.ro);}
+  function upd(){raf=0;b.classList.toggle("on",(window.pageYOffset||0)>Math.max(700,window.innerHeight*1.2));}
+  window.addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(upd);},{passive:true});
+  b.addEventListener("click",function(){var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;try{window.scrollTo({top:0,behavior:rm?"auto":"smooth"});}catch(e){window.scrollTo(0,0);}});
+  new MutationObserver(lab).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});lab();upd();
+}catch(e){}})();
+</script>
 </body>
 </html>
