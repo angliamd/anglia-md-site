@@ -5893,26 +5893,38 @@ window.addEventListener("load",sync);document.addEventListener("visibilitychange
 .wz.kb .field.af-on .af-list{max-height:none}
 </style>
 <script>
-/* Tastatura pe telefon: fereastra comenzii ocupă doar partea vizibilă a ecranului, deci bara de jos (preț + buton) rămâne deasupra tastaturii. Orice eroare => rămâne ca înainte. */
+/* Tastatura pe telefon: fereastra comenzii ocupă doar partea vizibilă a ecranului, deci bara de jos (preț + buton) rămâne deasupra tastaturii.
+   21.12.2026: cât timp tastatura e deschisă, fereastra NU mai e „position:fixed” mutată cu top — pe iPhone asta desparte ce se vede de ce crede browserul
+   (cursorul care clipește apărea sub text, iar antetul intra sub bara de adrese). Acum e „absolute”, pusă exact pe partea vizibilă (pageTop), verificată și periodic.
+   Orice eroare => rămâne ca înainte. */
 (function(){
   try{
-    var vv=window.visualViewport,W=document.getElementById("wz");if(!vv||!W)return;var raf=0;
-    function reset(){if(W.classList.contains("kb")||W.style.height){W.style.height="";W.style.top="";W.style.bottom="";W.classList.remove("kb");}}
+    var vv=window.visualViewport,W=document.getElementById("wz");if(!vv||!W)return;var raf=0,poll=0,ct=0,jig=0;
+    function reset(){if(poll){clearInterval(poll);poll=0;}if(W.classList.contains("kb")||W.style.height){W.style.position="";W.style.height="";W.style.top="";W.style.bottom="";W.classList.remove("kb");}}
+    function inp(){var a=document.activeElement;return a&&W.contains(a)&&/^(INPUT|TEXTAREA)$/.test(a.tagName)?a:null;}
+    /* iPhone redesenează cursorul doar când se schimbă selecția: îl „atingem” o dată după ce fereastra s-a mutat */
+    function caret(){clearTimeout(ct);ct=setTimeout(function(){try{var a=inp();if(!a||jig>5)return;var p=a.selectionStart,e=a.selectionEnd,n=a.value.length;if(p==null||p!==e||!n)return;jig++;var o=p>0?p-1:1;a.setSelectionRange(o,o);a.setSelectionRange(p,p);}catch(x){}},160);}
+    function see(a){try{if(a.id==="rq-pc")(a.closest(".field")||a).scrollIntoView({block:"start"});else a.scrollIntoView({block:"center"});}catch(e){}}
     function fit(){raf=0;
       if(W.hidden||!W.classList.contains("open")){reset();return;}
       if(vv.scale&&Math.abs(vv.scale-1)>0.05){reset();return;}            /* clientul a mărit pagina cu degetele */
       var full=window.innerHeight,h=vv.height;
       if(full-h>120&&h>200){
-        var was=W.classList.contains("kb");
-        W.style.height=Math.round(h)+"px";W.style.top=Math.round(vv.offsetTop)+"px";W.style.bottom="auto";W.classList.add("kb");
-        if(!was){var a=document.activeElement;if(a&&W.contains(a)&&/INPUT|TEXTAREA/.test(a.tagName))setTimeout(function(){try{if(a.id==="rq-pc")(a.closest(".field")||a).scrollIntoView({block:"start",behavior:"smooth"});else a.scrollIntoView({block:"center",behavior:"smooth"});}catch(e){}},80);}
+        var was=W.classList.contains("kb"),top=Math.round(typeof vv.pageTop==="number"?vv.pageTop:((window.pageYOffset||0)+(vv.offsetTop||0)))+"px",hh=Math.round(h)+"px";
+        var ch=W.style.top!==top||W.style.height!==hh||W.style.position!=="absolute";
+        if(ch){W.style.position="absolute";W.style.top=top;W.style.bottom="auto";W.style.height=hh;}
+        W.classList.add("kb");
+        if(!poll)poll=setInterval(q,300);
+        if(!was){var a=inp();if(a)setTimeout(function(){see(a);caret();},80);}
+        else if(ch)caret();
       }else reset();}
     function q(){if(!raf)raf=requestAnimationFrame(fit);}
-    vv.addEventListener("resize",q);vv.addEventListener("scroll",q);window.addEventListener("orientationchange",q);
+    vv.addEventListener("resize",q);vv.addEventListener("scroll",q);window.addEventListener("scroll",q,{passive:true});window.addEventListener("orientationchange",q);
+    W.addEventListener("focusin",function(){jig=0;q();});
+    new MutationObserver(q).observe(W,{attributes:true,attributeFilter:["class","hidden"]});
     /* lista de adrese apare cu tastatura deschisă → ridicăm câmpul „Cod poștal” sus, ca lista să încapă */
     var pcf=document.getElementById("rq-pc"),pcF=pcf&&pcf.closest(".field"),had=false;
-    if(pcF)new MutationObserver(function(){var on=pcF.classList.contains("af-on");if(on&&!had&&W.classList.contains("kb")&&document.activeElement===pcf){try{pcF.scrollIntoView({block:"start",behavior:"smooth"});}catch(e){}}had=on;}).observe(pcF,{attributes:true,attributeFilter:["class"]});
-    new MutationObserver(q).observe(W,{attributes:true,attributeFilter:["class","hidden"]});
+    if(pcF)new MutationObserver(function(){var on=pcF.classList.contains("af-on");if(on&&!had&&W.classList.contains("kb")&&document.activeElement===pcf){see(pcf);caret();}had=on;}).observe(pcF,{attributes:true,attributeFilter:["class"]});
   }catch(e){}
 })();
 </script>
