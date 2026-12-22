@@ -657,6 +657,14 @@ def main():
         d = os.path.join(OUT, slug); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)
         urls.append(f"{SITE}/{slug}/")
+    # Старые главные /ru/ и /en/: без своей страницы хостинг показал бы там список файлов. Ведём в каталог городов.
+    for lang, title in (("ru", "Города, куда ездим"), ("en", "Towns we serve")):
+        top, sub = HUB[lang].split("/")
+        open(os.path.join(OUT, top, "index.html"), "w", encoding="utf-8").write(
+            f'<!doctype html>\n<html lang="{lang}">\n<head>\n<meta charset="utf-8">\n<!--ROBOTS-->\n'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>{title} | ANGLIA.MD</title>\n'
+            f'<link rel="canonical" href="{SITE}/{HUB[lang]}/">\n<meta http-equiv="refresh" content="0; url={sub}/">\n'
+            f'</head>\n<body><p><a href="{sub}/">{title}</a></p></body>\n</html>\n')
     import datetime
     today = os.environ.get("BUILD_DATE") or datetime.date.today().isoformat()
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(sitemap(today))
