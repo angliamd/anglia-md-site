@@ -14,6 +14,8 @@ cd "$SRC" || exit 1
 mkdir -p "$DST/img"
 cp -u index.html $FILES "$DST/"
 cp -u img/*.jpg "$DST/img/"
+# Отдельные страницы городов (папка pages) — пока только на тест.
+[ -d pages ] && cp -ru pages/. "$DST/"
 
 [ -f live.txt ] && [ -d "$LIVE" ] || exit 0
 H=$(tr -d ' \r\n' < live.txt)
