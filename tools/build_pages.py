@@ -122,7 +122,7 @@ T = {
   q4="Как упаковать посылку?", a4="За упаковку отвечает отправитель. У нас есть памятка с фотографиями.", a4l="Как упаковать",
   more="Ещё на сайте", l_prices="Цены", l_calc="Калькулятор", l_prog="График", l_zones="Зоны в Англии", l_pack="Упаковка", l_cont="Контакты",
   foot="ANGLIA.MD — перевозка посылок между Англией и Молдовой, с 2014 года.",
-  wa_text="Здравствуйте! У меня посылка из {city} в Молдову.",
+  wa_text="Здравствуйте! У меня посылка из {gen} в Молдову.",
   pill_week="С 2014 года · Каждую неделю",
   day_lon="Суббота; в некоторых районах — воскресенье", time_lon="Зависит от почтового индекса",
   time_lon_s="Примерный график есть в разделе «График». Водитель подтверждает время по телефону; время приезда сообщаем в нашем WhatsApp-канале.",
@@ -394,7 +394,7 @@ def build(city, lang):
     elif days == "ss": time_v, time_s = f'{t["sat_l"]} 18:00–24:00<br>{t["sun_l"]} 08:00–12:00', t["f_time_s"]
     else: time_v, time_s = city["time"], t["f_time_s"]
     from_p = f(t["from_meet"] if kind == "meet" else t["from_lon"] if kind == "lon" else t["from_md_p"])
-    wa_main = f'https://api.whatsapp.com/send?phone={WA_MAIN}&text=' + esc(t["wa_text"].replace("{city}", name)).replace(" ", "%20")
+    wa_main = f'https://api.whatsapp.com/send?phone={WA_MAIN}&text=' + esc(t["wa_text"].replace("{city}", name).replace("{gen}", city["gen"][lang])).replace(" ", "%20")
     langs = "".join(f'<a href="{rel(city, l)}" data-l="{l}" hreflang="{l}"{" aria-current=\"page\"" if l == lang else ""}>{l.upper()}</a>' for l in ("ro", "ru", "en"))
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{url(city, l)}">\n' for l in ("ro", "ru", "en")) + f'<link rel="alternate" hreflang="x-default" href="{url(city, "ro")}">\n'
     def chip(x):
