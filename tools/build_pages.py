@@ -10,6 +10,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "pages")
 SITE = "https://anglia.md"
 WA_MAIN = "37378686058"
+CHANNEL = "https://whatsapp.com/channel/0029Vb95NDM1HspyfpuMqN3R"
+HUB = dict(ro="orase", ru="ru/goroda", en="en/towns")
 
 src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
 m = re.search(r'<svg class="lg-a"[\s\S]*?</svg>', src)
@@ -34,7 +36,7 @@ T = {
   order="Comandă colectarea", wa="WhatsApp", call="Sună",
   facts="Pe scurt",
   f_day="Ziua", f_day_v="Sâmbătă, în fiecare săptămână",
-  f_time="Ora orientativă", f_time_s="Ora exactă o anunțăm pe canalul nostru de WhatsApp și se confirmă prin telefon.",
+  f_time="Ora orientativă", f_time_s="Ora este orientativă: șoferul o confirmă prin telefon. Orele de sosire le anunțăm pe canalul nostru de WhatsApp.",
   f_where="De unde luăm coletul", f_where_v="De la adresa dumneavoastră", f_where_s="Colectarea de la adresă este inclusă în preț.",
   f_price="Preț", f_price_v="£20 până la 13 kg", f_price_s="Peste 13 kg — £1.50 pentru fiecare kilogram. De exemplu, 20 kg costă £30.",
   f_drv="Șoferul din zona dumneavoastră", f_drv_s="Disponibil de vineri seara și tot weekendul.",
@@ -59,7 +61,7 @@ T = {
   wa_text="Bună ziua! Am un colet din {city} pentru Moldova.",
   pill_week="Din 2014 · În fiecare săptămână",
   day_lon="Sâmbătă; în unele zone — duminică", time_lon="Depinde de codul poștal",
-  time_lon_s="Graficul orientativ îl găsiți în program. Ora exactă o anunțăm pe canalul nostru de WhatsApp și se confirmă prin telefon.",
+  time_lon_s="Graficul orientativ îl găsiți în program. Șoferul confirmă ora prin telefon; orele de sosire le anunțăm pe canalul nostru de WhatsApp.",
   time_mid="De obicei la mijlocul zilei",
   where_meet="Unde ne întâlnim", where_meet_v="Parcarea Volkswagen, CO4 5XB", where_meet_s="Din Colchester nu colectăm de la adresă. Excepții doar după confirmare pe WhatsApp: adresă în orașul Colchester (+£10) sau volume mari (300–400 kg).",
   drv2="Șoferii din Londra", drv_w="Vest (Londra, Crawley, Guildford, Slough)", drv_e="Est (Ilford, Essex, Colchester, Harlow)",
@@ -67,7 +69,7 @@ T = {
   lead_addr="Colectăm coletele de la adresa dumneavoastră din {prep} și le ducem în Moldova. Pe același traseu livrăm la adresă coletele sosite din Moldova.",
   lead_meet="În Colchester ne întâlnim în parcarea Volkswagen, CO4 5XB: predați coletele pentru Moldova și ridicați coletele sosite din Moldova.",
   lead_lon="Colectăm și livrăm colete la adresă în toată Londra, în interiorul M25, în fiecare săptămână.",
-  from_meet="Coletele pentru Anglia le primim marți, între 10:00 și 18:00, la punctul nostru din Chișinău, str. Ismail 101, sau prin șoferii noștri din raioane. În Colchester destinatarul ridică coletul din parcarea Volkswagen, CO4 5XB (loc de întâlnire). Ora exactă o anunțăm pe canalul nostru de WhatsApp.",
+  from_meet="Coletele pentru Anglia le primim marți, între 10:00 și 18:00, la punctul nostru din Chișinău, str. Ismail 101, sau prin șoferii noștri din raioane. În Colchester destinatarul ridică coletul din parcarea Volkswagen, CO4 5XB (loc de întâlnire). Ora o anunțăm pe canalul nostru de WhatsApp.",
   from_lon="Coletele pentru Anglia le primim marți, între 10:00 și 18:00, la punctul nostru din Chișinău, str. Ismail 101, sau prin șoferii noștri din raioane. În Londra le livrăm la adresă sâmbăta, iar în unele zone duminica. Ora este orientativă și se confirmă prin telefon.",
   q2_meet="Nu pot veni sâmbătă. Ce fac?",
   title="Transport colete {name} – Moldova | ANGLIA.MD",
@@ -76,6 +78,17 @@ T = {
   desc_lon="Colete din Londra în Moldova și din Moldova în Londra. Colectăm și livrăm la adresă în tot orașul, în fiecare săptămână. Colet până la 13 kg: £20. ANGLIA.MD, din 2014.",
   route_lon="Zone din Londra", others="Alte orașe", md="Moldova",
   pc="Coduri poștale", sat_l="Sâmbătă", sun_l="Duminică",
+  chan="Deschide canalul ANGLIA.MD", rt="Traseu", zone_lon="Zona Londra", all_t="Toate orașele",
+  rts=dict(a127="Londra → Basildon", a12="Londra → Chelmsford → Colchester", a120="Colchester → Braintree → Stansted", m11="Stansted → Harlow → Londra", a23="Londra → Crawley → Horsham", a3="Guildford, Slough, Windsor"),
+  m1="Scrieți codul poștal", m1p="Site-ul vă arată locul de întâlnire din Colchester.",
+  m2="Alegeți sâmbăta", m2p="Vă arătăm sâmbetele în care venim la Colchester.",
+  m3="Trimiteți comanda", m3p="Numele și telefonul — și gata. Comanda ajunge la noi pe WhatsApp, scrisă deja.",
+  m4="Veniți la parcarea Volkswagen, CO4 5XB", m4p="La ora anunțată pe canalul nostru de WhatsApp. Predați coletul șoferului.",
+  hub_h="Orașe deservite în Anglia", hub_title="Orașe deservite în Anglia — colete Anglia ↔ Moldova | ANGLIA.MD",
+  hub_desc="Lista orașelor din Anglia din care ANGLIA.MD colectează și în care livrează colete pentru Moldova: Londra, Essex, Surrey, Berkshire. Ziua și ora orientativă pentru fiecare oraș.",
+  hub_lead="Alegeți orașul și vedeți ziua, ora orientativă și șoferul din zona dumneavoastră.",
+  hub_e="Est și nord-est", hub_w="Sud și vest", hub_ask="Orașul dumneavoastră nu e în listă? Trimiteți-ne codul poștal pe WhatsApp și vă spunem dacă ajungem.", hub_ask_b="Întreabă pe WhatsApp",
+  meet_l="loc de întâlnire", by_pc="după codul poștal", order_meet="Anunță predarea coletului",
   pill_sun="Din 2014 · În fiecare duminică", pill_ss="Din 2014 · În fiecare weekend",
   day_sun="Duminică, în fiecare săptămână", day_ss="Sâmbătă seara și duminică dimineața",
   hol_sun="Nu colectăm pe 3 și 10 ianuarie. Reluăm duminică, 17 ianuarie.",
@@ -87,7 +100,7 @@ T = {
   order="Заказать забор", wa="WhatsApp", call="Позвонить",
   facts="Коротко",
   f_day="День", f_day_v="Суббота, каждую неделю",
-  f_time="Примерное время", f_time_s="Точное время сообщаем в нашем WhatsApp-канале и подтверждаем по телефону.",
+  f_time="Примерное время", f_time_s="Время примерное: водитель подтверждает его по телефону. Время приезда сообщаем в нашем WhatsApp-канале.",
   f_where="Откуда забираем", f_where_v="С вашего адреса", f_where_s="Забор с адреса входит в цену.",
   f_price="Цена", f_price_v="£20 до 13 кг", f_price_s="Свыше 13 кг — £1.50 за каждый килограмм. Например, 20 кг стоят £30.",
   f_drv="Водитель вашей зоны", f_drv_s="На связи с вечера пятницы и все выходные.",
@@ -112,7 +125,7 @@ T = {
   wa_text="Здравствуйте! У меня посылка из {city} в Молдову.",
   pill_week="С 2014 года · Каждую неделю",
   day_lon="Суббота; в некоторых районах — воскресенье", time_lon="Зависит от почтового индекса",
-  time_lon_s="Примерный график есть в разделе «График». Точное время сообщаем в нашем WhatsApp-канале и подтверждаем по телефону.",
+  time_lon_s="Примерный график есть в разделе «График». Водитель подтверждает время по телефону; время приезда сообщаем в нашем WhatsApp-канале.",
   time_mid="Обычно в середине дня",
   where_meet="Где встречаемся", where_meet_v="Парковка Volkswagen, CO4 5XB", where_meet_s="В Колчестере по адресу не забираем. Исключения только после подтверждения в WhatsApp: адрес в самом Колчестере (+£10) или большой объём (300–400 кг).",
   drv2="Водители в Лондоне", drv_w="Запад (Лондон, Crawley, Guildford, Slough)", drv_e="Восток (Ilford, Essex, Colchester, Harlow)",
@@ -120,7 +133,7 @@ T = {
   lead_addr="Забираем посылки с вашего адреса в {prep}{lat} и везём в Молдову. Тем же маршрутом доставляем на адрес посылки, пришедшие из Молдовы.",
   lead_meet="В Колчестере (Colchester) встречаемся на парковке Volkswagen, CO4 5XB: вы сдаёте посылки в Молдову и забираете посылки, пришедшие из Молдовы.",
   lead_lon="Забираем и доставляем посылки по адресу по всему Лондону (London), внутри M25, каждую неделю.",
-  from_meet="Посылки для Англии принимаем во вторник, с 10:00 до 18:00, в нашем пункте в Кишинёве, ул. Измаил 101, или через наших водителей в районах. В Колчестере получатель забирает посылку на парковке Volkswagen, CO4 5XB (место встречи). Точное время сообщаем в нашем WhatsApp-канале.",
+  from_meet="Посылки для Англии принимаем во вторник, с 10:00 до 18:00, в нашем пункте в Кишинёве, ул. Измаил 101, или через наших водителей в районах. В Колчестере получатель забирает посылку на парковке Volkswagen, CO4 5XB (место встречи). Время сообщаем в нашем WhatsApp-канале.",
   from_lon="Посылки для Англии принимаем во вторник, с 10:00 до 18:00, в нашем пункте в Кишинёве, ул. Измаил 101, или через наших водителей в районах. В Лондоне доставляем на адрес в субботу, а в некоторых районах — в воскресенье. Время примерное и подтверждается по телефону.",
   q2_meet="Я не смогу приехать в субботу. Что делать?",
   title="Посылки {name}{lat} – Молдова | ANGLIA.MD",
@@ -129,6 +142,17 @@ T = {
   desc_lon="Посылки из Лондона (London) в Молдову и из Молдовы в Лондон. Забираем и доставляем по адресу по всему городу, каждую неделю. Посылка до 13 кг: £20. ANGLIA.MD, с 2014 года.",
   route_lon="Районы Лондона", others="Другие города", md="Молдова",
   pc="Почтовые индексы", sat_l="Суббота", sun_l="Воскресенье",
+  chan="Открыть канал ANGLIA.MD", rt="Маршрут", zone_lon="Зона Лондона", all_t="Все города",
+  rts=dict(a127="Лондон → Basildon", a12="Лондон → Chelmsford → Colchester", a120="Colchester → Braintree → Stansted", m11="Stansted → Harlow → Лондон", a23="Лондон → Crawley → Horsham", a3="Guildford, Slough, Windsor"),
+  m1="Напишите почтовый индекс", m1p="Сайт покажет место встречи в Колчестере.",
+  m2="Выберите субботу", m2p="Покажем субботы, когда мы приезжаем в Колчестер.",
+  m3="Отправьте заявку", m3p="Имя и телефон — и всё. Заявка приходит нам в WhatsApp уже написанной.",
+  m4="Приезжайте на парковку Volkswagen, CO4 5XB", m4p="Ко времени, которое мы сообщаем в нашем WhatsApp-канале. Посылку сдаёте водителю.",
+  hub_h="Города в Англии, куда мы ездим", hub_title="Города в Англии — посылки Англия ↔ Молдова | ANGLIA.MD",
+  hub_desc="Список городов Англии, где ANGLIA.MD забирает и куда доставляет посылки для Молдовы: Лондон, Essex, Surrey, Berkshire. День и примерное время для каждого города.",
+  hub_lead="Выберите город и посмотрите день, примерное время и водителя вашей зоны.",
+  hub_e="Восток и северо-восток", hub_w="Юг и запад", hub_ask="Вашего города нет в списке? Пришлите нам почтовый индекс в WhatsApp, и мы скажем, доезжаем ли.", hub_ask_b="Спросить в WhatsApp",
+  meet_l="место встречи", by_pc="по почтовому индексу", order_meet="Записаться на сдачу посылки",
   pill_sun="С 2014 года · Каждое воскресенье", pill_ss="С 2014 года · Каждые выходные",
   day_sun="Воскресенье, каждую неделю", day_ss="Суббота вечером и воскресенье утром",
   hol_sun="3 и 10 января не забираем. Возобновляем в воскресенье, 17 января.",
@@ -140,7 +164,7 @@ T = {
   order="Book a collection", wa="WhatsApp", call="Call",
   facts="At a glance",
   f_day="Day", f_day_v="Saturday, every week",
-  f_time="Approximate time", f_time_s="We post the exact time on our WhatsApp channel and confirm it by phone.",
+  f_time="Approximate time", f_time_s="The time is approximate: the driver confirms it by phone. We post arrival times on our WhatsApp channel.",
   f_where="Where we collect", f_where_v="From your address", f_where_s="Collection from your address is included in the price.",
   f_price="Price", f_price_v="£20 up to 13 kg", f_price_s="Over 13 kg — £1.50 for every kilogram. For example, 20 kg costs £30.",
   f_drv="The driver for your area", f_drv_s="Available from Friday evening and all weekend.",
@@ -165,7 +189,7 @@ T = {
   wa_text="Hello! I have a parcel from {city} for Moldova.",
   pill_week="Since 2014 · Every week",
   day_lon="Saturday; Sunday in some areas", time_lon="Depends on your postcode",
-  time_lon_s="You will find the approximate times in the schedule. We post the exact time on our WhatsApp channel and confirm it by phone.",
+  time_lon_s="You will find the approximate times in the schedule. The driver confirms the time by phone; we post arrival times on our WhatsApp channel.",
   time_mid="Usually around midday",
   where_meet="Where we meet", where_meet_v="Volkswagen car park, CO4 5XB", where_meet_s="We do not collect from addresses in Colchester. Exceptions only after confirmation on WhatsApp: an address in Colchester town (+£10) or large loads (300–400 kg).",
   drv2="The drivers in London", drv_w="West (London, Crawley, Guildford, Slough)", drv_e="East (Ilford, Essex, Colchester, Harlow)",
@@ -173,7 +197,7 @@ T = {
   lead_addr="We collect parcels from your address in {prep} and take them to Moldova. On the same route we deliver parcels arriving from Moldova to the address.",
   lead_meet="In Colchester we meet at the Volkswagen car park, CO4 5XB: you hand over parcels for Moldova and pick up parcels that arrived from Moldova.",
   lead_lon="We collect and deliver parcels to the address all over London, inside the M25, every week.",
-  from_meet="Parcels for England are received on Tuesday, 10:00–18:00, at our point in Chișinău, 101 Ismail Street, or through our drivers in the districts. In Colchester the recipient picks the parcel up at the Volkswagen car park, CO4 5XB (meeting point). We post the exact time on our WhatsApp channel.",
+  from_meet="Parcels for England are received on Tuesday, 10:00–18:00, at our point in Chișinău, 101 Ismail Street, or through our drivers in the districts. In Colchester the recipient picks the parcel up at the Volkswagen car park, CO4 5XB (meeting point). We post the time on our WhatsApp channel.",
   from_lon="Parcels for England are received on Tuesday, 10:00–18:00, at our point in Chișinău, 101 Ismail Street, or through our drivers in the districts. In London we deliver them to the address on Saturday, and on Sunday in some areas. The time is approximate and is confirmed by phone.",
   q2_meet="I cannot come on Saturday. What can I do?",
   title="Parcels {name} – Moldova | ANGLIA.MD",
@@ -182,6 +206,17 @@ T = {
   desc_lon="Parcels from London to Moldova and from Moldova to London. Collected and delivered to the address all over the city, every week. Parcel up to 13 kg: £20. ANGLIA.MD, since 2014.",
   route_lon="London areas", others="Other towns", md="Moldova",
   pc="Postcodes", sat_l="Saturday", sun_l="Sunday",
+  chan="Open the ANGLIA.MD channel", rt="Route", zone_lon="London area", all_t="All towns",
+  rts=dict(a127="London → Basildon", a12="London → Chelmsford → Colchester", a120="Colchester → Braintree → Stansted", m11="Stansted → Harlow → London", a23="London → Crawley → Horsham", a3="Guildford, Slough, Windsor"),
+  m1="Type your postcode", m1p="The site shows you the meeting point in Colchester.",
+  m2="Choose the Saturday", m2p="We show you the Saturdays we come to Colchester.",
+  m3="Send the booking", m3p="Your name and phone — that is all. The booking reaches us on WhatsApp, already written.",
+  m4="Come to the Volkswagen car park, CO4 5XB", m4p="At the time we post on our WhatsApp channel. You hand the parcel to the driver.",
+  hub_h="Towns we serve in England", hub_title="Towns we serve in England — parcels England ↔ Moldova | ANGLIA.MD",
+  hub_desc="The towns in England where ANGLIA.MD collects and delivers parcels for Moldova: London, Essex, Surrey, Berkshire. Day and approximate time for each town.",
+  hub_lead="Choose your town to see the day, the approximate time and the driver for your area.",
+  hub_e="East and north-east", hub_w="South and west", hub_ask="Is your town not on the list? Send us your postcode on WhatsApp and we will tell you if we reach it.", hub_ask_b="Ask on WhatsApp",
+  meet_l="meeting point", by_pc="by postcode", order_meet="Book a drop-off",
   pill_sun="Since 2014 · Every Sunday", pill_ss="Since 2014 · Every weekend",
   day_sun="Sunday, every week", day_ss="Saturday evening and Sunday morning",
   hol_sun="No collections on 3 and 10 January. We resume on Sunday, 17 January.",
@@ -206,10 +241,11 @@ R_EL = ["Ilford", "Barking", "Dagenham", "Romford", "Hornchurch"]
 R_SL = ["Croydon", "Sutton", "Kingston", "Twickenham"]
 R_NW = ["Ealing", "Uxbridge", "Harrow", "Wembley", "Watford"]
 R_SE = ["Bromley", "Dartford"]
+ROAD = {id(R_A127): ("A127", "a127"), id(R_A12): ("A12", "a12"), id(R_A120): ("A120", "a120"), id(R_M11): ("M11", "m11"), id(R_A23): ("A23", "a23"), id(R_A3): ("A3 · M4", "a3")}
 def C(en, ru, gen, prep, pc, days, time, drv, towns, kind="addr", ro=None, grp="e"):
     slug = en.lower().replace("'", "").replace(" ", "-")
     ro = ro or en
-    return dict(key=slug, kind=kind, days=days, grp=grp, pc=pc, time=time, driver=drv,
+    return dict(key=slug, kind=kind, days=days, grp=grp, pc=pc, time=time, driver=drv, road=ROAD.get(id(towns)),
                 slug=dict(ro="colete-" + ro.lower().replace("'", "").replace(" ", "-"), ru="ru/posylki-" + slug, en="en/parcels-" + slug),
                 name=dict(ro=ro, ru=ru, en=en), lat="" if ru == en else f" ({en})",
                 gen=dict(ro=ro, ru=gen, en=en), acc=dict(ro=ro, ru=ru, en=en), prep=dict(ro=ro, ru=prep, en=en), towns=towns)
@@ -301,6 +337,13 @@ h2{margin:0 0 12px;font-weight:700;font-size:1.22rem;line-height:1.2;letter-spac
 .chips li a{color:#0b1f4d;text-decoration:none}
 .chips li:has(a){background:#fff;border-color:#c9d3e6}
 .rb{flex:1;min-width:0}.tel{color:inherit;text-decoration:none}
+.chan{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:10px;padding:0 12px;border-radius:12px;border:1.5px solid #12a150;background:#fff;color:#0b7a3b;text-decoration:none;font-weight:700;font-size:.93rem}
+.chan svg{width:18px;height:18px;flex:none}
+.road{display:inline-block;margin-right:8px;padding:1px 8px;border-radius:6px;background:#0b1f4d;color:#fff;font-size:.8rem;font-weight:700;vertical-align:2px}
+.hub a.hr{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #e8ecf4;color:#0b1f4d;text-decoration:none}
+.hub a.hr:first-of-type{border-top:0}
+.hub a.hr b{display:block;font-size:1.04rem}.hub a.hr small{display:block;color:#51607c;font-size:.88rem}
+.hub a.hr>span{flex:1;min-width:0}.hub a.hr svg{flex:none;width:20px;height:20px;color:#7f8bab}
 .chips li.me{background:#0b1f4d;border-color:#0b1f4d;color:#fff}
 .note{margin:12px 0 0;color:#51607c;font-size:.93rem}
 .lnk{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-weight:700;text-decoration:none}
@@ -376,10 +419,13 @@ def build(city, lang):
     def mini(tel):
         return f'<div class="mini"><a href="tel:{tel}">{ICON["phone"]}{esc(t["call"])}</a><a class="w" href="https://api.whatsapp.com/send?phone={tel.lstrip("+")}" rel="noopener">{ICON["wa"]}WhatsApp</a></div>'
     tel_a = lambda tel: f'<a class="tel" href="tel:{tel}">{fmt_tel(tel)}</a>'
-    rows = [row("cal", t["f_day"], esc(day_v)), row("clock", t["f_time"], time_v, time_s)]
+    chan = f'<a class="chan" href="{CHANNEL}" rel="noopener">{ICON["wa"]}{esc(t["chan"])}</a>'
+    rows = [row("cal", t["f_day"], esc(day_v)), row("clock", t["f_time"], time_v, time_s, chan)]
     if kind == "meet": rows.append(row("pin", t["where_meet"], esc(t["where_meet_v"]), t["where_meet_s"]))
     else: rows.append(row("home", t["f_where"], esc(t["f_where_v"]), t["f_where_s"]))
-    if city["pc"]: rows.append(row("pin", t["pc"], esc(city["pc"])))
+    if city["road"]: rows.append(row("pin", t["rt"], f'<span class="road">{city["road"][0]}</span>{esc(t["rts"][city["road"][1]])}'))
+    elif kind == "addr": rows.append(row("pin", t["rt"], esc(t["zone_lon"])))
+    if city["pc"]: rows.append(row("tag", t["pc"], esc(city["pc"])))
     rows.append(row("tag", t["f_price"], esc(t["f_price_v"]), t["f_price_s"]))
     if kind == "lon":
         rows.append(row("phone", t["drv2"], tel_a(W), t["drv_w"], mini(W)))
@@ -387,6 +433,10 @@ def build(city, lang):
     else:
         rows.append(row("phone", t["f_drv"], tel_a(city["driver"]), t["f_drv_s"], mini(city["driver"])))
     q2 = t["q2_meet"] if kind == "meet" else t["q2"]
+    st = [("m1", "m1p"), ("m2", "m2p"), ("m3", "m3p"), ("m4", "m4p")] if kind == "meet" else [("s1", "s1p"), ("s2", "s2p"), ("s3", "s3p")]
+    steps = "".join(f'<li><b>{esc(t[a])}</b><span>{esc(t[b])}</span></li>' for a, b in st)
+    hub_rel = up + HUB[lang] + "/"
+    order = t["order_meet"] if kind == "meet" else t["order"]
     H = up
     page = f"""<!DOCTYPE html>
 <html lang="{lang}">
@@ -395,6 +445,7 @@ def build(city, lang):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
+<!--ROBOTS-->
 <link rel="canonical" href="{url(city, lang)}">
 {alts}<meta name="theme-color" content="#071a3a">
 <meta property="og:type" content="website">
@@ -423,7 +474,7 @@ def build(city, lang):
   <p class="pill">{ICON["cal"]}<span>{esc(pill)}</span></p>
   <p class="lead">{esc(lead)}</p>
   <div class="cta">
-    <a class="btn pri" href="{H}#cerere" data-home>{esc(t["order"])}</a>
+    <a class="btn pri" href="{H}#comanda" data-home>{esc(order)}</a>
     <a class="btn wa" href="{wa_main}" rel="noopener">{ICON["wa"]}{esc(t["wa"])}</a>
   </div>
 </div></div>
@@ -438,11 +489,7 @@ def build(city, lang):
 
   <section class="card">
     <h2>{esc(f(t["to_md"]))}</h2>
-    <ol class="steps">
-      <li><b>{esc(t["s1"])}</b><span>{esc(t["s1p"])}</span></li>
-      <li><b>{esc(t["s2"])}</b><span>{esc(t["s2p"])}</span></li>
-      <li><b>{esc(t["s3"])}</b><span>{esc(t["s3p"])}</span></li>
-    </ol>
+    <ol class="steps">{steps}</ol>
     <p class="txt">{esc(t["to_md_p"])}</p>
   </section>
 
@@ -470,6 +517,7 @@ def build(city, lang):
   <section class="card">
     <h2>{esc(t["others"])}</h2>
     <ul class="chips">{others}</ul>
+    <a class="lnk" href="{hub_rel}">{esc(t["all_t"])}{ICON["chev"]}</a>
   </section>
 
   <section class="card">
@@ -485,7 +533,7 @@ def build(city, lang):
   </section>
 
   <div class="end"><div class="cta">
-    <a class="btn pri" href="{H}#cerere" data-home>{esc(t["order"])}</a>
+    <a class="btn pri" href="{H}#comanda" data-home>{esc(order)}</a>
     <a class="btn wa" href="{wa_main}" rel="noopener">{ICON["wa"]}{esc(t["wa"])}</a>
   </div></div>
 </div></main>
@@ -506,6 +554,93 @@ def build(city, lang):
 """
     return slug, page
 
+def day_short(c, t):
+    if c["kind"] == "lon": return t["day_lon"] + " · " + t["by_pc"]
+    if c["kind"] == "meet": return t["sat_l"] + " · " + t["meet_l"] + " · CO4 5XB"
+    if c["days"] == "ss": return t["day_ss"] + " · " + c["pc"]
+    return (t["sat_l"] if c["days"] == "sat" else t["sun_l"]) + " · " + c["time"] + " · " + c["pc"]
+
+def build_hub(lang):
+    t = T[lang]; slug = HUB[lang]; up = "../" * (slug.count("/") + 1)
+    url = lambda l: f"{SITE}/{HUB[l]}/"
+    langs = "".join(f'<a href="{up}{HUB[l]}/" data-l="{l}" hreflang="{l}"{" aria-current=\"page\"" if l == lang else ""}>{l.upper()}</a>' for l in ("ro", "ru", "en"))
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{url(l)}">\n' for l in ("ro", "ru", "en")) + f'<link rel="alternate" hreflang="x-default" href="{url("ro")}">\n'
+    def rows(cs): return "".join(f'<a class="hr" href="{up}{c["slug"][lang]}/"><span><b>{esc(c["name"][lang])}</b><small>{esc(day_short(c, t))}</small></span>{ICON["chev"]}</a>' for c in cs)
+    lon = [c for c in CITIES if c["kind"] == "lon"]; east = [c for c in CITIES if c["grp"] == "e"]; west = [c for c in CITIES if c["grp"] == "w"]
+    wa = f"https://api.whatsapp.com/send?phone={WA_MAIN}"
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": t["hub_h"], "itemListElement": [
+          {"@type": "ListItem", "position": i + 1, "name": c["name"][lang], "url": f'{SITE}/{c["slug"][lang]}/'} for i, c in enumerate(CITIES)]}
+    page = f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{esc(t["hub_title"])}</title>
+<meta name="description" content="{esc(t["hub_desc"])}">
+<!--ROBOTS-->
+<link rel="canonical" href="{url(lang)}">
+{alts}<meta name="theme-color" content="#071a3a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ANGLIA.MD">
+<meta property="og:title" content="{esc(t["hub_title"])}">
+<meta property="og:description" content="{esc(t["hub_desc"])}">
+<meta property="og:url" content="{url(lang)}">
+<meta property="og:image" content="{SITE}/img/og-image.jpg">
+<link rel="icon" href="{up}favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>{CSS}</style>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="{up}" data-home aria-label="ANGLIA.MD — {esc(t["home"])}">{LOGO}<span>ANGLIA<b>.MD</b></span></a>
+  <nav class="lang" aria-label="Limba / Язык / Language">{langs}</nav>
+</div></header>
+<div class="hero"><div class="wrap">
+  <h1 style="font-size:clamp(1.6rem,7vw,2.6rem)"><span class="kick">{esc(t["kicker"])}</span> {esc(t["hub_h"])}</h1>
+  <p class="lead">{esc(t["hub_lead"])}</p>
+</div></div>
+<main><div class="wrap">
+  <section class="card hub">{rows(lon)}</section>
+  <section class="card hub"><h2>{esc(t["hub_e"])}</h2>{rows(east)}</section>
+  <section class="card hub"><h2>{esc(t["hub_w"])}</h2>{rows(west)}</section>
+  <section class="card">
+    <p class="txt">{esc(t["hub_ask"])}</p>
+    <a class="chan" href="{wa}" rel="noopener">{ICON["wa"]}{esc(t["hub_ask_b"])}</a>
+  </section>
+  <div class="end"><div class="cta">
+    <a class="btn pri" href="{up}#comanda" data-home>{esc(t["order"])}</a>
+    <a class="btn wa" href="{CHANNEL}" rel="noopener">{ICON["wa"]}{esc(t["chan"])}</a>
+  </div></div>
+</div></main>
+<footer><div class="wrap">{esc(t["foot"])}<br><a href="{up}" data-home>anglia.md</a></div></footer>
+<script>
+(function(){{var L="{lang}";function set(l){{try{{localStorage.setItem("anglia-lang",l);}}catch(e){{}}}}
+try{{if(!localStorage.getItem("anglia-lang"))set(L);}}catch(e){{}}
+[].forEach.call(document.querySelectorAll("[data-home]"),function(a){{a.addEventListener("click",function(){{set(L);}});}});}})();
+</script>
+</body>
+</html>
+"""
+    return slug, page
+
+def sitemap(today):
+    def entry(loc, alts=None, pr="0.8"):
+        x = f"  <url><loc>{loc}</loc>"
+        for l, h in (alts or []): x += f'<xhtml:link rel="alternate" hreflang="{l}" href="{h}"/>'
+        return x + f"<lastmod>{today}</lastmod><changefreq>weekly</changefreq><priority>{pr}</priority></url>\n"
+    out = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+    out += entry(SITE + "/", pr="1.0")
+    hubs = [(l, f"{SITE}/{HUB[l]}/") for l in ("ro", "ru", "en")]
+    for l, h in hubs: out += entry(h, hubs, "0.9")
+    for c in CITIES:
+        al = [(l, f'{SITE}/{c["slug"][l]}/') for l in ("ro", "ru", "en")]
+        for l, h in al: out += entry(h, al)
+    return out + "</urlset>\n"
+
 def main():
     import shutil
     if os.path.isdir(OUT): shutil.rmtree(OUT)
@@ -517,6 +652,14 @@ def main():
             d = os.path.join(OUT, slug); os.makedirs(d, exist_ok=True)
             open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)
             urls.append(f"{SITE}/{slug}/"); n += 1
+    for lang in ("ro", "ru", "en"):
+        slug, page = build_hub(lang)
+        d = os.path.join(OUT, slug); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)
+        urls.append(f"{SITE}/{slug}/")
+    import datetime
+    today = os.environ.get("BUILD_DATE") or datetime.date.today().isoformat()
+    open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(sitemap(today))
     open(os.path.join(ROOT, "tools", "pages-list.txt"), "w", encoding="utf-8").write("\n".join(urls) + "\n")
     print(n, "pages for", len(CITIES), "towns")
 

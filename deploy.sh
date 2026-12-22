@@ -14,8 +14,15 @@ cd "$SRC" || exit 1
 mkdir -p "$DST/img"
 cp -u index.html $FILES "$DST/"
 cp -u img/*.jpg "$DST/img/"
-# Отдельные страницы городов (папка pages) — пока только на тест.
-[ -d pages ] && cp -ru pages/. "$DST/"
+# Страницы городов и каталог (папка pages) — пока только на тест.
+if [ -d pages ]; then
+  cp -ru pages/. "$DST/"
+  # Тест закрыт от Google: на тестовых страницах ставим noindex. На основной сайт это не переносится.
+  grep -rl --include=index.html -- '<!--ROBOTS-->' "$DST" 2>/dev/null | xargs -r sed -i 's#<!--ROBOTS-->#<meta name="robots" content="noindex,nofollow">#'
+fi
+[ -f sitemap.xml ] && cp -u sitemap.xml "$DST/"
+# Вся тестовая папка закрыта от поисковиков заголовком (файл создаётся один раз, если его нет).
+[ -f "$DST/.htaccess" ] || printf '%s\n' '<IfModule mod_headers.c>' 'Header set X-Robots-Tag "noindex, nofollow"' '</IfModule>' > "$DST/.htaccess"
 
 [ -f live.txt ] && [ -d "$LIVE" ] || exit 0
 H=$(tr -d ' \r\n' < live.txt)

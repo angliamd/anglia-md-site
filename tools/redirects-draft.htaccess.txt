@@ -1,0 +1,30 @@
+# ЧЕРНОВИК. На хостинг не установлен. Ставить только после того, как увидим нынешний .htaccess
+# и точный список старых адресов (Search Console / база старого WordPress).
+# Идея: старая страница города -> новая страница ТОГО ЖЕ города на ТОМ ЖЕ языке (не на главную).
+RewriteEngine On
+
+# --- города, куда ездим ---
+RewriteRule ^[^/]*posylok[^/]*?(chelmsford|colchester|braintree|bishops-stortford|crawley|guildford|london)/?$ /ru/posylki-$1/ [R=301,L,NC]
+RewriteRule ^[^/]*(?:passenger|parcel)[^/]*?(chelmsford|colchester|braintree|bishops-stortford|crawley|guildford|london)/?$ /en/parcels-$1/ [R=301,L,NC]
+RewriteRule ^[^/]*pasageri[^/]*?londra/?$ /colete-londra/ [R=301,L,NC]
+RewriteRule ^[^/]*pasageri[^/]*?(chelmsford|colchester|braintree|bishops-stortford|crawley|guildford|london)/?$ /colete-$1/ [R=301,L,NC]
+
+# --- остальные старые страницы городов (туда не ездим) -> каталог городов на том же языке ---
+RewriteRule ^[^/]*posylok[^/]*moldov[^/]*/?$ /ru/goroda/ [R=301,L,NC]
+RewriteRule ^[^/]*(?:passenger|parcel)[^/]*moldova[^/]*/?$ /en/towns/ [R=301,L,NC]
+RewriteRule ^[^/]*pasageri[^/]*moldova[^/]*/?$ /orase/ [R=301,L,NC]
+
+# Известные старые адреса (из поиска), для проверки правил:
+# /transport-pasageri-si-colete-moldova-braintree/         -> /colete-braintree/
+# /transport-pasageri-si-colete-moldova-cambridge/         -> /orase/
+# /transport-pasazhirov-i-posylok-moldova-chelmsford       -> /ru/posylki-chelmsford/
+# /transport-pasazhirov-i-posylok-moldova-crawley          -> /ru/posylki-crawley/
+# /transport-pasazhiriv-i-posylok-moldova-bishops-stortford -> /ru/posylki-bishops-stortford/
+# /transportirovka-pasazhiriv-i-posylok-iz-moldovy-v-london/ -> /ru/posylki-london/
+# /passazhirskie-perevozki-dostavka-posylok-moldova-luton  -> /ru/goroda/
+# /transport-passazhirov-i-posylok-moldova-corby/          -> /ru/goroda/
+# /passenger-and-parcel-transport-moldova-chelmsford/      -> /en/parcels-chelmsford/
+# /passenger-and-parcel-transport-moldova-guildford/       -> /en/parcels-guildford/
+# /parcel-and-passenger-transport-from-moldova-to-london/  -> /en/parcels-london/
+# /passengers-and-parcel-delivery-moldova-coventry/        -> /en/towns/
+# /passenger-and-parcel-delivery-moldova-eastbourne        -> /en/towns/

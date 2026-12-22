@@ -91,3 +91,6 @@ https://anglia.md/en/parcels-bromley/
 https://anglia.md/colete-dartford/
 https://anglia.md/ru/posylki-dartford/
 https://anglia.md/en/parcels-dartford/
+https://anglia.md/orase/
+https://anglia.md/ru/goroda/
+https://anglia.md/en/towns/
