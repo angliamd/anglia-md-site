@@ -14,6 +14,10 @@ RewriteRule ^[^/]*posylok[^/]*moldov[^/]*/?$ /ru/goroda/ [R=301,L,NC]
 RewriteRule ^[^/]*(?:passenger|parcel)[^/]*moldova[^/]*/?$ /en/towns/ [R=301,L,NC]
 RewriteRule ^[^/]*pasageri[^/]*moldova[^/]*/?$ /orase/ [R=301,L,NC]
 
+# --- старые главные на русском и английском: пока нет отдельной главной на этих языках, ведём в каталог (временно, 302) ---
+RewriteRule ^ru/?$ /ru/goroda/ [R=302,L]
+RewriteRule ^en/?$ /en/towns/ [R=302,L]
+
 # Известные старые адреса (из поиска), для проверки правил:
 # /transport-pasageri-si-colete-moldova-braintree/         -> /colete-braintree/
 # /transport-pasageri-si-colete-moldova-cambridge/         -> /orase/

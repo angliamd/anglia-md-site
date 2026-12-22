@@ -32,10 +32,27 @@ git cat-file -e "$H:index.html" 2>/dev/null || exit 0
 git show "$H:index.html" > "$LIVE/index.html.new" || exit 0
 [ -s "$LIVE/index.html.new" ] || exit 0
 mkdir -p "$BAK"
+# Полная копия основного сайта перед каждой заменой (папку old — старый WordPress — не трогаем и не копируем).
+tar --exclude=./old --exclude=./index.html.new -czf "$BAK/site-before-$H.tar.gz" -C "$LIVE" . 2>/dev/null
 [ -f "$LIVE/index.html" ] && cp -p "$LIVE/index.html" "$BAK/index-before-$H.html"
 mkdir -p "$LIVE/img/nav"
 cp -u $FILES "$LIVE/"
 cp -u img/*.jpg "$LIVE/img/"
 cp -u "$DST"/img/nav/* "$LIVE/img/nav/" 2>/dev/null
+# Страницы городов и карта сайта идут на основной сайт ТОЛЬКО если в папке есть файл pages-live.txt
+# (его добавляют после слов владельца «публикуем города»). Пока файла нет — на anglia.md их нет.
+if [ -f pages-live.txt ] && [ -d pages ]; then
+  [ -f "$LIVE/sitemap.xml" ] && cp -p "$LIVE/sitemap.xml" "$BAK/sitemap-before-$H.xml"
+  cp -r pages/. "$LIVE/"
+  [ -f sitemap.xml ] && cp sitemap.xml "$LIVE/sitemap.xml"
+fi
 mv -f "$LIVE/index.html.new" "$LIVE/index.html"
 echo "$H" > "$LIVE/.live-version"
+# Отчёт после выкладки: не попал ли запрет для Google (noindex) на основной сайт. Читается по адресу ivis.md/tst/live-check.txt
+{
+  echo "version $H"; date
+  echo "html files with noindex on anglia.md: $(grep -rli --include='*.html' --exclude-dir=old 'noindex' "$LIVE" 2>/dev/null | wc -l)"
+  for u in / /orase/ /colete-chelmsford/ /ru/posylki-romford/ /en/parcels-london/ /sitemap.xml; do
+    echo "== $u"; curl -sI -m 15 "https://anglia.md$u" 2>&1 | grep -i -E '^HTTP|x-robots|^location'
+  done
+} > "$DST/live-check.txt" 2>&1
