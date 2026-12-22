@@ -69,6 +69,9 @@ h2{margin:0 0 12px;font-weight:700;font-size:1.22rem;line-height:1.2;letter-spac
 .hol b{display:block;font-size:1rem}.hol span{color:#33415f;font-size:.95rem}
 .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .chips li{padding:7px 12px;border-radius:999px;background:#eef2fb;border:1px solid #d7dff0;font-weight:600;font-size:.93rem}
+.chips li a{color:#0b1f4d;text-decoration:none}
+.chips li:has(a){background:#fff;border-color:#c9d3e6}
+.rb{flex:1;min-width:0}.tel{color:inherit;text-decoration:none}
 .chips li.me{background:#0b1f4d;border-color:#0b1f4d;color:#fff}
 .note{margin:12px 0 0;color:#51607c;font-size:.93rem}
 .lnk{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-weight:700;text-decoration:none}
@@ -118,11 +121,7 @@ footer a{font-weight:700;text-decoration:none}
 
   <section class="card">
     <h2>Коротко</h2>
-    <div class="row"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span><div style="flex:1;min-width:0"><small>День</small><strong>Суббота, каждую неделю</strong></div></div>
-    <div class="row"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><div style="flex:1;min-width:0"><small>Примерное время</small><strong>10:00–12:00</strong><p>Точное время сообщаем в нашем WhatsApp-канале и подтверждаем по телефону.</p></div></div>
-    <div class="row"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/><path d="M10 19v-5h4v5"/></svg></span><div style="flex:1;min-width:0"><small>Откуда забираем</small><strong>С вашего адреса</strong><p>Забор с адреса входит в цену.</p></div></div>
-    <div class="row"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 12.6V5h7.6l8.4 8.4-7.6 7.6z"/><circle cx="8.3" cy="9.3" r="1.3"/></svg></span><div style="flex:1;min-width:0"><small>Цена</small><strong>£20 до 13 кг</strong><p>Свыше 13 кг — £1.50 за каждый килограмм. Например, 20 кг стоят £30.</p></div></div>
-    <div class="row"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6.5 4h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.500 6.2 2 2 0 0 1 6.5 4z"/></svg></span><div style="flex:1;min-width:0"><small>Водитель вашей зоны</small><strong><a href="tel:+447414758130" style="color:inherit;text-decoration:none">+44 7414 758 130</a></strong><p>На связи с вечера пятницы и все выходные.</p><div class="mini"><a href="tel:+447414758130"><svg viewBox="0 0 24 24"><path d="M6.5 4h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.500 6.2 2 2 0 0 1 6.5 4z"/></svg>Позвонить</a><a class="w" href="https://api.whatsapp.com/send?phone=447414758130" rel="noopener"><svg viewBox="0 0 32 32" class="fill"><path d="M16 4a12 12 0 0 0-10.4 18l-1.6 6 6.2-1.6A12 12 0 1 0 16 4zm0 21.8a9.800 9.800 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.800 9.800 0 1 1 16 25.8zm5.400-7.3c-.3-.1-1.700-.9-2-1s-.5-.1-.7.2-.8 1-1 1.200-.4.2-.6.1a8 8 0 0 1-4-3.500c-.3-.5.3-.5.9-1.600.1-.2 0-.4 0-.5l-.9-2.200c-.2-.6-.5-.5-.7-.5h-.6a1.100 1.100 0 0 0-.8.4 3.400 3.400 0 0 0-1 2.500 5.900 5.900 0 0 0 1.200 3.100 13.400 13.400 0 0 0 5.200 4.600c1.900.8 2.700.9 3.600.7a3 3 0 0 0 2-1.400 2.500 2.500 0 0 0 .2-1.400c-.1-.2-.3-.2-.6-.4z"/></svg>WhatsApp</a></div></div></div>
+    <div class="row"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span><div class="rb"><small>День</small><strong>Суббота, каждую неделю</strong></div></div><div class="row"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><div class="rb"><small>Примерное время</small><strong>10:00–12:00</strong><p>Точное время сообщаем в нашем WhatsApp-канале и подтверждаем по телефону.</p></div></div><div class="row"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/><path d="M10 19v-5h4v5"/></svg></span><div class="rb"><small>Откуда забираем</small><strong>С вашего адреса</strong><p>Забор с адреса входит в цену.</p></div></div><div class="row"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.400 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg></span><div class="rb"><small>Почтовые индексы</small><strong>CM1–CM3</strong></div></div><div class="row"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 12.6V5h7.6l8.4 8.4-7.6 7.6z"/><circle cx="8.3" cy="9.3" r="1.3"/></svg></span><div class="rb"><small>Цена</small><strong>£20 до 13 кг</strong><p>Свыше 13 кг — £1.50 за каждый килограмм. Например, 20 кг стоят £30.</p></div></div><div class="row"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6.5 4h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.500 6.2 2 2 0 0 1 6.5 4z"/></svg></span><div class="rb"><small>Водитель вашей зоны</small><strong><a class="tel" href="tel:+447414758130">+44 7414 758 130</a></strong><p>На связи с вечера пятницы и все выходные.</p><div class="mini"><a href="tel:+447414758130"><svg viewBox="0 0 24 24"><path d="M6.5 4h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16 16 0 0 1 4.500 6.2 2 2 0 0 1 6.5 4z"/></svg>Позвонить</a><a class="w" href="https://api.whatsapp.com/send?phone=447414758130" rel="noopener"><svg viewBox="0 0 32 32" class="fill"><path d="M16 4a12 12 0 0 0-10.4 18l-1.6 6 6.2-1.6A12 12 0 1 0 16 4zm0 21.8a9.800 9.800 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.800 9.800 0 1 1 16 25.8zm5.400-7.3c-.3-.1-1.700-.9-2-1s-.5-.1-.7.2-.8 1-1 1.200-.4.2-.6.1a8 8 0 0 1-4-3.500c-.3-.5.3-.5.9-1.600.1-.2 0-.4 0-.5l-.9-2.200c-.2-.6-.5-.5-.7-.5h-.6a1.100 1.100 0 0 0-.8.4 3.400 3.400 0 0 0-1 2.500 5.900 5.900 0 0 0 1.200 3.100 13.400 13.400 0 0 0 5.200 4.600c1.900.8 2.700.9 3.600.7a3 3 0 0 0 2-1.400 2.500 2.500 0 0 0 .2-1.400c-.1-.2-.3-.2-.6-.4z"/></svg>WhatsApp</a></div></div></div>
   </section>
 
   <section class="card">
@@ -143,7 +142,7 @@ footer a{font-weight:700;text-decoration:none}
 
   <section class="card">
     <h2>Населённые пункты на этом маршруте</h2>
-    <ul class="chips"><li>Brentwood</li><li>Shenfield</li><li>Ingatestone</li><li class="me">Chelmsford</li><li>Hatfield Peverel</li><li>Witham</li></ul>
+    <ul class="chips"><li><a href="../../ru/posylki-brentwood/">Брентвуд</a></li><li>Shenfield</li><li>Ingatestone</li><li class="me">Челмсфорд</li><li>Hatfield Peverel</li><li>Witham</li><li>Kelvedon</li><li>Marks Tey</li><li><a href="../../ru/posylki-colchester/">Колчестер</a></li></ul>
     <p class="note">Обслуживаем также сёла и небольшие населённые пункты на маршруте.</p>
     <a class="lnk" href="../../" data-home>Проверить почтовый индекс<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
   </section>
@@ -151,9 +150,14 @@ footer a{font-weight:700;text-decoration:none}
   <section class="card">
     <h2>Частые вопросы</h2>
     <details><summary>Во сколько приедет водитель?<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></summary><p>На каждом маршруте работает один водитель, у него 50 остановок и больше. Поэтому время примерное и может сдвинуться на несколько часов. Если вы дома только в определённое время, скажите нам заранее.</p></details>
-    <details><summary>Меня не будет дома в субботу. Что делать?<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></summary><p>Сосед, родственник или тот, с кем вы живёте, может сдать или принять посылку вместо вас. Напишите нам, кто её сдаёт.</p></details>
+    <details><summary>Меня не будет дома в день забора. Что делать?<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></summary><p>Сосед, родственник или тот, с кем вы живёте, может сдать или принять посылку вместо вас. Напишите нам, кто её сдаёт.</p></details>
     <details><summary>Сколько стоят крупные вещи?<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></summary><p>На холодильники, стиральные машины, телевизоры, велосипеды, матрасы и мебель отдельные тарифы. Они есть в калькуляторе. <a href="../../#calculator" data-home>Открыть калькулятор</a></p></details>
     <details><summary>Как упаковать посылку?<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></summary><p>За упаковку отвечает отправитель. У нас есть памятка с фотографиями. <a href="../../#ambalare" data-home>Как упаковать</a></p></details>
+  </section>
+
+  <section class="card">
+    <h2>Другие города</h2>
+    <ul class="chips"><li><a href="../../ru/posylki-london/">Лондон</a></li><li><a href="../../ru/posylki-ilford/">Илфорд</a></li><li><a href="../../ru/posylki-romford/">Ромфорд</a></li><li><a href="../../ru/posylki-barking/">Баркинг</a></li><li><a href="../../ru/posylki-dagenham/">Дагенем</a></li><li><a href="../../ru/posylki-basildon/">Базилдон</a></li><li><a href="../../ru/posylki-braintree/">Брейнтри</a></li><li><a href="../../ru/posylki-bishops-stortford/">Бишопс-Стортфорд</a></li><li><a href="../../ru/posylki-harlow/">Харлоу</a></li><li><a href="../../ru/posylki-epping/">Эппинг</a></li><li><a href="../../ru/posylki-enfield/">Энфилд</a></li></ul>
   </section>
 
   <section class="card">

@@ -47,16 +47,40 @@ T = {
   s3="Trimiteți comanda", s3p="Numele și telefonul — și gata. Comanda ajunge la noi pe WhatsApp, scrisă deja.",
   to_md_p="În Moldova, coletele din Anglia le eliberăm miercuri, între 10:00 și 18:00, la punctul nostru din Chișinău, str. Ismail 101. În raioane ajung prin șoferii noștri regionali. Livrarea la o adresă din Chișinău: +£10 la tariful de transport.",
   from_md="Din Moldova în {acc}",
-  from_md_p="Coletele pentru Anglia le primim marți, între 10:00 și 18:00, la punctul nostru din Chișinău, str. Ismail 101, sau prin șoferii noștri din raioane. În {prep} le livrăm la adresă sâmbăta, pe același traseu. Ora este orientativă și se confirmă prin telefon.",
+  from_md_p="Coletele pentru Anglia le primim marți, între 10:00 și 18:00, la punctul nostru din Chișinău, str. Ismail 101, sau prin șoferii noștri din raioane. În {prep} le livrăm la adresă {when}, pe același traseu. Ora este orientativă și se confirmă prin telefon.",
   point="Punct de primire și eliberare colete", point_a="Chișinău, str. Ismail 101",
   faq="Întrebări frecvente",
   q1="La ce oră ajunge șoferul?", a1="Pe fiecare traseu lucrează un singur șofer, cu 50 de opriri sau chiar mai multe. De aceea ora este orientativă și se poate decala cu câteva ore. Dacă sunteți acasă doar la o anumită oră, spuneți-ne din timp.",
-  q2="Nu sunt acasă sâmbătă. Ce fac?", a2="Un vecin, o rudă sau cineva cu care locuiți poate preda ori primi coletul în locul dumneavoastră. Scrieți-ne cine îl predă.",
+  q2="Nu sunt acasă în ziua colectării. Ce fac?", a2="Un vecin, o rudă sau cineva cu care locuiți poate preda ori primi coletul în locul dumneavoastră. Scrieți-ne cine îl predă.",
   q3="Cât costă obiectele mari?", a3="Frigiderele, mașinile de spălat, televizoarele, bicicletele, saltelele și mobila au tarife separate. Le găsiți în calculator.", a3l="Deschide calculatorul",
   q4="Cum ambalez coletul?", a4="Ambalajul este responsabilitatea expeditorului. Avem un ghid cu fotografii.", a4l="Vezi cum se ambalează",
   more="Mai multe pe site", l_prices="Prețuri", l_calc="Calculator", l_prog="Program", l_zones="Zone în Anglia", l_pack="Ambalare", l_cont="Contacte",
   foot="ANGLIA.MD — transport de colete între Anglia și Moldova, din 2014.",
   wa_text="Bună ziua! Am un colet din {city} pentru Moldova.",
+  pill_week="Din 2014 · În fiecare săptămână",
+  day_lon="Sâmbătă; în unele zone — duminică", time_lon="Depinde de codul poștal",
+  time_lon_s="Graficul orientativ îl găsiți în program. Ora exactă o anunțăm pe canalul nostru de WhatsApp și se confirmă prin telefon.",
+  time_mid="De obicei la mijlocul zilei",
+  where_meet="Unde ne întâlnim", where_meet_v="Parcarea Volkswagen, CO4 5XB", where_meet_s="Din Colchester nu colectăm de la adresă. Excepții doar după confirmare pe WhatsApp: adresă în orașul Colchester (+£10) sau volume mari (300–400 kg).",
+  drv2="Șoferii din Londra", drv_w="Vest (Londra, Crawley, Guildford, Slough)", drv_e="Est (Ilford, Essex, Colchester, Harlow)",
+  hol_lon="Nu colectăm pe 2–3 și 9–10 ianuarie. Reluăm pe 16–17 ianuarie.",
+  lead_addr="Colectăm coletele de la adresa dumneavoastră din {prep} și le ducem în Moldova. Pe același traseu livrăm la adresă coletele sosite din Moldova.",
+  lead_meet="În Colchester ne întâlnim în parcarea Volkswagen, CO4 5XB: predați coletele pentru Moldova și ridicați coletele sosite din Moldova.",
+  lead_lon="Colectăm și livrăm colete la adresă în toată Londra, în interiorul M25, în fiecare săptămână.",
+  from_meet="Coletele pentru Anglia le primim marți, între 10:00 și 18:00, la punctul nostru din Chișinău, str. Ismail 101, sau prin șoferii noștri din raioane. În Colchester destinatarul ridică coletul din parcarea Volkswagen, CO4 5XB (loc de întâlnire). Ora exactă o anunțăm pe canalul nostru de WhatsApp.",
+  from_lon="Coletele pentru Anglia le primim marți, între 10:00 și 18:00, la punctul nostru din Chișinău, str. Ismail 101, sau prin șoferii noștri din raioane. În Londra le livrăm la adresă sâmbăta, iar în unele zone duminica. Ora este orientativă și se confirmă prin telefon.",
+  q2_meet="Nu pot veni sâmbătă. Ce fac?",
+  title="Transport colete {name} – Moldova | ANGLIA.MD",
+  desc_addr="Colete din {name} în Moldova și din Moldova în {name}. Colectăm de la adresă {every}. Colet până la 13 kg: £20. ANGLIA.MD, din 2014.",
+  desc_meet="Colete din Colchester în Moldova și din Moldova în Colchester. Loc de întâlnire sâmbăta: parcarea Volkswagen, CO4 5XB. Colet până la 13 kg: £20. ANGLIA.MD, din 2014.",
+  desc_lon="Colete din Londra în Moldova și din Moldova în Londra. Colectăm și livrăm la adresă în tot orașul, în fiecare săptămână. Colet până la 13 kg: £20. ANGLIA.MD, din 2014.",
+  route_lon="Zone din Londra", others="Alte orașe", md="Moldova",
+  pc="Coduri poștale", sat_l="Sâmbătă", sun_l="Duminică",
+  pill_sun="Din 2014 · În fiecare duminică", pill_ss="Din 2014 · În fiecare weekend",
+  day_sun="Duminică, în fiecare săptămână", day_ss="Sâmbătă seara și duminică dimineața",
+  hol_sun="Nu colectăm pe 3 și 10 ianuarie. Reluăm duminică, 17 ianuarie.",
+  when=dict(sat="sâmbăta", sun="duminica", ss="sâmbăta seara sau duminica dimineața"),
+  every=dict(sat="în fiecare sâmbătă", sun="în fiecare duminică", ss="în fiecare weekend"),
 ),
 "ru": dict(
   lang="ru", home="Главная страница", kicker="Перевозка посылок", pill="С 2014 года · Каждую субботу",
@@ -76,16 +100,40 @@ T = {
   s3="Отправьте заявку", s3p="Имя и телефон — и всё. Заявка приходит нам в WhatsApp уже написанной.",
   to_md_p="В Молдове посылки из Англии выдаём в среду, с 10:00 до 18:00, в нашем пункте в Кишинёве, ул. Измаил 101. В районы они едут с нашими региональными водителями. Доставка на адрес в Кишинёве: +£10 к тарифу.",
   from_md="Из Молдовы в {acc}",
-  from_md_p="Посылки для Англии принимаем во вторник, с 10:00 до 18:00, в нашем пункте в Кишинёве, ул. Измаил 101, или через наших водителей в районах. В {prep} доставляем на адрес в субботу, тем же маршрутом. Время примерное и подтверждается по телефону.",
+  from_md_p="Посылки для Англии принимаем во вторник, с 10:00 до 18:00, в нашем пункте в Кишинёве, ул. Измаил 101, или через наших водителей в районах. В {prep} доставляем на адрес {when}, тем же маршрутом. Время примерное и подтверждается по телефону.",
   point="Пункт приёма и выдачи посылок", point_a="Кишинёв, ул. Измаил 101",
   faq="Частые вопросы",
   q1="Во сколько приедет водитель?", a1="На каждом маршруте работает один водитель, у него 50 остановок и больше. Поэтому время примерное и может сдвинуться на несколько часов. Если вы дома только в определённое время, скажите нам заранее.",
-  q2="Меня не будет дома в субботу. Что делать?", a2="Сосед, родственник или тот, с кем вы живёте, может сдать или принять посылку вместо вас. Напишите нам, кто её сдаёт.",
+  q2="Меня не будет дома в день забора. Что делать?", a2="Сосед, родственник или тот, с кем вы живёте, может сдать или принять посылку вместо вас. Напишите нам, кто её сдаёт.",
   q3="Сколько стоят крупные вещи?", a3="На холодильники, стиральные машины, телевизоры, велосипеды, матрасы и мебель отдельные тарифы. Они есть в калькуляторе.", a3l="Открыть калькулятор",
   q4="Как упаковать посылку?", a4="За упаковку отвечает отправитель. У нас есть памятка с фотографиями.", a4l="Как упаковать",
   more="Ещё на сайте", l_prices="Цены", l_calc="Калькулятор", l_prog="График", l_zones="Зоны в Англии", l_pack="Упаковка", l_cont="Контакты",
   foot="ANGLIA.MD — перевозка посылок между Англией и Молдовой, с 2014 года.",
   wa_text="Здравствуйте! У меня посылка из {city} в Молдову.",
+  pill_week="С 2014 года · Каждую неделю",
+  day_lon="Суббота; в некоторых районах — воскресенье", time_lon="Зависит от почтового индекса",
+  time_lon_s="Примерный график есть в разделе «График». Точное время сообщаем в нашем WhatsApp-канале и подтверждаем по телефону.",
+  time_mid="Обычно в середине дня",
+  where_meet="Где встречаемся", where_meet_v="Парковка Volkswagen, CO4 5XB", where_meet_s="В Колчестере по адресу не забираем. Исключения только после подтверждения в WhatsApp: адрес в самом Колчестере (+£10) или большой объём (300–400 кг).",
+  drv2="Водители в Лондоне", drv_w="Запад (Лондон, Crawley, Guildford, Slough)", drv_e="Восток (Ilford, Essex, Colchester, Harlow)",
+  hol_lon="2–3 и 9–10 января не забираем. Возобновляем 16–17 января.",
+  lead_addr="Забираем посылки с вашего адреса в {prep}{lat} и везём в Молдову. Тем же маршрутом доставляем на адрес посылки, пришедшие из Молдовы.",
+  lead_meet="В Колчестере (Colchester) встречаемся на парковке Volkswagen, CO4 5XB: вы сдаёте посылки в Молдову и забираете посылки, пришедшие из Молдовы.",
+  lead_lon="Забираем и доставляем посылки по адресу по всему Лондону (London), внутри M25, каждую неделю.",
+  from_meet="Посылки для Англии принимаем во вторник, с 10:00 до 18:00, в нашем пункте в Кишинёве, ул. Измаил 101, или через наших водителей в районах. В Колчестере получатель забирает посылку на парковке Volkswagen, CO4 5XB (место встречи). Точное время сообщаем в нашем WhatsApp-канале.",
+  from_lon="Посылки для Англии принимаем во вторник, с 10:00 до 18:00, в нашем пункте в Кишинёве, ул. Измаил 101, или через наших водителей в районах. В Лондоне доставляем на адрес в субботу, а в некоторых районах — в воскресенье. Время примерное и подтверждается по телефону.",
+  q2_meet="Я не смогу приехать в субботу. Что делать?",
+  title="Посылки {name}{lat} – Молдова | ANGLIA.MD",
+  desc_addr="Посылки из {gen}{lat} в Молдову и из Молдовы в {acc}. Забираем с адреса {every}. Посылка до 13 кг: £20. ANGLIA.MD, с 2014 года.",
+  desc_meet="Посылки из Колчестера (Colchester) в Молдову и из Молдовы в Колчестер. Место встречи по субботам: парковка Volkswagen, CO4 5XB. Посылка до 13 кг: £20. ANGLIA.MD, с 2014 года.",
+  desc_lon="Посылки из Лондона (London) в Молдову и из Молдовы в Лондон. Забираем и доставляем по адресу по всему городу, каждую неделю. Посылка до 13 кг: £20. ANGLIA.MD, с 2014 года.",
+  route_lon="Районы Лондона", others="Другие города", md="Молдова",
+  pc="Почтовые индексы", sat_l="Суббота", sun_l="Воскресенье",
+  pill_sun="С 2014 года · Каждое воскресенье", pill_ss="С 2014 года · Каждые выходные",
+  day_sun="Воскресенье, каждую неделю", day_ss="Суббота вечером и воскресенье утром",
+  hol_sun="3 и 10 января не забираем. Возобновляем в воскресенье, 17 января.",
+  when=dict(sat="в субботу", sun="в воскресенье", ss="в субботу вечером или в воскресенье утром"),
+  every=dict(sat="каждую субботу", sun="каждое воскресенье", ss="каждые выходные"),
 ),
 "en": dict(
   lang="en", home="Home page", kicker="Parcel delivery", pill="Since 2014 · Every Saturday",
@@ -105,42 +153,103 @@ T = {
   s3="Send the booking", s3p="Your name and phone — that is all. The booking reaches us on WhatsApp, already written.",
   to_md_p="In Moldova, parcels from England are handed out on Wednesday, 10:00–18:00, at our point in Chișinău, 101 Ismail Street. In the districts they travel with our regional drivers. Delivery to an address in Chișinău: +£10 on top of the transport rate.",
   from_md="From Moldova to {acc}",
-  from_md_p="Parcels for England are received on Tuesday, 10:00–18:00, at our point in Chișinău, 101 Ismail Street, or through our drivers in the districts. In {prep} we deliver them to the address on Saturday, on the same route. The time is approximate and is confirmed by phone.",
+  from_md_p="Parcels for England are received on Tuesday, 10:00–18:00, at our point in Chișinău, 101 Ismail Street, or through our drivers in the districts. In {prep} we deliver them to the address {when}, on the same route. The time is approximate and is confirmed by phone.",
   point="Parcel drop-off and pick-up point", point_a="Chișinău, 101 Ismail Street",
   faq="Frequently asked questions",
   q1="What time does the driver arrive?", a1="Each route has one driver with 50 stops or more. That is why the time is approximate and can move by a few hours. If you are home only at a certain time, tell us in advance.",
-  q2="I am not home on Saturday. What can I do?", a2="A neighbour, a relative or someone you live with can hand over or receive the parcel for you. Just tell us who hands it over.",
+  q2="I am not home on collection day. What can I do?", a2="A neighbour, a relative or someone you live with can hand over or receive the parcel for you. Just tell us who hands it over.",
   q3="How much do large items cost?", a3="Fridges, washing machines, TVs, bicycles, mattresses and furniture have separate rates. You will find them in the calculator.", a3l="Open the calculator",
   q4="How do I pack the parcel?", a4="Packing is the sender's responsibility. We have a guide with photos.", a4l="See how to pack",
   more="More on the site", l_prices="Prices", l_calc="Calculator", l_prog="Schedule", l_zones="Areas in England", l_pack="Packing", l_cont="Contacts",
   foot="ANGLIA.MD — parcel delivery between England and Moldova, since 2014.",
   wa_text="Hello! I have a parcel from {city} for Moldova.",
+  pill_week="Since 2014 · Every week",
+  day_lon="Saturday; Sunday in some areas", time_lon="Depends on your postcode",
+  time_lon_s="You will find the approximate times in the schedule. We post the exact time on our WhatsApp channel and confirm it by phone.",
+  time_mid="Usually around midday",
+  where_meet="Where we meet", where_meet_v="Volkswagen car park, CO4 5XB", where_meet_s="We do not collect from addresses in Colchester. Exceptions only after confirmation on WhatsApp: an address in Colchester town (+£10) or large loads (300–400 kg).",
+  drv2="The drivers in London", drv_w="West (London, Crawley, Guildford, Slough)", drv_e="East (Ilford, Essex, Colchester, Harlow)",
+  hol_lon="No collections on 2–3 and 9–10 January. We resume on 16–17 January.",
+  lead_addr="We collect parcels from your address in {prep} and take them to Moldova. On the same route we deliver parcels arriving from Moldova to the address.",
+  lead_meet="In Colchester we meet at the Volkswagen car park, CO4 5XB: you hand over parcels for Moldova and pick up parcels that arrived from Moldova.",
+  lead_lon="We collect and deliver parcels to the address all over London, inside the M25, every week.",
+  from_meet="Parcels for England are received on Tuesday, 10:00–18:00, at our point in Chișinău, 101 Ismail Street, or through our drivers in the districts. In Colchester the recipient picks the parcel up at the Volkswagen car park, CO4 5XB (meeting point). We post the exact time on our WhatsApp channel.",
+  from_lon="Parcels for England are received on Tuesday, 10:00–18:00, at our point in Chișinău, 101 Ismail Street, or through our drivers in the districts. In London we deliver them to the address on Saturday, and on Sunday in some areas. The time is approximate and is confirmed by phone.",
+  q2_meet="I cannot come on Saturday. What can I do?",
+  title="Parcels {name} – Moldova | ANGLIA.MD",
+  desc_addr="Parcels from {name} to Moldova and from Moldova to {name}. Collected from your address {every}. Parcel up to 13 kg: £20. ANGLIA.MD, since 2014.",
+  desc_meet="Parcels from Colchester to Moldova and from Moldova to Colchester. Saturday meeting point: Volkswagen car park, CO4 5XB. Parcel up to 13 kg: £20. ANGLIA.MD, since 2014.",
+  desc_lon="Parcels from London to Moldova and from Moldova to London. Collected and delivered to the address all over the city, every week. Parcel up to 13 kg: £20. ANGLIA.MD, since 2014.",
+  route_lon="London areas", others="Other towns", md="Moldova",
+  pc="Postcodes", sat_l="Saturday", sun_l="Sunday",
+  pill_sun="Since 2014 · Every Sunday", pill_ss="Since 2014 · Every weekend",
+  day_sun="Sunday, every week", day_ss="Saturday evening and Sunday morning",
+  hol_sun="No collections on 3 and 10 January. We resume on Sunday, 17 January.",
+  when=dict(sat="on Saturday", sun="on Sunday", ss="on Saturday evening or Sunday morning"),
+  every=dict(sat="every Saturday", sun="every Sunday", ss="every weekend"),
 ),
 }
 
 # ---------- города ----------
-# time и driver — из главной страницы (таблица часов и DRIVERS). Только зоны, куда реально ездим.
+# Только места, куда реально ездим. День, время и водитель — из главной страницы (таблицы Z, HRS, DRIVERS).
+# kind: addr — забираем с адреса; meet — место встречи (Colchester); lon — весь Лондон.
+# days: sat — суббота; sun — воскресенье; ss — суббота вечером и воскресенье утром.
+E = "+447414758130"   # водитель «Восток»
+W = "+447701338333"   # водитель «Запад»
+R_A127 = ["Basildon", "Laindon", "Billericay", "Grays"]
+R_A12 = ["Brentwood", "Shenfield", "Ingatestone", "Chelmsford", "Hatfield Peverel", "Witham", "Kelvedon", "Marks Tey", "Colchester"]
+R_A120 = ["Coggeshall", "Braintree", "Great Dunmow", "Takeley", "Stansted"]
+R_M11 = ["Bishop's Stortford", "Sawbridgeworth", "Harlow", "Epping", "Waltham Abbey", "Cheshunt", "Waltham Cross", "Enfield", "Potters Bar"]
+R_A23 = ["Redhill", "Reigate", "Horley", "Gatwick", "Crawley", "Horsham"]
+R_A3 = ["Guildford", "Woking", "Slough", "Windsor"]
+R_EL = ["Ilford", "Barking", "Dagenham", "Romford", "Hornchurch"]
+R_SL = ["Croydon", "Sutton", "Kingston", "Twickenham"]
+R_NW = ["Ealing", "Uxbridge", "Harrow", "Wembley", "Watford"]
+R_SE = ["Bromley", "Dartford"]
+def C(en, ru, gen, prep, pc, days, time, drv, towns, kind="addr", ro=None, grp="e"):
+    slug = en.lower().replace("'", "").replace(" ", "-")
+    ro = ro or en
+    return dict(key=slug, kind=kind, days=days, grp=grp, pc=pc, time=time, driver=drv,
+                slug=dict(ro="colete-" + ro.lower().replace("'", "").replace(" ", "-"), ru="ru/posylki-" + slug, en="en/parcels-" + slug),
+                name=dict(ro=ro, ru=ru, en=en), lat="" if ru == en else f" ({en})",
+                gen=dict(ro=ro, ru=gen, en=en), acc=dict(ro=ro, ru=ru, en=en), prep=dict(ro=ro, ru=prep, en=en), towns=towns)
 CITIES = [
- dict(key="chelmsford",
-      slug=dict(ro="colete-chelmsford", ru="ru/posylki-chelmsford", en="en/parcels-chelmsford"),
-      name=dict(ro="Chelmsford", ru="Челмсфорд", en="Chelmsford"),
-      # падежи для русского: из Челмсфорда / в Челмсфорд / в Челмсфорде
-      gen=dict(ro="Chelmsford", ru="Челмсфорда", en="Chelmsford"),
-      acc=dict(ro="Chelmsford", ru="Челмсфорд", en="Chelmsford"),
-      prep=dict(ro="Chelmsford", ru="Челмсфорде", en="Chelmsford"),
-      time="10:00–12:00", driver="+447414758130", driver_fmt="+44 7414 758 130",
-      towns=["Brentwood", "Shenfield", "Ingatestone", "Chelmsford", "Hatfield Peverel", "Witham"],
-      title=dict(ro="Transport colete Chelmsford – Moldova | ANGLIA.MD",
-                 ru="Посылки Челмсфорд (Chelmsford) – Молдова | ANGLIA.MD",
-                 en="Parcels Chelmsford – Moldova | ANGLIA.MD"),
-      desc=dict(ro="Colete din Chelmsford în Moldova și din Moldova în Chelmsford. Colectăm de la adresă în fiecare sâmbătă. Colet până la 13 kg: £20. ANGLIA.MD, din 2014.",
-                ru="Посылки из Челмсфорда (Chelmsford) в Молдову и из Молдовы в Челмсфорд. Забираем с адреса каждую субботу. Посылка до 13 кг: £20. ANGLIA.MD, с 2014 года.",
-                en="Parcels from Chelmsford to Moldova and from Moldova to Chelmsford. Collected from your address every Saturday. Parcel up to 13 kg: £20. ANGLIA.MD, since 2014."),
-      lead=dict(ro="Colectăm coletele de la adresa dumneavoastră din Chelmsford și le ducem în Moldova. Pe același traseu livrăm la adresă coletele sosite din Moldova.",
-                ru="Забираем посылки с вашего адреса в Челмсфорде (Chelmsford) и везём в Молдову. Тем же маршрутом доставляем на адрес посылки, пришедшие из Молдовы.",
-                en="We collect parcels from your address in Chelmsford and take them to Moldova. On the same route we deliver parcels arriving from Moldova to the address."),
- ),
+ C("London", "Лондон", "Лондона", "Лондоне", "", "lon", "", W, R_EL + R_SL + R_NW + R_SE + ["Enfield"], kind="lon", ro="Londra", grp="all"),
+ # Восток
+ C("Ilford", "Илфорд", "Илфорда", "Илфорде", "IG1–IG6", "ss", "", E, R_EL),
+ C("Romford", "Ромфорд", "Ромфорда", "Ромфорде", "RM1–RM7", "ss", "", E, R_EL),
+ C("Barking", "Баркинг", "Баркинга", "Баркинге", "IG11", "ss", "", E, R_EL),
+ C("Dagenham", "Дагенем", "Дагенема", "Дагенеме", "RM8–RM10", "ss", "", E, R_EL),
+ C("Basildon", "Базилдон", "Базилдона", "Базилдоне", "SS13–SS16", "sat", "09:00–11:00", E, R_A127),
+ C("Brentwood", "Брентвуд", "Брентвуда", "Брентвуде", "CM13–CM15", "sat", "10:00–12:00", E, R_A12),
+ C("Chelmsford", "Челмсфорд", "Челмсфорда", "Челмсфорде", "CM1–CM3", "sat", "10:00–12:00", E, R_A12),
+ C("Colchester", "Колчестер", "Колчестера", "Колчестере", "", "sat", "", E, R_A12, kind="meet"),
+ C("Braintree", "Брейнтри", "Брейнтри", "Брейнтри", "CM7, CM77", "sat", "12:30–14:00", E, R_A120),
+ C("Bishop's Stortford", "Бишопс-Стортфорд", "Бишопс-Стортфорда", "Бишопс-Стортфорде", "CM23", "sat", "13:00–15:00", E, R_M11),
+ C("Harlow", "Харлоу", "Харлоу", "Харлоу", "CM17–CM20", "sat", "14:00–16:00", E, R_M11),
+ C("Epping", "Эппинг", "Эппинга", "Эппинге", "CM16", "sat", "14:00–16:00", E, R_M11),
+ C("Enfield", "Энфилд", "Энфилда", "Энфилде", "EN1–EN3", "sat", "16:00–19:00", E, R_M11),
+ # Запад и юг
+ C("Crawley", "Кроули", "Кроули", "Кроули", "RH10–RH11", "sat", "09:00–12:00", W, R_A23, grp="w"),
+ C("Horley", "Хорли", "Хорли", "Хорли", "RH6", "sat", "09:00–12:00", W, R_A23, grp="w"),
+ C("Redhill", "Редхилл", "Редхилла", "Редхилле", "RH1", "sat", "09:00–12:00", W, R_A23, grp="w"),
+ C("Croydon", "Кройдон", "Кройдона", "Кройдоне", "CR0, CR2", "sat", "12:30–16:00", W, R_SL, grp="w"),
+ C("Sutton", "Саттон", "Саттона", "Саттоне", "SM1–SM3", "sat", "12:30–16:00", W, R_SL, grp="w"),
+ C("Kingston", "Кингстон", "Кингстона", "Кингстоне", "KT1–KT2", "sat", "15:00–17:00", W, R_SL, grp="w"),
+ C("Twickenham", "Твикенем", "Твикенема", "Твикенеме", "TW1–TW2", "sat", "16:00–18:00", W, R_SL, grp="w"),
+ C("Guildford", "Гилфорд", "Гилфорда", "Гилфорде", "GU1–GU5", "sat", "16:00–18:00", W, R_A3, grp="w"),
+ C("Woking", "Уокинг", "Уокинга", "Уокинге", "GU21–GU22", "sat", "16:00–18:00", W, R_A3, grp="w"),
+ C("Slough", "Слау", "Слау", "Слау", "SL1–SL3", "sat", "18:00–20:00", W, R_A3, grp="w"),
+ C("Windsor", "Виндзор", "Виндзора", "Виндзоре", "SL4", "sat", "18:00–20:00", W, R_A3, grp="w"),
+ C("Uxbridge", "Аксбридж", "Аксбриджа", "Аксбридже", "UB8, UB10", "sat", "18:00–20:00", W, R_NW, grp="w"),
+ C("Harrow", "Харроу", "Харроу", "Харроу", "HA1–HA3", "sat", "20:00–22:00", W, R_NW, grp="w"),
+ C("Wembley", "Уэмбли", "Уэмбли", "Уэмбли", "HA0, HA9", "sat", "20:00–22:00", W, R_NW, grp="w"),
+ C("Watford", "Уотфорд", "Уотфорда", "Уотфорде", "WD17–WD19, WD24–WD25", "sat", "20:00–22:00", W, R_NW, grp="w"),
+ C("Bromley", "Бромли", "Бромли", "Бромли", "BR1–BR2", "sun", "07:00–12:00", W, R_SE, grp="w"),
+ C("Dartford", "Дартфорд", "Дартфорда", "Дартфорде", "DA1–DA2", "sun", "07:00–12:00", W, R_SE, grp="w"),
 ]
+BY_EN = {c["name"]["en"]: c for c in CITIES}
+def fmt_tel(t): return re.sub(r"^\+44(\d{4})(\d{3})(\d+)$", r"+44 \1 \2 \3", t)
 
 CSS = """
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -189,6 +298,9 @@ h2{margin:0 0 12px;font-weight:700;font-size:1.22rem;line-height:1.2;letter-spac
 .hol b{display:block;font-size:1rem}.hol span{color:#33415f;font-size:.95rem}
 .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .chips li{padding:7px 12px;border-radius:999px;background:#eef2fb;border:1px solid #d7dff0;font-weight:600;font-size:.93rem}
+.chips li a{color:#0b1f4d;text-decoration:none}
+.chips li:has(a){background:#fff;border-color:#c9d3e6}
+.rb{flex:1;min-width:0}.tel{color:inherit;text-decoration:none}
 .chips li.me{background:#0b1f4d;border-color:#0b1f4d;color:#fff}
 .note{margin:12px 0 0;color:#51607c;font-size:.93rem}
 .lnk{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-weight:700;text-decoration:none}
@@ -218,45 +330,78 @@ footer a{font-weight:700;text-decoration:none}
 def esc(s): return html.escape(s, quote=True)
 
 def build(city, lang):
-    t = T[lang]; slug = city["slug"][lang]
-    depth = slug.count("/") + 1
-    up = "../" * depth
+    t = T[lang]; slug = city["slug"][lang]; kind = city["kind"]; days = city["days"]
+    up = "../" * (slug.count("/") + 1)
     name = city["name"][lang]
-    url = lambda l: f'{SITE}/{city["slug"][l]}/'
-    rel = lambda l: up + city["slug"][l] + "/"
-    f = lambda k: t[k].replace("{gen}", city["gen"][lang]).replace("{acc}", city["acc"][lang]).replace("{prep}", city["prep"][lang])
-    wa_main = f'https://api.whatsapp.com/send?phone={WA_MAIN}&text=' + esc(t["wa_text"].replace("{city}", city["name"]["en"] if lang == "en" else name)).replace(" ", "%20")
-    wa_drv = "https://api.whatsapp.com/send?phone=" + city["driver"].lstrip("+")
-    langs = "".join(f'<a href="{rel(l)}" data-l="{l}" hreflang="{l}"{" aria-current=\"page\"" if l == lang else ""}>{l.upper()}</a>' for l in ("ro", "ru", "en"))
-    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{url(l)}">\n' for l in ("ro", "ru", "en")) + f'<link rel="alternate" hreflang="x-default" href="{url("ro")}">\n'
-    chips = "".join(f'<li{" class=\"me\"" if x == city["name"]["en"] else ""}>{esc(x)}</li>' for x in city["towns"])
-    ld = {"@context": "https://schema.org", "@type": "Service", "serviceType": T[lang]["kicker"],
-          "name": city["title"][lang].split(" | ")[0], "description": city["desc"][lang], "url": url(lang), "inLanguage": lang,
+    url = lambda c, l: f'{SITE}/{c["slug"][l]}/'
+    rel = lambda c, l: up + c["slug"][l] + "/"
+    def f(x):
+        x = x.replace("{gen}", city["gen"][lang]).replace("{acc}", city["acc"][lang]).replace("{prep}", city["prep"][lang])
+        x = x.replace("{name}", name).replace("{lat}", city["lat"] if lang == "ru" else "")
+        if days in t["when"]: x = x.replace("{when}", t["when"][days]).replace("{every}", t["every"][days])
+        return x
+    title = f(t["title"])
+    desc = f(t["desc_" + kind])
+    lead = f(t["lead_" + kind])
+    pill = {"sat": t["pill"], "sun": t["pill_sun"], "ss": t["pill_ss"], "lon": t["pill_week"]}[days]
+    day_v = {"sat": t["f_day_v"], "sun": t["day_sun"], "ss": t["day_ss"], "lon": t["day_lon"]}[days]
+    hol = {"sat": t["hol_p"], "sun": t["hol_sun"], "ss": t["hol_lon"], "lon": t["hol_lon"]}[days]
+    if kind == "lon": time_v, time_s = t["time_lon"], t["time_lon_s"]
+    elif kind == "meet": time_v, time_s = t["time_mid"], t["f_time_s"]
+    elif days == "ss": time_v, time_s = f'{t["sat_l"]} 18:00–24:00<br>{t["sun_l"]} 08:00–12:00', t["f_time_s"]
+    else: time_v, time_s = city["time"], t["f_time_s"]
+    from_p = f(t["from_meet"] if kind == "meet" else t["from_lon"] if kind == "lon" else t["from_md_p"])
+    wa_main = f'https://api.whatsapp.com/send?phone={WA_MAIN}&text=' + esc(t["wa_text"].replace("{city}", name)).replace(" ", "%20")
+    langs = "".join(f'<a href="{rel(city, l)}" data-l="{l}" hreflang="{l}"{" aria-current=\"page\"" if l == lang else ""}>{l.upper()}</a>' for l in ("ro", "ru", "en"))
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{url(city, l)}">\n' for l in ("ro", "ru", "en")) + f'<link rel="alternate" hreflang="x-default" href="{url(city, "ro")}">\n'
+    def chip(x):
+        c = BY_EN.get(x)
+        if x == city["name"]["en"]: return f'<li class="me">{esc(c["name"][lang])}</li>'
+        if c: return f'<li><a href="{rel(c, lang)}">{esc(c["name"][lang])}</a></li>'
+        return f'<li>{esc(x)}</li>'
+    chips = "".join(chip(x) for x in city["towns"])
+    oth = [c for c in CITIES if c is not city and (kind == "lon" or c["kind"] == "lon" or c["grp"] == city["grp"]) and c["name"]["en"] not in city["towns"]]
+    others = "".join(f'<li><a href="{rel(c, lang)}">{esc(c["name"][lang])}</a></li>' for c in oth)
+    ld = {"@context": "https://schema.org", "@type": "Service", "serviceType": t["kicker"],
+          "name": title.split(" | ")[0], "description": desc, "url": url(city, lang), "inLanguage": lang,
           "areaServed": [{"@type": "City", "name": city["name"]["en"], "containedInPlace": {"@type": "Country", "name": "United Kingdom"}}, {"@type": "Country", "name": "Moldova"}],
           "provider": {"@type": "MovingCompany", "name": "ANGLIA.MD", "url": SITE + "/", "telephone": "+37367370887", "foundingDate": "2014",
                        "address": {"@type": "PostalAddress", "streetAddress": "str. Ismail 101", "addressLocality": "Chișinău", "addressCountry": "MD"}},
           "offers": {"@type": "Offer", "price": "20", "priceCurrency": "GBP", "description": t["f_price_v"]}}
     bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
           {"@type": "ListItem", "position": 1, "name": "ANGLIA.MD", "item": SITE + "/"},
-          {"@type": "ListItem", "position": 2, "name": name, "item": url(lang)}]}
+          {"@type": "ListItem", "position": 2, "name": name, "item": url(city, lang)}]}
     def row(ic, small, strong, p="", extra=""):
-        return f'<div class="row"><span class="ic">{ICON[ic]}</span><div style="flex:1;min-width:0"><small>{esc(small)}</small><strong>{strong}</strong>{f"<p>{esc(p)}</p>" if p else ""}{extra}</div></div>'
-    drv_extra = f'<div class="mini"><a href="tel:{city["driver"]}">{ICON["phone"]}{esc(t["call"])}</a><a class="w" href="{wa_drv}" rel="noopener">{ICON["wa"]}WhatsApp</a></div>'
-    H = up  # главная
+        return f'<div class="row"><span class="ic">{ICON[ic]}</span><div class="rb"><small>{esc(small)}</small><strong>{strong}</strong>{f"<p>{esc(p)}</p>" if p else ""}{extra}</div></div>'
+    def mini(tel):
+        return f'<div class="mini"><a href="tel:{tel}">{ICON["phone"]}{esc(t["call"])}</a><a class="w" href="https://api.whatsapp.com/send?phone={tel.lstrip("+")}" rel="noopener">{ICON["wa"]}WhatsApp</a></div>'
+    tel_a = lambda tel: f'<a class="tel" href="tel:{tel}">{fmt_tel(tel)}</a>'
+    rows = [row("cal", t["f_day"], esc(day_v)), row("clock", t["f_time"], time_v, time_s)]
+    if kind == "meet": rows.append(row("pin", t["where_meet"], esc(t["where_meet_v"]), t["where_meet_s"]))
+    else: rows.append(row("home", t["f_where"], esc(t["f_where_v"]), t["f_where_s"]))
+    if city["pc"]: rows.append(row("pin", t["pc"], esc(city["pc"])))
+    rows.append(row("tag", t["f_price"], esc(t["f_price_v"]), t["f_price_s"]))
+    if kind == "lon":
+        rows.append(row("phone", t["drv2"], tel_a(W), t["drv_w"], mini(W)))
+        rows.append(row("phone", t["drv2"], tel_a(E), t["drv_e"], mini(E)))
+    else:
+        rows.append(row("phone", t["f_drv"], tel_a(city["driver"]), t["f_drv_s"], mini(city["driver"])))
+    q2 = t["q2_meet"] if kind == "meet" else t["q2"]
+    H = up
     page = f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{esc(city["title"][lang])}</title>
-<meta name="description" content="{esc(city["desc"][lang])}">
-<link rel="canonical" href="{url(lang)}">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url(city, lang)}">
 {alts}<meta name="theme-color" content="#071a3a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ANGLIA.MD">
-<meta property="og:title" content="{esc(city["title"][lang])}">
-<meta property="og:description" content="{esc(city["desc"][lang])}">
-<meta property="og:url" content="{url(lang)}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url(city, lang)}">
 <meta property="og:image" content="{SITE}/img/og-image.jpg">
 <link rel="icon" href="{up}favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="{up}apple-touch-icon.png">
@@ -274,9 +419,9 @@ def build(city, lang):
 </div></header>
 
 <div class="hero"><div class="wrap">
-  <h1><span class="kick">{esc(t["kicker"])}</span> <span class="nb">{esc(name)}</span> <span class="ar" aria-hidden="true">↔</span> <span class="nb">{esc({"ro":"Moldova","ru":"Молдова","en":"Moldova"}[lang])}</span></h1>
-  <p class="pill">{ICON["cal"]}<span>{esc(t["pill"])}</span></p>
-  <p class="lead">{esc(city["lead"][lang])}</p>
+  <h1><span class="kick">{esc(t["kicker"])}</span> <span class="nb">{esc(name)}</span> <span class="ar" aria-hidden="true">↔</span> <span class="nb">{esc(t["md"])}</span></h1>
+  <p class="pill">{ICON["cal"]}<span>{esc(pill)}</span></p>
+  <p class="lead">{esc(lead)}</p>
   <div class="cta">
     <a class="btn pri" href="{H}#cerere" data-home>{esc(t["order"])}</a>
     <a class="btn wa" href="{wa_main}" rel="noopener">{ICON["wa"]}{esc(t["wa"])}</a>
@@ -284,19 +429,15 @@ def build(city, lang):
 </div></div>
 
 <main><div class="wrap">
-  <div class="hol" id="hol" role="note">{ICON["pause"]}<div><b>{esc(t["hol_t"])}</b><span>{esc(t["hol_p"])}</span></div></div>
+  <div class="hol" id="hol" role="note">{ICON["pause"]}<div><b>{esc(t["hol_t"])}</b><span>{esc(hol)}</span></div></div>
 
   <section class="card">
     <h2>{esc(t["facts"])}</h2>
-    {row("cal", t["f_day"], esc(t["f_day_v"]))}
-    {row("clock", t["f_time"], esc(city["time"]), t["f_time_s"])}
-    {row("home", t["f_where"], esc(t["f_where_v"]), t["f_where_s"])}
-    {row("tag", t["f_price"], esc(t["f_price_v"]), t["f_price_s"])}
-    {row("phone", t["f_drv"], f'<a href="tel:{city["driver"]}" style="color:inherit;text-decoration:none">{city["driver_fmt"]}</a>', t["f_drv_s"], drv_extra)}
+    {"".join(rows)}
   </section>
 
   <section class="card">
-    <h2>{esc(f("to_md"))}</h2>
+    <h2>{esc(f(t["to_md"]))}</h2>
     <ol class="steps">
       <li><b>{esc(t["s1"])}</b><span>{esc(t["s1p"])}</span></li>
       <li><b>{esc(t["s2"])}</b><span>{esc(t["s2p"])}</span></li>
@@ -306,13 +447,13 @@ def build(city, lang):
   </section>
 
   <section class="card">
-    <h2>{esc(f("from_md"))}</h2>
-    <p class="txt">{esc(f("from_md_p"))}</p>
+    <h2>{esc(f(t["from_md"]))}</h2>
+    <p class="txt">{esc(from_p)}</p>
     <div class="pt">{ICON["pin"]}<div><small>{esc(t["point"])}</small><b>{esc(t["point_a"])}</b></div></div>
   </section>
 
   <section class="card">
-    <h2>{esc(t["route"])}</h2>
+    <h2>{esc(t["route_lon"] if kind == "lon" else t["route"])}</h2>
     <ul class="chips">{chips}</ul>
     <p class="note">{esc(t["route_s"])}</p>
     <a class="lnk" href="{H}" data-home>{esc(t["check"])}{ICON["chev"]}</a>
@@ -321,9 +462,14 @@ def build(city, lang):
   <section class="card">
     <h2>{esc(t["faq"])}</h2>
     <details><summary>{esc(t["q1"])}{ICON["chev"]}</summary><p>{esc(t["a1"])}</p></details>
-    <details><summary>{esc(t["q2"])}{ICON["chev"]}</summary><p>{esc(t["a2"])}</p></details>
+    <details><summary>{esc(q2)}{ICON["chev"]}</summary><p>{esc(t["a2"])}</p></details>
     <details><summary>{esc(t["q3"])}{ICON["chev"]}</summary><p>{esc(t["a3"])} <a href="{H}#calculator" data-home>{esc(t["a3l"])}</a></p></details>
     <details><summary>{esc(t["q4"])}{ICON["chev"]}</summary><p>{esc(t["a4"])} <a href="{H}#ambalare" data-home>{esc(t["a4l"])}</a></p></details>
+  </section>
+
+  <section class="card">
+    <h2>{esc(t["others"])}</h2>
+    <ul class="chips">{others}</ul>
   </section>
 
   <section class="card">
@@ -361,14 +507,18 @@ def build(city, lang):
     return slug, page
 
 def main():
-    n = 0
+    import shutil
+    if os.path.isdir(OUT): shutil.rmtree(OUT)
+    n = 0; urls = []
     for c in CITIES:
         for lang in ("ro", "ru", "en"):
             slug, page = build(c, lang)
+            assert "{" not in re.sub(r"<(style|script)[\s\S]*?</\1>", "", page), slug
             d = os.path.join(OUT, slug); os.makedirs(d, exist_ok=True)
             open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page)
-            n += 1; print("ok", slug, len(page))
-    print(n, "pages")
+            urls.append(f"{SITE}/{slug}/"); n += 1
+    open(os.path.join(ROOT, "tools", "pages-list.txt"), "w", encoding="utf-8").write("\n".join(urls) + "\n")
+    print(n, "pages for", len(CITIES), "towns")
 
 if __name__ == "__main__":
     main()
