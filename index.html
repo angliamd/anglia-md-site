@@ -5459,12 +5459,15 @@ var seq=0,timer=0,hits=[],busy=false;
 function hide(){clearTimeout(timer);seq++;box.hidden=true;box.innerHTML="";hits=[];}
 function saved(){try{return (window.roAll?window.roAll():[]).filter(function(o){return o["rq-pc"]&&o["rq-no"];});}catch(e){return [];}}
 var lastMe=null;
-/* „IG5 0AE 12”, „IG5 0AE 12 beech” sau „12 beechwood IG5 0AE” → {pc:"IG5 0AE", rest:"12 beech"}: cod poștal complet + ce a mai scris clientul */
-function pcRest(v){v=String(v||"").trim();var m=v.match(/^([A-Za-z]{1,2}\d[A-Za-z\d]?)\s?(\d[A-Za-z]{2})[\s,]+(\S.*)$/),pcs,rest;
-  if(m){pcs=m[1]+" "+m[2];rest=m[3];}
-  else{m=v.match(/^(.*\S)[\s,]+([A-Za-z]{1,2}\d[A-Za-z\d]?)\s?(\d[A-Za-z]{2})$/);if(!m)return null;pcs=m[2]+" "+m[3];rest=m[1];}
-  var sm=window.pcSmart?window.pcSmart(pcs):null;if(!sm||!sm.full)return null;
-  rest=rest.replace(/[,\s]+$/,"").trim();return rest?{pc:sm.text.trim(),rest:rest}:null;}
+/* Cod poștal complet oriunde în text + ce a mai scris clientul, în orice ordine:
+   „IG5 0AE 12”, „12 beechwood IG5 0AE”, „12 ig50ae beechwood”, „Beechwood Gardens 12, Ilford, IG5 0AE” → {pc:"IG5 0AE", rest:"12 beechwood"} */
+function pcRest(v){v=String(v||"").trim();if(!v||v.length>70)return null;
+  var re=/(^|[\s,])([A-Za-z]{1,2}\d[A-Za-z\d]?)\s?(\d[A-Za-z]{2})(?=$|[\s,])/g,m,sm,rest;
+  while((m=re.exec(v))){sm=window.pcSmart?window.pcSmart(m[2]+" "+m[3]):null;
+    if(sm&&sm.full){rest=(v.slice(0,m.index)+" "+v.slice(m.index+m[0].length)).replace(/[,\s]+/g," ").trim();
+      return rest?{pc:sm.text.trim(),rest:rest}:null;}
+    re.lastIndex=m.index+1;}
+  return null;}
 function mineFor(v){var all=saved(),n=norm(v),q=v.trim().toLowerCase(),sp=pcRest(v);
   if(sp){var r=sp.rest.toLowerCase().replace(/[,\s]+/g," ");
     for(var k=0;k<all.length;k++){var o2=all[k],a2=((o2["rq-no"]||"")+" "+(o2["rq-st"]||"")).toLowerCase().replace(/[,\s]+/g," ");
@@ -5514,7 +5517,7 @@ function askRest(v,sp){var A=window.AF,p=asPc(sp.pc),my=++seq;
     function exact(x){return String(x.suggestion).toLowerCase().split(/[^a-z0-9]+/).indexOf(first)>-1?0:1;}
     var ok=list.filter(function(x){return A.served(A.pcOf(x.suggestion))&&fits(sp.rest,x.suggestion);});
     ok.sort(function(a,b){return exact(a)-exact(b)||num(a.suggestion)-num(b.suggestion)||String(a.suggestion).localeCompare(String(b.suggestion));});
-    if(!ok.length&&list.length>=100){                       /* cod cu foarte multe adrese (bloc mare): lista e tăiată la 100 → întrebăm serviciul direct */
+    if(!ok.length){                       /* nimic în lista codului (bloc mare tăiat la 100, nume de clădire, greșeală de scriere) → întrebăm serviciul direct, ca înainte */
       A.get(sp.rest+" "+sp.pc,false,function(l2){if(my!==seq)return;var q2=sp.rest+" "+sp.pc.split(" ")[0];
         var o2=(l2||[]).filter(function(x){return A.served(A.pcOf(x.suggestion))&&fits(q2,x.suggestion);}).slice(0,6);
         draw(v,o2,o2.length?"":"pc",p&&p.pc);},30);return;}
