@@ -5459,7 +5459,17 @@ var seq=0,timer=0,hits=[],busy=false;
 function hide(){clearTimeout(timer);seq++;box.hidden=true;box.innerHTML="";hits=[];}
 function saved(){try{return (window.roAll?window.roAll():[]).filter(function(o){return o["rq-pc"]&&o["rq-no"];});}catch(e){return [];}}
 var lastMe=null;
-function mineFor(v){var all=saved(),n=norm(v),q=v.trim().toLowerCase();
+/* „IG5 0AE 12”, „IG5 0AE 12 beech” sau „12 beechwood IG5 0AE” → {pc:"IG5 0AE", rest:"12 beech"}: cod poștal complet + ce a mai scris clientul */
+function pcRest(v){v=String(v||"").trim();var m=v.match(/^([A-Za-z]{1,2}\d[A-Za-z\d]?)\s?(\d[A-Za-z]{2})[\s,]+(\S.*)$/),pcs,rest;
+  if(m){pcs=m[1]+" "+m[2];rest=m[3];}
+  else{m=v.match(/^(.*\S)[\s,]+([A-Za-z]{1,2}\d[A-Za-z\d]?)\s?(\d[A-Za-z]{2})$/);if(!m)return null;pcs=m[2]+" "+m[3];rest=m[1];}
+  var sm=window.pcSmart?window.pcSmart(pcs):null;if(!sm||!sm.full)return null;
+  rest=rest.replace(/[,\s]+$/,"").trim();return rest?{pc:sm.text.trim(),rest:rest}:null;}
+function mineFor(v){var all=saved(),n=norm(v),q=v.trim().toLowerCase(),sp=pcRest(v);
+  if(sp){var r=sp.rest.toLowerCase().replace(/[,\s]+/g," ");
+    for(var k=0;k<all.length;k++){var o2=all[k],a2=((o2["rq-no"]||"")+" "+(o2["rq-st"]||"")).toLowerCase().replace(/[,\s]+/g," ");
+      if(norm(o2["rq-pc"])===norm(sp.pc)&&a2.indexOf(r)===0){lastMe=o2;return o2;}}
+    return null;}
   for(var i=0;i<all.length;i++){var o=all[i],a=((o["rq-no"]||"")+" "+(o["rq-st"]||"")).toLowerCase();
     if(norm(o["rq-pc"]).indexOf(n)===0||a.indexOf(q)===0||(o["rq-st"]||"").toLowerCase().indexOf(q)===0){lastMe=o;return o;}}
   return null;}
@@ -5494,7 +5504,23 @@ function near(a,b){if(Math.abs(a.length-b.length)>1)return false;var i=0,j=0,e=0
 function fits(q,sug){var w=String(sug).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean),t=String(q).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
   return t.every(function(k){if(/^\d[a-z]{2}$/.test(k))return true;            /* a doua jumătate a codului nu apare în sugestie */
     return w.some(function(x){return x.indexOf(k)===0||(k.length>=5&&near(k,x.slice(0,Math.max(k.length,x.length>k.length+1?k.length:x.length))));});});}
-function ask(v){var sm=window.pcSmart?window.pcSmart(v):null;if(sm)v=sm.text.trim();var A=window.AF,p=asPc(v),my=++seq;
+function askRest(v,sp){var A=window.AF,p=asPc(sp.pc),my=++seq;
+  if(p&&!p.ok){draw(v,[],"out");return;}
+  if(!A||!A.on()){var me=mineFor(v);if(me)draw(v,[],"");else hide();return;}
+  A.get(sp.pc,true,function(list){if(my!==seq)return;
+    if(!list){var m2=mineFor(v);if(m2)draw(v,[],"");else hide();return;}
+    if(!list.length){draw(v,[],"nf");return;}
+    var first=(sp.rest.toLowerCase().match(/[a-z0-9]+/)||[""])[0];
+    function exact(x){return String(x.suggestion).toLowerCase().split(/[^a-z0-9]+/).indexOf(first)>-1?0:1;}
+    var ok=list.filter(function(x){return A.served(A.pcOf(x.suggestion))&&fits(sp.rest,x.suggestion);});
+    ok.sort(function(a,b){return exact(a)-exact(b)||num(a.suggestion)-num(b.suggestion)||String(a.suggestion).localeCompare(String(b.suggestion));});
+    if(!ok.length&&list.length>=100){                       /* cod cu foarte multe adrese (bloc mare): lista e tăiată la 100 → întrebăm serviciul direct */
+      A.get(sp.rest+" "+sp.pc,false,function(l2){if(my!==seq)return;var q2=sp.rest+" "+sp.pc.split(" ")[0];
+        var o2=(l2||[]).filter(function(x){return A.served(A.pcOf(x.suggestion))&&fits(q2,x.suggestion);}).slice(0,6);
+        draw(v,o2,o2.length?"":"pc",p&&p.pc);},30);return;}
+    draw(v,ok,ok.length?"":"pc",p&&p.pc);},100);}
+function ask(v){var sp0=pcRest(v);if(sp0){askRest(v,sp0);return;}
+  var sm=window.pcSmart?window.pcSmart(v):null;if(sm)v=sm.text.trim();var A=window.AF,p=asPc(v),my=++seq;
   if(p&&!p.ok){draw(v,[],"out");return;}                    /* zonă neservită: nu întrebăm serviciul */
   if(!A||!A.on()){var me=mineFor(v);if(me)draw(v,[],"");else hide();return;}
   A.get(v,p&&p.full,function(list){if(my!==seq)return;
@@ -5518,8 +5544,11 @@ function space(u){var m=u.match(/^([A-Z]{1,2})(\d)([A-Z\d]?)([A-Z\d]*)$/);if(!m)
   }else{if(!r)return u;if(!/^\d/.test(r))return u;o=a+d1+x;i=r;}          /* W1A 1 */
   return /^\d[A-Z]{0,2}$/.test(i)?o+" "+i:u;}
 function fmt(e){var v=inp.value,n=v;if(inp.selectionStart!==v.length)return;
-  var del=e&&/^delete/.test(e.inputType||""),sm=!del&&window.pcSmart?window.pcSmart(v):null;
-  if(sm&&!sm.o)n=sm.text;
+  var del=e&&/^delete/.test(e.inputType||""),sm=!del&&window.pcSmart?window.pcSmart(v):null,mx,sx;
+  /* cod poștal complet + încă ceva („IG5 0AE12”, „ig50ae 12 b”): spațiul după cod se pune singur, restul rămâne cum l-a scris clientul */
+  if(!del&&!sm&&(mx=v.match(/^([A-Za-z]{1,2}\d[A-Za-z\d]?)\s?(\d[A-Za-z]{2})(\s*)(\S.*)$/))&&(sx=window.pcSmart?window.pcSmart(mx[1]+" "+mx[2]):null)&&sx.full&&!sx.o){
+    n=sx.text.trim()+" "+mx[4];if(n!==v){inp.value=n;try{inp.setSelectionRange(n.length,n.length);}catch(e2){}}return;}
+  if(sm&&!sm.o)n=sm.text+(sm.full&&/\s$/.test(v)&&!/\s$/.test(sm.text)?" ":"");
   else if(/^[A-Za-z]{1,2}(\d[A-Za-z\d]?(\s?\d[A-Za-z]{0,2})?)?$/.test(v)){n=v.toUpperCase();if(!del&&!/\s/.test(n))n=space(n);}
   else if(/^[A-Z]{2}[a-z]/.test(v))n=v.charAt(0)+v.charAt(1).toLowerCase()+v.slice(2);
   else n=v.replace(/(^|[\s,])([A-Za-z]{1,2}\d[A-Za-z\d]?)\s?(\d[A-Za-z]{2})$/,function(m,a,b,c){return a+b.toUpperCase()+" "+c.toUpperCase();});
