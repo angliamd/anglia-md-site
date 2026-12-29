@@ -1158,6 +1158,8 @@ a.zn-allc svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;str
 .hp-live{flex:none;width:10px;height:10px;border-radius:50%;background:#ff4b52;box-shadow:0 0 0 0 rgba(255,75,82,.6);animation:hpLive 1.6s ease-out infinite}
 @keyframes hpLive{0%{box-shadow:0 0 0 0 rgba(255,75,82,.55)}100%{box-shadow:0 0 0 10px rgba(255,75,82,0)}}
 .hp-cw{display:flex;align-items:stretch;gap:10px;margin-top:10px;flex-wrap:wrap}
+.hp-cd[hidden]{display:none}
+.hp2 .hp-cd.hp-cdm{margin-top:8px}
 .hp-tm{flex:1 1 150px;display:flex;align-items:stretch;gap:4px;min-width:0}
 .hp-tm>i{align-self:center;font-style:normal;font-weight:700;color:#7f93c4;margin-top:-12px}
 .hp-u{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 2px 5px;border-radius:10px;background:rgba(255,255,255,.1)}
@@ -1240,7 +1242,7 @@ a.zn-allc svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;str
 </div>
 <div class="hx-body">
   <div class="wrap">
-    <div class="ny-b hp hp2" id="ny-b" hidden><div class="hp-ban"><img src="img/pauza-sarbatori.jpg" alt="" width="766" height="543" decoding="async"><div class="hp-bt"><b id="hp-t"></b><span id="hp-s"></span></div></div><div class="hp-cd" id="hp-cd"></div><div class="hp-tb" id="hp-tb"></div><div class="ny-bd" id="ny-bd"><div class="ny-in"><div class="hp-full" id="hp-full"></div></div></div><button type="button" class="hp-all" id="hp-all" aria-controls="ny-bd" aria-expanded="false"><span id="hp-a"></span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+    <div class="ny-b hp hp2" id="ny-b" hidden><div class="hp-ban"><img src="img/pauza-sarbatori.jpg" alt="" width="766" height="543" decoding="async"><div class="hp-bt"><b id="hp-t"></b><span id="hp-s"></span></div></div><div class="hp-cd" id="hp-cd"></div><div class="hp-cd hp-cdm" id="hp-cm" hidden></div><div class="hp-tb" id="hp-tb"></div><div class="ny-bd" id="ny-bd"><div class="ny-in"><div class="hp-full" id="hp-full"></div></div></div><button type="button" class="hp-all" id="hp-all" aria-controls="ny-bd" aria-expanded="false"><span id="hp-a"></span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
 <div class="zc zc-hero" id="verifica-zona">
     <ol class="zs3">
       <li class="on"><b>1</b><span data-i18n="zs1">Comandă rapidă din Anglia</span></li>
@@ -5926,17 +5928,19 @@ var MD=[["2026-12-29","29","dec"],["2027-01-05","5","jan"]],MD_GO="2027-01-12",M
     UK=[["2027-01-03","2–3","jan"],["2027-01-10","9–10","jan"]],UK_GO="2027-01-16",UK_R=["16–17","jan"],LAST="2026-12-27";
 /* momentele pentru ceas (ora Londrei = UTC iarna): ultima colectare din 2026 se termină duminică 27 dec la 12:00; prima din 2027 începe sâmbătă 16 ian la 09:00 */
 var T1=Date.UTC(2026,11,27,12,0,0),T2=Date.UTC(2027,0,16,9,0,0);
+/* Moldova: prima primire din 2027 — marți 12 ianuarie, 10:00 ora Chișinăului (= 08:00 UTC iarna), când se deschide punctul din str. Ismail 101 */
+var TM=Date.UTC(2027,0,12,8,0,0);
 var T={
 ro:{t:"Pauză de sărbători",s:"2\u00a0săptămâni fără colectări",c1:"Din Moldova",c2:"Din Anglia",no:"Nu colectăm",go:"Reluăm",dec:"dec",jan:"ian",
-  cd1:"Ultima colectare din Anglia",cd1d:"26–27 decembrie",cd2:"Următoarea colectare din Anglia",cd2d:"16–17 ianuarie",order:"Comandă",u:["zi","zile","ore","min","sec"],
+  cd1:"Ultima colectare din Anglia",cd1d:"26–27 decembrie",cd2:"Următoarea colectare din Anglia",cd2d:"16–17 ianuarie",order:"Comandă",cdm:"Următoarea colectare din Moldova",cdmd:"marți, 12 ianuarie",det:"Detalii",u:["zi","zile","ore","min","sec"],
   all:"Vezi programul complet",hide:"Ascunde detaliile",lc:"Ultimele colectări din 2026",done:"Finalizate",next:"Urmează",tm2:"Mâine și poimâine",td2:"Astăzi și mâine",tl:"Astăzi — ultima zi",tm1:"Mâine",td1:"Astăzi",ended:"Colectările din 2026 s-au încheiat.",d_md:"22\u00a0decembrie",w_md:"Marți",d_uk:"26–27\u00a0decembrie",w_uk:"Sâmbătă și duminică",
   f2:"De Crăciun lucrăm ca de obicei.",f3:"După pauză — curse săptămânale, fără întrerupere, până la Paște."},
 ru:{t:"Праздничная пауза",s:"2\u00a0недели без сбора посылок",c1:"Из Молдовы",c2:"Из Англии",no:"Не забираем",go:"Начинаем",dec:"дек",jan:"янв",
-  cd1:"Последний сбор из Англии",cd1d:"26–27 декабря",cd2:"Следующий сбор из Англии",cd2d:"16–17 января",order:"Заказать",u:["день","дн","ч","мин","сек"],
+  cd1:"Последний сбор из Англии",cd1d:"26–27 декабря",cd2:"Следующий сбор из Англии",cd2d:"16–17 января",order:"Заказать",cdm:"Следующий сбор из Молдовы",cdmd:"вторник, 12 января",det:"Подробнее",u:["день","дн","ч","мин","сек"],
   all:"Весь график",hide:"Скрыть детали",lc:"Последние сборы в 2026 году",done:"Завершён",next:"Предстоит",tm2:"Завтра и послезавтра",td2:"Сегодня и завтра",tl:"Сегодня — последний день",tm1:"Завтра",td1:"Сегодня",ended:"Сборы 2026 года завершены.",d_md:"22\u00a0декабря",w_md:"Вторник",d_uk:"26–27\u00a0декабря",w_uk:"Суббота и воскресенье",
   f2:"На Рождество работаем как обычно.",f3:"После паузы — еженедельные рейсы без перерыва до Пасхи."},
 en:{t:"Holiday break",s:"2\u00a0weeks without collections",c1:"From Moldova",c2:"From England",no:"No collection",go:"We resume",dec:"Dec",jan:"Jan",
-  cd1:"Last collection from England",cd1d:"26–27 December",cd2:"Next collection from England",cd2d:"16–17 January",order:"Book",u:["day","days","h","min","sec"],
+  cd1:"Last collection from England",cd1d:"26–27 December",cd2:"Next collection from England",cd2d:"16–17 January",order:"Book",cdm:"Next collection from Moldova",cdmd:"Tuesday, 12 January",det:"Details",u:["day","days","h","min","sec"],
   all:"See full schedule",hide:"Hide details",lc:"Last collections of 2026",done:"Completed",next:"Coming up",tm2:"Tomorrow and the day after",td2:"Today and tomorrow",tl:"Today — last day",tm1:"Tomorrow",td1:"Today",ended:"Collections for 2026 are complete.",d_md:"22\u00a0December",w_md:"Tuesday",d_uk:"26–27\u00a0December",w_uk:"Saturday and Sunday",
   f2:"We work as usual at Christmas.",f3:"After the break — weekly runs without interruption until Easter."}};
 var IP='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.8 8.8v6.4M14.2 8.8v6.4"/></svg>',
@@ -5967,19 +5971,26 @@ function lrow(fl,name,st,date,wd){return '<div class="hp-lr">'+fl+'<div class="h
 function p2(n){return (n<10?"0":"")+n;}
 var tgt=0,day0=0;
 /* ceasul: se schimbă doar cifrele, o dată pe secundă */
-function tick(){var b=$("ny-b");if(!b||b.hidden||!tgt)return;var ms=tgt-now();
-  if(ms<=0||Math.floor(now()/864e5)!==day0){r();return;}
-  var x=Math.floor(ms/1000),dd=Math.floor(x/86400),h=Math.floor(x%86400/3600),m=Math.floor(x%3600/60),sc=x%60,t=L(),e;
-  if((e=$("hp-xd"))){e.textContent=dd;e.parentNode.hidden=dd<1;e.nextSibling.textContent=dd===1?t.u[0]:t.u[1];}
-  if((e=$("hp-xh")))e.textContent=p2(h);if((e=$("hp-xm")))e.textContent=p2(m);if((e=$("hp-xs")))e.textContent=p2(sc);}
+function put(k,ms,t){var x=Math.floor(ms/1000),dd=Math.floor(x/86400),h=Math.floor(x%86400/3600),m=Math.floor(x%3600/60),sc=x%60,e;
+  if((e=$("hp-"+k+"d"))){e.textContent=dd;e.parentNode.hidden=dd<1;e.nextSibling.textContent=dd===1?t.u[0]:t.u[1];}
+  if((e=$("hp-"+k+"h")))e.textContent=p2(h);if((e=$("hp-"+k+"m")))e.textContent=p2(m);if((e=$("hp-"+k+"s")))e.textContent=p2(sc);}
+function tick(){var b=$("ny-b");if(!b||b.hidden||!tgt)return;var ms=tgt-now(),mm=TM-now(),cm=$("hp-cm");
+  if(ms<=0||Math.floor(now()/864e5)!==day0||(cm&&!cm.hidden&&mm<=0)){r();return;}
+  var t=L();put("x",ms,t);if(cm&&!cm.hidden)put("y",mm,t);}
 function r(){var b=$("ny-b");if(!b)return;var d=window.__nyToday||today(),t=L();
   var md=d<MD_GO,uk=d<UK_GO;if(!md&&!uk){b.hidden=true;return;}
   $("hp-t").textContent=t.t;$("hp-s").textContent=t.s;
   function left(a){return a.filter(function(x){return d<=x[0];});}
   var first=now()<T1;tgt=first?T1:T2;day0=Math.floor(now()/864e5);
-  $("hp-cd").innerHTML='<div class="hp-ch">'+FUK+'<div class="hp-cc"><b>'+esc(first?t.cd1:t.cd2)+'</b><span>'+esc(first?ukw(d,t):t.cd2d)+'</span></div><i class="hp-live" aria-hidden="true"></i></div>'
-    +'<div class="hp-cw"><div class="hp-tm" role="timer"><span class="hp-u"><b id="hp-xd">0</b><em>'+esc(t.u[1])+'</em></span><span class="hp-u"><b id="hp-xh">00</b><em>'+esc(t.u[2])+'</em></span><i>:</i><span class="hp-u"><b id="hp-xm">00</b><em>'+esc(t.u[3])+'</em></span><i>:</i><span class="hp-u"><b id="hp-xs">00</b><em>'+esc(t.u[4])+'</em></span></div>'
-    +'<button type="button" class="hp-cta">'+esc(t.order)+IAR+'</button></div>';
+  function strip(fl,ttl,sub,k,cls,btn){return '<div class="hp-ch">'+fl+'<div class="hp-cc"><b>'+esc(ttl)+'</b><span>'+esc(sub)+'</span></div><i class="hp-live" aria-hidden="true"></i></div>'
+    +'<div class="hp-cw"><div class="hp-tm" role="timer"><span class="hp-u"><b id="hp-'+k+'d">0</b><em>'+esc(t.u[1])+'</em></span><span class="hp-u"><b id="hp-'+k+'h">00</b><em>'+esc(t.u[2])+'</em></span><i>:</i><span class="hp-u"><b id="hp-'+k+'m">00</b><em>'+esc(t.u[3])+'</em></span><i>:</i><span class="hp-u"><b id="hp-'+k+'s">00</b><em>'+esc(t.u[4])+'</em></span></div>'
+    +'<button type="button" class="hp-cta '+cls+'">'+esc(btn)+IAR+'</button></div>';}
+  /* cu o zi înainte și în ziua respectivă scriem „Mâine” / „Astăzi”, ca la ultima colectare */
+  var ku=dn(UK_GO)-dn(d),km=dn(MD_GO)-dn(d),su=ku===1?t.tm2+" · "+UK_R[0]+"\u00a0"+t[UK_R[1]]:ku===0?t.td2+" · "+UK_R[0]+"\u00a0"+t[UK_R[1]]:t.cd2d,
+      sm=km===1?t.tm1+" · "+MD_R[0]+"\u00a0"+t[MD_R[1]]:km===0?t.td1+" · "+MD_R[0]+"\u00a0"+t[MD_R[1]]:t.cdmd;
+  $("hp-cd").innerHTML=strip(FUK,first?t.cd1:t.cd2,first?ukw(d,t):su,"x","hp-go-uk",t.order);
+  /* Moldova: ceas până la prima primire de după pauză; după 12 ianuarie, 10:00 (Chișinău) banda dispare */
+  var cm=$("hp-cm"),mdOn=now()<TM;if(cm){cm.hidden=!mdOn;cm.innerHTML=mdOn?strip(FMD,t.cdm,sm,"y","hp-go-md",t.det):"";}
   $("hp-tb").innerHTML='<div class="hp-tr hp-th"><div class="hp-tf"></div><div class="hp-c hp-cr">'+IP+'<span>'+esc(t.no)+'</span></div><div class="hp-c hp-cg">'+IOK+'<span>'+esc(t.go)+'</span></div></div>'
     +(md?trow(FMD,t.c1,left(MD),MD_R,t):"")+(uk?trow(FUK,t.c2,left(UK),UK_R,t):"");
   var H;
@@ -5992,7 +6003,8 @@ r();window.__nyR=r;window.__nyTick=tick;
 setInterval(tick,1000);
 var a=$("hp-all");if(a)a.addEventListener("click",tog);
 /* „Comandă” din plăcuță deschide direct comanda */
-var nb=$("ny-b");if(nb)nb.addEventListener("click",function(e){if(!(e.target.closest&&e.target.closest(".hp-cta")))return;
+var nb=$("ny-b");if(nb)nb.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest(".hp-cta");if(!c)return;
+  if(c.classList.contains("hp-go-md")){var m=document.querySelector(".hx-dir[data-dir=mduk]");if(m)m.click();else location.hash="#cerere";return;}
   if(typeof window.wzOpen==="function")window.wzOpen(1);else location.hash="#cerere";});
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".lang button"))setTimeout(r,0);});
 })();
