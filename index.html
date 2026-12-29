@@ -1217,6 +1217,12 @@ a.zn-allc svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;str
 .ex3 .kg{font-size:1.15rem;font-weight:800;color:#0b1f4d;line-height:1.1}
 .ex3 .kg i{font-style:normal}
 .ex3 div b{width:calc(100% - 12px);text-align:center;border-top:1px solid #d5def0;padding-top:7px;color:#1d4fc4}
+/* varianta 2: rânduri */
+.ex3{grid-template-columns:1fr}
+.ex3>div{display:grid;grid-template-columns:48px 1fr auto;align-items:center;justify-items:start;gap:12px;padding:11px 14px}
+.ex3 .bx{justify-self:center}
+.ex3>div b{width:auto;border:0;padding:0;font-size:1.6rem}
+.ex3 .kg{font-size:1.25rem}
 </style>
 </head>
 <body>
