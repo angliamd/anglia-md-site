@@ -364,6 +364,12 @@ details p{margin:0 0 14px;color:#33415f;font-size:.96rem}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .grid a{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 12px 0 14px;border-radius:12px;border:1.5px solid #dfe5f0;background:#fff;color:#0b1f4d;text-decoration:none;font-weight:600;font-size:.95rem}
 .grid a svg{width:18px;height:18px;color:#7f8bab}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid #d5def0;box-shadow:0 -4px 16px rgba(10,31,77,.1);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.bar div{display:grid;grid-template-columns:1fr 1.25fr;gap:9px;max-width:560px;margin:0 auto}
+.bar a{display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;min-height:54px;padding:6px 10px;border-radius:15px;font-weight:700;font-size:.97rem;line-height:1.2;text-decoration:none;border:1.5px solid #0b1f4d;color:#0b1f4d;background:#fff}
+.bar a svg{flex:none;width:21px;height:21px}
+.bar a+a{background:#0b1f4d;color:#fff}
 .end{margin:6px 0 0}.end .cta{margin-top:0;max-width:none}
 footer{padding:22px 0 34px;text-align:center;color:#51607c;font-size:.9rem}
 footer a{font-weight:700;text-decoration:none}
@@ -539,6 +545,7 @@ def build(city, lang):
 </div></main>
 
 <footer><div class="wrap">{esc(t["foot"])}<br><a href="{H}" data-home>anglia.md</a></div></footer>
+<nav class="bar"><div><a href="{H}" data-home>{ICON["home"]}{esc(t["home"])}</a><a href="{H}#comanda" data-home>{esc(t["order"])}</a></div></nav>
 <script>
 (function(){{
   var L="{lang}";
@@ -617,6 +624,7 @@ def build_hub(lang):
   </div></div>
 </div></main>
 <footer><div class="wrap">{esc(t["foot"])}<br><a href="{up}" data-home>anglia.md</a></div></footer>
+<nav class="bar"><div><a href="{up}" data-home>{ICON["home"]}{esc(t["home"])}</a><a href="{up}#comanda" data-home>{esc(t["order"])}</a></div></nav>
 <script>
 (function(){{var L="{lang}";function set(l){{try{{localStorage.setItem("anglia-lang",l);}}catch(e){{}}}}
 try{{if(!localStorage.getItem("anglia-lang"))set(L);}}catch(e){{}}
