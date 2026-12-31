@@ -4128,6 +4128,16 @@ document.addEventListener("click",function(e){ var b=e.target.closest&&e.target.
   if(e.target.closest&&(e.target.closest(".art-bg")||e.target.closest(".art-x")))close(); });
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!sh.hidden&&!document.getElementById("pk-lb").classList.contains("on"))close();});
 })();</script>
+<script>
+/* Codul poștal britanic, scris oricum: „Ig 50ae”, „ig50ae”, „IG5 0AE” */
+window.pcFind=function(str){
+  var AR=" AB AL B BA BB BD BH BL BN BR BS BT CA CB CF CH CM CO CR CT CV CW DA DD DE DG DH DL DN DT DY E EC EH EN EX FK FY G GL GU GY HA HD HG HP HR HS HU HX IG IM IP IV JE KA KT KW KY L LA LD LE LL LN LS LU M ME MK ML N NE NG NN NP NR NW OL OX PA PE PH PL PO PR RG RH RM S SA SE SG SK SL SM SN SO SP SR SS ST SW SY TA TD TF TN TQ TR TS TW UB W WA WC WD WF WN WR WS WV YO ZE ";
+  var re=/(^|[^A-Za-z0-9])([A-Za-z]{1,2})\s?(\d[A-Za-z\d]?)\s*(\d)\s?([ABD-HJLNP-UW-Z]{2})(?![A-Za-z0-9])/gi,m;
+  while((m=re.exec(str))){if(AR.indexOf(" "+m[2].toUpperCase()+" ")<0){re.lastIndex=m.index+1;continue;}
+    var at=m.index+m[1].length;
+    return {pc:(m[2]+m[3]+" "+m[4]+m[5]).toUpperCase(),before:str.slice(0,at),after:str.slice(m.index+m[0].length)};}
+  return null;};
+</script>
 <script>(function(){
 var SP={ro:{forgot:"Ați uitat să scrieți",ok:"Am completat:",miss:"Mai adăugați:",none:"Nu am găsit adresa sau telefonul. Verificați textul sau completați câmpurile de mai jos.",f:{"rq-pc":"codul poștal","rq-no":"nr. casei","rq-st":"strada","rq-town":"orașul","rq-fn":"numele","rq-ln":"numele","rq-tel":"telefonul","rq-tel2":"telefonul de rezervă"}},
 ru:{forgot:"Вы забыли указать",ok:"Заполнено:",miss:"Добавьте:",none:"Не нашли адрес или телефон. Проверьте текст или заполните поля ниже.",f:{"rq-pc":"индекс","rq-no":"номер дома","rq-st":"улица","rq-town":"город","rq-fn":"имя","rq-ln":"фамилия","rq-tel":"телефон","rq-tel2":"запасной телефон"}},
@@ -4142,7 +4152,7 @@ function parse(raw){
   var out={}, phones=[];
   t=t.replace(/(\+|00)\s?\d[\d\s\-().]{7,18}\d|\b0\d[\d\s\-]{8,13}\d/g,function(m){phones.push(m.replace(/[\s\-().]/g,""));return "\n";});
   if(phones[0])out["rq-tel"]=phones[0]; if(phones[1])out["rq-tel2"]=phones[1];
-  t=t.replace(/\b([A-Za-z]{1,2}\d[A-Za-z\d]?)\s*(\d[A-Za-z]{2})\b/,function(m,a,b){out["rq-pc"]=(a+" "+b).toUpperCase();return "\n";});
+  var pf=window.pcFind(t); if(pf){out["rq-pc"]=pf.pc;t=pf.before+"\n"+pf.after;}
   parse.day=null;
   t=t.replace(/(^|[\s,.;:!])(m[aâ]ine|завтра|tomorrow|s[aâî]mb[aă]t[aă]|суббот[а-я]*|saturday|duminic[aă]|воскресень?[а-я]*|sunday)(\s+(asta|aceasta|viitoare|această|эту|это|this|next))?(?=$|[\s,.;:!])/gi,function(m,a,w){var x=w.toLowerCase();parse.day=/^m|^з|^to/.test(x)?"tom":/^d|^в|^su/.test(x)?0:6;return a+"\n";});
   t=t.replace(/\b(tel(efon)?|phone|mob(ile)?|nr\.?\s*tel|адрес|телефон|тел|address|adresa|nume|name|postcode|cod poștal|cod postal)\b\s*[:.\-]?/gi," , ");
@@ -6646,6 +6656,30 @@ var b=document.getElementById("sh-f");if(b)b.addEventListener("click",function()
   function wa(){window.open("https://wa.me/?text="+encodeURIComponent(t+" "+u),"_blank","noopener");}
   if(navigator.share)navigator.share({text:t,url:u}).catch(function(x){if(!x||x.name!=="AbortError")wa();});else wa();});
 var g=document.getElementById("ex-go");if(g)g.addEventListener("click",function(){if(typeof window.wzOpen==="function")window.wzOpen(1);else location.hash="#cerere";});
+})();</script>
+<script>(function(){
+/* Indexul scris în câmpul străzii (sau nr. casei / orașului) trece singur la locul lui */
+var T={ro:{ok:"✓ Am pus codul poștal la locul lui: {p}. Verificați.",two:"⚠ Sunt două coduri poștale diferite: {a} și {b}. Verificați."},
+ru:{ok:"✓ Переставили индекс на место: {p}. Проверьте.",two:"⚠ Указаны два разных индекса: {a} и {b}. Проверьте."},
+en:{ok:"✓ We moved the postcode to its field: {p}. Please check.",two:"⚠ Two different postcodes: {a} and {b}. Please check."}};
+function L(){return T[document.documentElement.lang]||T.ro;}
+function $(i){return document.getElementById(i);}
+var pc=$("rq-pc"),no=$("rq-no"),st=$("rq-st"),busy=false;if(!pc||!no||!st)return;
+function tidy(v){return v.replace(/\s*,\s*(,\s*)+/g,", ").replace(/\s{2,}/g," ").replace(/^[\s,.;\-]+|[\s,.;\-]+$/g,"");}
+function put(e,v){if(e.value===v)return;e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));e.dispatchEvent(new Event("blur"));if(v&&window.fxMark)window.fxMark(e.id);}
+function note(t){var n=document.querySelector(".wz-note");if(!n)return;n.textContent=t;n.hidden=false;clearTimeout(n._t);n._t=setTimeout(function(){n.hidden=true;},8000);}
+function fix(){if(busy)return;var d=$("rq-dir");if(d&&d.value!=="ukmd")return;busy=true;
+  ["rq-st","rq-no","rq-town"].forEach(function(id){var e=$(id);if(!e||!e.value||e===document.activeElement)return;
+    var f=window.pcFind(e.value);if(!f)return;var cur=window.pcFind(pc.value);
+    if(cur&&cur.pc!==f.pc){note(L().two.replace("{a}",cur.pc).replace("{b}",f.pc));return;}
+    put(e,tidy(f.before+" "+f.after));if(!cur){put(pc,f.pc);note(L().ok.replace("{p}",f.pc));}});
+  if(st!==document.activeElement){var m=st.value.match(/^\s*(\d+[a-zA-Z]?)[\s,]+(\D{3,})$/);
+    if(m&&no!==document.activeElement&&(!no.value.trim()||no.value.trim().toLowerCase()===m[1].toLowerCase())){var h=m[1],r=tidy(m[2]);if(!no.value.trim())put(no,h);put(st,r);}}
+  busy=false;}
+function later(){setTimeout(fix,120);}
+["rq-st","rq-no","rq-town","rq-pc"].forEach(function(id){var e=$(id);if(!e)return;e.addEventListener("blur",later);e.addEventListener("change",later);e.addEventListener("paste",function(){setTimeout(function(){if(document.activeElement===e&&window.pcFind(e.value)&&id!=="rq-pc"){e.blur();}},60);});});
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".wz button"))later();});
+window.pcFix=fix;
 })();</script>
 </body>
 </html>
